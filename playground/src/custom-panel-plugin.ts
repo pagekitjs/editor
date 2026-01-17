@@ -1,4 +1,4 @@
-import type { CraftileEditorPlugin } from '@compose/editor';
+import type { ComposeEditorPlugin } from '@compose/editor';
 import { PropertyField } from '@compose/editor/ui';
 import { defineComponent, h, ref } from 'vue';
 
@@ -42,7 +42,7 @@ const CustomPanel = defineComponent({
   },
 });
 
-const CustomPanelPlugin: CraftileEditorPlugin = ({ editor }) => {
+const CustomPanelPlugin: ComposeEditorPlugin = ({ editor }) => {
   editor.ui.registerSidebarPanel({
     id: 'custom-panel-example',
     title: 'PropertyField Example',

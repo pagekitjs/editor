@@ -1,4 +1,4 @@
-import type { CraftileEditorPlugin } from '@compose/editor';
+import type { ComposeEditorPlugin } from '@compose/editor';
 import Text from './fields/Text.vue';
 import Textarea from './fields/Textarea.vue';
 import Boolean from './fields/Boolean.vue';
@@ -9,7 +9,7 @@ import Range from './fields/Range.vue';
 import Color from './fields/Color.vue';
 import Number from './fields/Number.vue';
 
-const CommonPropertiesPlugin: CraftileEditorPlugin = ({ editor }) => {
+const CommonPropertiesPlugin: ComposeEditorPlugin = ({ editor }) => {
   const fields = {
     text: Text,
     textarea: Textarea,

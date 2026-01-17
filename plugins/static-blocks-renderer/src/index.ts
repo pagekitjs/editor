@@ -1,4 +1,4 @@
-import type { CraftileEditorPlugin } from '@compose/editor';
+import type { ComposeEditorPlugin } from '@compose/editor';
 import type { Block, Region, UpdatesEvent } from '@compose/types';
 
 // Import the HTML preview client CDN code
@@ -16,7 +16,7 @@ export interface StaticBlocksRendererOptions {
 
 const getRegionId = (region: Region) => region.id || region.name;
 
-export default (options: StaticBlocksRendererOptions = {}): CraftileEditorPlugin => {
+export default (options: StaticBlocksRendererOptions = {}): ComposeEditorPlugin => {
   return ({ editor }) => {
     const renderCache = new Map<string, string>();
 
