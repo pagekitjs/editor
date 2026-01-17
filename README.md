@@ -1,10 +1,10 @@
 <div align="center">
 
-# Craftile Editor
+# Compose Editor
 
 **A modern, extensible block-based page editor for the web**
 
-[![NPM Version](https://img.shields.io/npm/v/@craftile/editor)](https://www.npmjs.com/package/@craftile/editor)
+[![NPM Version](https://img.shields.io/npm/v/@compose/editor)](https://www.npmjs.com/package/@compose/editor)
 [![License](https://img.shields.io/github/license/craftile/editor)](https://github.com/craftile/editor/blob/main/LICENSE)
 
 </div>
@@ -21,13 +21,13 @@
 ### Installation
 
 ```bash
-npm install @craftile/editor
+npm install @compose/editor
 ```
 
 ### Basic Usage
 
 ```typescript
-import { createCraftileEditor } from '@craftile/editor';
+import { createCraftileEditor } from '@compose/editor';
 
 const editor = createCraftileEditor({
   el: '#app',
@@ -102,9 +102,9 @@ const editor = createCraftileEditor({
 ### With Plugins
 
 ```typescript
-import { createCraftileEditor } from '@craftile/editor';
-import CommonPropertiesPlugin from '@craftile/plugin-common-properties';
-import StaticBlocksRenderer from '@craftile/plugin-static-blocks-renderer';
+import { createCraftileEditor } from '@compose/editor';
+import CommonPropertiesPlugin from '@compose/plugin-common-properties';
+import StaticBlocksRenderer from '@compose/plugin-static-blocks-renderer';
 
 const editor = createCraftileEditor({
   el: '#app',
@@ -154,8 +154,8 @@ const editor = createCraftileEditor({
 
 ## 🔌 Official Plugins
 
-- **@craftile/plugin-common-properties** - Common property field types (text, color, range, etc.)
-- **@craftile/plugin-static-blocks-renderer** - static html blocks renderer
+- **@compose/plugin-common-properties** - Common property field types (text, color, range, etc.)
+- **@compose/plugin-static-blocks-renderer** - static html blocks renderer
 
 ## 📁 Directory Structure
 

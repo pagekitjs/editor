@@ -1,9 +1,9 @@
 {
-  "name": "@craftile/preview-client",
+  "name": "@compose/preview-client",
   "version": "1.0.3",
-  "description": "Browser client for Craftile editor preview iframe functionality",
+  "description": "Browser client for Compose editor preview iframe functionality",
   "keywords": [
-    "craftile",
+    "compose",
     "editor",
     "preview",
     "iframe",
@@ -12,8 +12,8 @@
   "license": "MIT",
   "authors": [
     {
-      "name": "Eldo Magan",
-      "email": "magan.eldo@gmail.com"
+      "name": "Steve Brain",
+      "email": "stevebrainng@yahoo.com"
     }
   ],
   "type": "module",
@@ -37,16 +37,16 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "@craftile/event-bus": "workspace:*",
-    "@craftile/messenger": "workspace:*",
-    "@craftile/types": "workspace:*",
+    "@compose/event-bus": "workspace:*",
+    "@compose/messenger": "workspace:*",
+    "@compose/types": "workspace:*",
     "typescript": "^5.8.4",
     "vite": "^7.0.0",
     "vite-plugin-dts": "^4.3.0"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/craftile/editor.git"
+    "url": "git+https://github.com/stevebrainng/compose.git"
   },
   "publishConfig": {
     "access": "public"

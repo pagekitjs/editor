@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { useBreakpoints } from '../composables/breakpoints';
-import type { CraftileEditor } from '../editor';
+import type { ComposeEditor } from '../editor';
 import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
 import '../index.css';
 
 const { isExtraExtraLarge } = useBreakpoints();
 const { keyboardShortcuts } = useUI();
-const editor = inject<CraftileEditor>(CRAFTILE_EDITOR_SYMBOL)!;
+const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL)!;
 
 const handleKeyDown = (event: KeyboardEvent) => {
   const shortcutKey = [
@@ -29,7 +29,7 @@ const handleKeyDown = (event: KeyboardEvent) => {
 </script>
 
 <template>
-  <div class="__craftile" style="height: 100%; width: 100%" tabindex="0" @keydown="handleKeyDown">
+  <div class="__compose" style="height: 100%; width: 100%" tabindex="0" @keydown="handleKeyDown">
     <div class="h-full w-full flex flex-col overflow-hidden">
       <Header />
       <main class="flex-1 flex overflow-hidden relative">

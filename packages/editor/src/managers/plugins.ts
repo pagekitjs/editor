@@ -1,12 +1,12 @@
 import type { App } from 'vue';
-import type { CraftileEditor } from '../editor';
-import type { CraftileEditorPlugin } from '../types/plugin';
+import type { ComposeEditor } from '../editor';
+import type { ComposeEditorPlugin } from '../types/plugin';
 
 export class PluginsManager {
-  private editor: CraftileEditor;
-  private plugins: Set<CraftileEditorPlugin> = new Set();
+  private editor: ComposeEditor;
+  private plugins: Set<ComposeEditorPlugin> = new Set();
 
-  constructor(editor: CraftileEditor) {
+  constructor(editor: ComposeEditor) {
     this.editor = editor;
   }
 
@@ -16,17 +16,17 @@ export class PluginsManager {
     });
   }
 
-  register(plugin: CraftileEditorPlugin): PluginsManager {
+  register(plugin: ComposeEditorPlugin): PluginsManager {
     this.plugins.add(plugin);
     return this;
   }
 
-  unregister(plugin: CraftileEditorPlugin): PluginsManager {
+  unregister(plugin: ComposeEditorPlugin): PluginsManager {
     this.plugins.delete(plugin);
     return this;
   }
 
-  getAllPlugins(): CraftileEditorPlugin[] {
+  getAllPlugins(): ComposeEditorPlugin[] {
     return Array.from(this.plugins.values());
   }
 }

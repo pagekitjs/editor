@@ -1,5 +1,5 @@
-import { createIframeMessenger, type TypedMessage, type WindowMessenger } from '@craftile/messenger';
-import type { WindowMessages } from '@craftile/types';
+import { createIframeMessenger, type TypedMessage, type WindowMessenger } from '@compose/messenger';
+import type { WindowMessages } from '@compose/types';
 
 export interface PreviewState {
   previewUrl: string;

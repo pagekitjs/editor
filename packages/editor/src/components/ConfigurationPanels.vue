@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Tabs } from '@ark-ui/vue';
 import { isComponentString, isHtmlRenderFunction, isVueComponent } from '../utils';
-import type { CraftileEditor } from '../editor';
+import type { ComposeEditor } from '../editor';
 import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
 
 interface Props {
@@ -12,7 +12,7 @@ withDefaults(defineProps<Props>(), {
   isOverlay: false,
 });
 
-const editor = inject<CraftileEditor>(CRAFTILE_EDITOR_SYMBOL)!;
+const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL)!;
 const { t } = useI18n();
 const { configurationPanels } = useUI();
 const { hasSelection } = useSelectedBlock();

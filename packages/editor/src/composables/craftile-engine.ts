@@ -1,12 +1,12 @@
-import { useBlocksEngine, type UseBlocksEngineReturn } from '@craftile/core/vue';
-import type { CraftileEditor } from '../editor';
+import { useBlocksEngine, type UseBlocksEngineReturn } from '@compose/core/vue';
+import type { ComposeEditor } from '../editor';
 import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
 
 export function useCraftileEngine(): UseBlocksEngineReturn {
-  const editor = inject<CraftileEditor>(CRAFTILE_EDITOR_SYMBOL);
+  const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL);
 
   if (!editor) {
-    throw new Error('useCraftileEngine must be used within a component that has access to CraftileEditor');
+    throw new Error('useCraftileEngine must be used within a component that has access to ComposeEditor');
   }
 
   return useBlocksEngine(editor.engine);

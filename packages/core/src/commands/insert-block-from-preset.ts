@@ -1,4 +1,4 @@
-import type { Block, BlockProperties, BlockSchema, BlockStructure, Page } from '@craftile/types';
+import type { Block, BlockProperties, BlockSchema, BlockStructure, Page } from '@compose/types';
 import { getRegionId } from '../utils';
 import type { Command, EngineEmitFn } from '../types';
 import { generateId } from '../utils';

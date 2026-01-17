@@ -1,4 +1,4 @@
-import type { CraftileEditorPlugin } from '@craftile/editor';
+import type { CraftileEditorPlugin } from '@compose/editor';
 import Text from './fields/Text.vue';
 import Textarea from './fields/Textarea.vue';
 import Boolean from './fields/Boolean.vue';

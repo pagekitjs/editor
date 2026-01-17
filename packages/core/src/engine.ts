@@ -1,6 +1,6 @@
-import { EventBus } from '@craftile/event-bus';
+import { EventBus } from '@compose/event-bus';
 import type { EngineConfig, EngineEvents } from './types';
-import type { Block, BlockSchema, BlockStructure, Page } from '@craftile/types';
+import type { Block, BlockSchema, BlockStructure, Page } from '@compose/types';
 import { BlocksManager } from './blocks-manager';
 import { HistoryManager } from './history-manager';
 import { InsertBlockCommand } from './commands/insert-block';

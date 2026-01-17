@@ -1,5 +1,5 @@
-import type { CraftileEditorPlugin } from '@craftile/editor';
-import { PropertyField } from '@craftile/editor/ui';
+import type { CraftileEditorPlugin } from '@compose/editor';
+import { PropertyField } from '@compose/editor/ui';
 import { defineComponent, h, ref } from 'vue';
 
 /**
@@ -27,7 +27,7 @@ const CustomPanel = defineComponent({
         h(
           'p',
           { class: 'text-sm text-gray-600 mb-4' },
-          'This demonstrates the PropertyField component exported from @craftile/editor/ui'
+          'This demonstrates the PropertyField component exported from @compose/editor/ui'
         ),
 
         h(PropertyField, {

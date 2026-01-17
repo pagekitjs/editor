@@ -1,6 +1,6 @@
-import type { Block, BlockSchema } from '@craftile/types';
+import type { Block, BlockSchema } from '@compose/types';
 import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
-import type { CraftileEditor } from '../editor';
+import type { ComposeEditor } from '../editor';
 
 /**
  * Get the display name for a block (prioritizes block.name over schema name)
@@ -18,7 +18,7 @@ const getSchemaName = (block: Block, schema: BlockSchema | undefined): string =>
 };
 
 export function useBlockLabel() {
-  const editor = inject<CraftileEditor>(CRAFTILE_EDITOR_SYMBOL);
+  const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL);
   const { engine, getBlockById } = useCraftileEngine();
 
   const labelFunction = editor?.blockLabelFunction;

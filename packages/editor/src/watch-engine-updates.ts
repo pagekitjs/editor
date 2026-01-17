@@ -1,5 +1,5 @@
-import type { Engine } from '@craftile/core';
-import type { Block, MoveInstruction, UpdatesEvent } from '@craftile/types';
+import type { Engine } from '@compose/core';
+import type { Block, MoveInstruction, UpdatesEvent } from '@compose/types';
 
 export interface WatchEngineUpdatesOptions {
   debounceMs?: number;

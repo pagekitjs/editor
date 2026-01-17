@@ -24,7 +24,7 @@ export default defineConfig(({ mode }) => {
         fileName: () => (isCdnBuild ? 'html.cdn.js' : 'index.js'),
       },
       rollupOptions: {
-        external: isCdnBuild ? [] : ['@craftile/preview-client', 'morphdom'],
+        external: isCdnBuild ? [] : ['@compose/preview-client', 'morphdom'],
         output: {
           inlineDynamicImports: isCdnBuild,
         },

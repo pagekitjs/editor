@@ -1,4 +1,4 @@
-import type { ResponsiveValue } from '@craftile/types';
+import type { ResponsiveValue } from '@compose/types';
 
 /**
  * Check if a value is a responsive value object

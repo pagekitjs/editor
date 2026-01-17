@@ -1,5 +1,5 @@
 import { ref, onUnmounted, computed, toRaw, nextTick, type Ref } from 'vue';
-import type { Block, BlockStructure, Page, Region } from '@craftile/types';
+import type { Block, BlockStructure, Page, Region } from '@compose/types';
 import type { EngineConfig } from '../types';
 import { Engine } from '../engine';
 

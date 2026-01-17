@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
-import type { CraftileEditor } from '../editor';
+import type { ComposeEditor } from '../editor';
 import { isComponentString, isHtmlRenderFunction, isVueComponent } from '../utils';
 
-const editor = inject<CraftileEditor>(CRAFTILE_EDITOR_SYMBOL)!;
+const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL)!;
 const { activeSidebarPanel, sidebarPanels } = useUI();
 const activePanel = computed(() => sidebarPanels.value.find((panel) => panel.id === activeSidebarPanel.value));
 </script>

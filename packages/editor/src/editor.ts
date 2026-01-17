@@ -1,7 +1,7 @@
 import { createApp, h, provide, type App } from 'vue';
-import { Engine } from '@craftile/core';
-import { EventBus } from '@craftile/event-bus';
-import type { Block, BlockSchema, Page } from '@craftile/types';
+import { Engine } from '@compose/core';
+import { EventBus } from '@compose/event-bus';
+import type { Block, BlockSchema, Page } from '@compose/types';
 
 import Editor from './components/Editor.vue';
 import { CRAFTILE_EDITOR_SYMBOL } from './constants';
@@ -14,7 +14,7 @@ import { registerDefaultKeyboardShortcuts } from './defaults/keyboard-shortcuts'
 import { DevicesManager, type DevicesManagerOptions } from './managers/devices';
 import { registerDefaultConfigurationPanels } from './defaults/configuration-panels';
 import { PluginsManager } from './managers/plugins';
-import type { CraftileEditorPlugin } from './types/plugin';
+import type { ComposeEditorPlugin } from './types/plugin';
 import { PreviewManager } from './managers/preview';
 import { watchEngineUpdates } from './watch-engine-updates';
 import { InspectorManager } from './managers/inspector';
@@ -22,18 +22,18 @@ import { InspectorManager } from './managers/inspector';
 export type BlockLabelFunction = (block: Block, schema: BlockSchema | undefined) => string;
 export type BlockFilterFunction = (blockSchema: BlockSchema, context: InsertBlockContext) => boolean;
 
-export interface CraftileEditorOptions {
+export interface ComposeEditorOptions {
   blockSchemas?: BlockSchema[];
   initialPage?: Page;
   devices?: DevicesManagerOptions;
   i18n?: I18nConfig;
-  plugins?: CraftileEditorPlugin[];
+  plugins?: ComposeEditorPlugin[];
   blockLabelFunction?: BlockLabelFunction;
   blockFilterFunction?: BlockFilterFunction;
   previewUpdateDelay?: number;
 }
 
-export class CraftileEditor {
+export class ComposeEditor {
   public readonly engine: Engine;
   public readonly ui: UIManager;
   public readonly i18n: I18n;
@@ -48,7 +48,7 @@ export class CraftileEditor {
 
   private vueApp: App | null = null;
 
-  constructor(options: CraftileEditorOptions = {}) {
+  constructor(options: ComposeEditorOptions = {}) {
     this.engine = new Engine({ blockSchemas: options.blockSchemas, page: options.initialPage });
 
     this.events = new EventBus();

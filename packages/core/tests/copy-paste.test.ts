@@ -1,6 +1,6 @@
 import { beforeEach, describe, it, expect } from 'vitest';
 import { Engine } from '../src/engine';
-import type { BlockSchema } from '@craftile/types';
+import type { BlockSchema } from '@compose/types';
 
 // Test block schemas
 const testSchemas: BlockSchema[] = [

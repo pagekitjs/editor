@@ -1,6 +1,6 @@
-import { createCraftileEditor, type UiRenderFunctionContext } from '@craftile/editor';
-import CommonPropertiesPlugin from '@craftile/plugin-common-properties';
-import StaticBlocksRenderer from '@craftile/plugin-static-blocks-renderer';
+import { createCraftileEditor, type UiRenderFunctionContext } from '@compose/editor';
+import CommonPropertiesPlugin from '@compose/plugin-common-properties';
+import StaticBlocksRenderer from '@compose/plugin-static-blocks-renderer';
 import CustomPanelPlugin from './custom-panel-plugin';
 import { blockSchemas } from './blockSchemas';
 import { blockRenderers } from './blockRenderers';

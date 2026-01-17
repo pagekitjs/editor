@@ -1,4 +1,4 @@
-import type { BlockSchema } from '@craftile/types';
+import type { BlockSchema } from '@compose/types';
 
 export class BlocksManager {
   protected schemas: Map<string, BlockSchema> = new Map();

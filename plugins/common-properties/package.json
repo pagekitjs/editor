@@ -1,9 +1,9 @@
 {
-  "name": "@craftile/plugin-common-properties",
+  "name": "@compose/plugin-common-properties",
   "version": "1.0.3",
-  "description": "Common block properties fields for craftile editor",
+  "description": "Common block properties fields for compose editor",
   "keywords": [
-    "craftile",
+    "compose",
     "vue",
     "editor",
     "ui",
@@ -12,8 +12,8 @@
   "license": "MIT",
   "authors": [
     {
-      "name": "Eldo Magan",
-      "email": "magan.eldo@gmail.com"
+      "name": "Steve Brain",
+      "email": "stevebrainng@yahoo.com"
     }
   ],
   "type": "module",
@@ -37,9 +37,9 @@
   },
   "devDependencies": {
     "@ark-ui/vue": "^5.24.1",
-    "@craftile/core": "workspace:*",
-    "@craftile/editor": "workspace:*",
-    "@craftile/types": "workspace:*",
+    "@compose/core": "workspace:*",
+    "@compose/editor": "workspace:*",
+    "@compose/types": "workspace:*",
     "@iconify-json/heroicons": "^1.2.2",
     "@tailwindcss/vite": "^4.1.13",
     "@vitejs/plugin-vue": "^6.0.1",
@@ -58,7 +58,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/craftile/editor.git"
+    "url": "git+https://github.com/stevebrainng/compose.git"
   },
   "publishConfig": {
     "access": "public"

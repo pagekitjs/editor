@@ -1,9 +1,9 @@
 import type { App } from 'vue';
-import type { CraftileEditor } from '../editor';
+import type { ComposeEditor } from '../editor';
 
 export interface PluginContext {
   vueApp: App;
-  editor: CraftileEditor;
+  editor: ComposeEditor;
 }
 
-export type CraftileEditorPlugin = (context: PluginContext) => void;
+export type ComposeEditorPlugin = (context: PluginContext) => void;

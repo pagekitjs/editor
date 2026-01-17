@@ -1,8 +1,8 @@
-import type { CraftileEditorPlugin } from '@craftile/editor';
-import type { Block, Region, UpdatesEvent } from '@craftile/types';
+import type { CraftileEditorPlugin } from '@compose/editor';
+import type { Block, Region, UpdatesEvent } from '@compose/types';
 
 // Import the HTML preview client CDN code
-import previewClientCode from '@craftile/preview-client-html/html.cdn.js?raw';
+import previewClientCode from '@compose/preview-client-html/html.cdn.js?raw';
 
 export interface BlockRenderer {
   (props: { id: string; props: Record<string, any>; block: Block; editorAttributes: string; children: string }): string;

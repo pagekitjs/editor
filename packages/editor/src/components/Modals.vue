@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { Dialog } from '@ark-ui/vue';
 import { isVueComponent, isComponentString, isHtmlRenderFunction } from '../utils';
-import type { CraftileEditor } from '../editor';
+import type { ComposeEditor } from '../editor';
 import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
 
-const editor = inject<CraftileEditor>(CRAFTILE_EDITOR_SYMBOL)!;
+const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL)!;
 const { openModals, modals: registeredModals, closeModal } = useUI();
 
 const modals = computed(() => {

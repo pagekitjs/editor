@@ -1,7 +1,7 @@
-import type { BlockSchema } from '@craftile/types';
-import { getRegionId } from '@craftile/core';
+import type { BlockSchema } from '@compose/types';
+import { getRegionId } from '@compose/core';
 import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
-import type { CraftileEditor } from '../editor';
+import type { ComposeEditor } from '../editor';
 
 export interface InsertBlockContext {
   parentId?: string;
@@ -20,10 +20,10 @@ export interface BlockSchemaOption {
 }
 
 export function useBlocksPopover() {
-  const editor = inject<CraftileEditor>(CRAFTILE_EDITOR_SYMBOL);
+  const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL);
 
   if (!editor) {
-    throw new Error('useBlocksPopover must be used within a component that has access to CraftileEditor');
+    throw new Error('useBlocksPopover must be used within a component that has access to ComposeEditor');
   }
 
   // Emit events to communicate with BlocksPopover component

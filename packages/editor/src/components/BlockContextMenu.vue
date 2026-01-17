@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getRegionId } from '@craftile/core';
+import { getRegionId } from '@compose/core';
 import { Menu } from '@ark-ui/vue';
 
 interface Props {

@@ -1,6 +1,6 @@
-import type { WindowMessages } from '@craftile/types';
-import { createParentMessenger, WindowMessenger } from '@craftile/messenger';
-import { EventBus } from '@craftile/event-bus';
+import type { WindowMessages } from '@compose/types';
+import { createParentMessenger, WindowMessenger } from '@compose/messenger';
+import { EventBus } from '@compose/event-bus';
 import { Inspector } from './inspector';
 
 export class PreviewClient extends EventBus {

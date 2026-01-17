@@ -38,10 +38,10 @@ importers:
 
   packages/core:
     dependencies:
-      '@craftile/event-bus':
+      '@compose/event-bus':
         specifier: workspace:*
         version: link:../event-bus
-      '@craftile/types':
+      '@compose/types':
         specifier: workspace:*
         version: link:../types
     devDependencies:
@@ -54,16 +54,16 @@ importers:
 
   packages/editor:
     dependencies:
-      '@craftile/core':
+      '@compose/core':
         specifier: workspace:*
         version: link:../core
-      '@craftile/event-bus':
+      '@compose/event-bus':
         specifier: workspace:*
         version: link:../event-bus
-      '@craftile/messenger':
+      '@compose/messenger':
         specifier: workspace:*
         version: link:../messenger
-      '@craftile/types':
+      '@compose/types':
         specifier: workspace:*
         version: link:../types
       vue:
@@ -119,13 +119,13 @@ importers:
 
   packages/preview-client:
     devDependencies:
-      '@craftile/event-bus':
+      '@compose/event-bus':
         specifier: workspace:*
         version: link:../event-bus
-      '@craftile/messenger':
+      '@compose/messenger':
         specifier: workspace:*
         version: link:../messenger
-      '@craftile/types':
+      '@compose/types':
         specifier: workspace:*
         version: link:../types
       typescript:
@@ -140,10 +140,10 @@ importers:
 
   packages/preview-client-html:
     devDependencies:
-      '@craftile/preview-client':
+      '@compose/preview-client':
         specifier: workspace:*
         version: link:../preview-client
-      '@craftile/types':
+      '@compose/types':
         specifier: workspace:*
         version: link:../types
       jsdom:
@@ -169,16 +169,16 @@ importers:
 
   playground:
     dependencies:
-      '@craftile/editor':
+      '@compose/editor':
         specifier: workspace:*
         version: link:../packages/editor
-      '@craftile/plugin-common-properties':
+      '@compose/plugin-common-properties':
         specifier: workspace:*
         version: link:../plugins/common-properties
-      '@craftile/plugin-static-blocks-renderer':
+      '@compose/plugin-static-blocks-renderer':
         specifier: workspace:*
         version: link:../plugins/static-blocks-renderer
-      '@craftile/types':
+      '@compose/types':
         specifier: workspace:*
         version: link:../packages/types
     devDependencies:
@@ -194,13 +194,13 @@ importers:
       '@ark-ui/vue':
         specifier: ^5.24.1
         version: 5.24.1(vue@3.5.21(typescript@5.8.3))
-      '@craftile/core':
+      '@compose/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@craftile/editor':
+      '@compose/editor':
         specifier: workspace:*
         version: link:../../packages/editor
-      '@craftile/types':
+      '@compose/types':
         specifier: workspace:*
         version: link:../../packages/types
       '@iconify-json/heroicons':
@@ -242,16 +242,16 @@ importers:
 
   plugins/static-blocks-renderer:
     devDependencies:
-      '@craftile/core':
+      '@compose/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@craftile/editor':
+      '@compose/editor':
         specifier: workspace:*
         version: link:../../packages/editor
-      '@craftile/preview-client-html':
+      '@compose/preview-client-html':
         specifier: workspace:*
         version: link:../../packages/preview-client-html
-      '@craftile/types':
+      '@compose/types':
         specifier: workspace:*
         version: link:../../packages/types
       typescript:

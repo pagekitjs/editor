@@ -2,13 +2,13 @@
 import { useUI } from '../composables/ui';
 import { useI18n } from '../composables/i18n';
 import { isComponentString, isHtmlRenderFunction, isVueComponent } from '../utils';
-import type { CraftileEditor } from '../editor';
+import type { ComposeEditor } from '../editor';
 import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
 
 const { t } = useI18n();
 const { activeSidebarPanel, setActiveSidebarPanel, sidebarPanels } = useUI();
 
-const editor = inject<CraftileEditor>(CRAFTILE_EDITOR_SYMBOL)!;
+const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL)!;
 </script>
 
 <template>

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { Page } from '@craftile/types';
+import type { Page } from '@compose/types';
 import { SetBlockNameCommand } from '../../src/commands/set-block-name';
 
 const testPage: Page = {

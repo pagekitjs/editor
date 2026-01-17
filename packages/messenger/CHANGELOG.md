@@ -1,4 +1,4 @@
-# @craftile/messenger
+# @compose/messenger
 
 ## 1.0.3
 

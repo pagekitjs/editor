@@ -1,9 +1,9 @@
 {
-  "name": "@craftile/core",
+  "name": "@compose/core",
   "version": "1.0.3",
-  "description": "Framework-agnostic block editor engine for Craftile",
+  "description": "Framework-agnostic block editor engine for Compose",
   "keywords": [
-    "craftile",
+    "compose",
     "block-editor",
     "cms",
     "editor",
@@ -12,8 +12,8 @@
   "license": "MIT",
   "authors": [
     {
-      "name": "Eldo Magan",
-      "email": "magan.eldo@gmail.com"
+      "name": "Steve Brain",
+      "email": "stevebrainng@yahoo.com"
     }
   ],
   "type": "module",
@@ -29,8 +29,8 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@craftile/event-bus": "workspace:*",
-    "@craftile/types": "workspace:*"
+    "@compose/event-bus": "workspace:*",
+    "@compose/types": "workspace:*"
   },
   "devDependencies": {
     "vitest": "^3.2.4",
@@ -41,7 +41,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/craftile/editor.git"
+    "url": "git+https://github.com/stevebrainng/compose.git"
   },
   "publishConfig": {
     "access": "public"

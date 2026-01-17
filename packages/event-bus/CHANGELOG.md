@@ -1,4 +1,4 @@
-# @craftile/event-bus
+# @compose/event-bus
 
 ## 1.0.3
 

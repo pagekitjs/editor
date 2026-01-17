@@ -6,6 +6,10 @@ const variantClasses = {
   accent: 'bg-accent text-accent-foreground hover:bg-accent/90',
   sutble: 'bg-accent-foreground text-accent',
   destructive: 'bg-red-600 text-white hover:bg-red-700',
+  rounded_full: 'rounded-full',
+  rounded_lg: 'rounded-lg',
+  rounded_md: 'rounded-md',
+  rounded_sm: 'rounded-sm',
 } as const;
 
 const sizeClasses = {
@@ -49,7 +53,7 @@ const isDisabled = computed(() => props.disabled || props.loading);
 
 <template>
   <button
-    class="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer relative"
+    class="inline-flex items-center justify-center gap-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer relative"
     :class="[
       variantClasses[variant],
       props.square ? squareSizeClasses[size] : sizeClasses[size],

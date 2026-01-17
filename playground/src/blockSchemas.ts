@@ -1,4 +1,4 @@
-import type { BlockSchema } from '@craftile/types';
+import type { BlockSchema } from '@compose/types';
 
 export const blockSchemas: BlockSchema[] = [
   {

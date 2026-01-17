@@ -1,9 +1,9 @@
-import { CraftileEditor } from './../editor';
-import type { PropertyField } from '@craftile/types';
+import { ComposeEditor } from './../editor';
+import type { PropertyField } from '@compose/types';
 import type { Component } from 'vue';
 
 export interface UiRenderFunctionContext {
-  editor: CraftileEditor;
+  editor: ComposeEditor;
 }
 
 export type UiRenderFunction = Component | string | ((context: UiRenderFunctionContext) => HTMLElement);
@@ -18,7 +18,7 @@ export interface SidebarPanel {
 
 export interface HeaderActionButtonClickContext {
   toggleLoading: () => void;
-  editor: CraftileEditor;
+  editor: ComposeEditor;
 }
 
 export interface HeaderActionButton {

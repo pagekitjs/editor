@@ -43,7 +43,7 @@ export default defineConfig({
 
   css: {
     postcss: {
-      plugins: [PrefixWrap('.__craftile')],
+      plugins: [PrefixWrap('.__compose')],
     },
   },
 
@@ -53,7 +53,7 @@ export default defineConfig({
         index: 'src/index.ts',
         ui: 'src/ui.ts',
       },
-      name: 'CraftileEditor',
+      name: 'ComposeEditor',
       formats: ['es'],
     },
     rollupOptions: {

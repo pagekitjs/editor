@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { VueDraggable, type SortableEvent } from 'vue-draggable-plus';
-import { getRegionId } from '@craftile/core';
+import { getRegionId } from '@compose/core';
 import CollapseAllIcon from './CollapseAllIcon.vue';
 import type { InsertBlockContext } from '../composables/blocks-popover';
 

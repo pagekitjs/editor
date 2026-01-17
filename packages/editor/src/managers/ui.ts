@@ -1,6 +1,6 @@
 import { createToaster } from '@ark-ui/vue/toast';
-import type { EventBus } from '@craftile/event-bus';
-import type { BlockStructure } from '@craftile/types';
+import type { EventBus } from '@compose/event-bus';
+import type { BlockStructure } from '@compose/types';
 import type {
   ConfigurationPanel,
   HeaderAction,

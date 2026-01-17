@@ -1,5 +1,5 @@
 {
-  "name": "@craftile/editor",
+  "name": "@compose/editor",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -19,8 +19,8 @@
   "license": "MIT",
   "authors": [
     {
-      "name": "Eldo Magan",
-      "email": "magan.eldo@gmail.com"
+      "name": "Steve Brain",
+      "email": "stevebrainng@yahoo.com"
     }
   ],
   "packageManager": "pnpm@10.16.1",

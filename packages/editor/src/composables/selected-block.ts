@@ -1,12 +1,12 @@
-import { getRegionId } from '@craftile/core';
+import { getRegionId } from '@compose/core';
 import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
-import type { CraftileEditor } from '../editor';
+import type { ComposeEditor } from '../editor';
 
 export function useSelectedBlock() {
-  const editor = inject<CraftileEditor>(CRAFTILE_EDITOR_SYMBOL);
+  const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL);
 
   if (!editor) {
-    throw new Error('useSelectedBlock must be used within a component that has access to CraftileEditor');
+    throw new Error('useSelectedBlock must be used within a component that has access to ComposeEditor');
   }
 
   const { regions, blocks, moveBlock, duplicateBlock, toggleBlock, removeBlock } = useCraftileEngine();

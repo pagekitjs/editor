@@ -1,5 +1,5 @@
-import { PreviewClient } from '@craftile/preview-client';
-import type { Block, MoveInstruction, Region, UpdatesEvent, WindowMessages } from '@craftile/types';
+import { PreviewClient } from '@compose/preview-client';
+import type { Block, MoveInstruction, Region, UpdatesEvent, WindowMessages } from '@compose/types';
 import morphdom from 'morphdom';
 
 const getRegionId = (r: Region) => r.id || r.name;

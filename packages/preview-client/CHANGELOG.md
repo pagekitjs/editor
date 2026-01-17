@@ -1,4 +1,4 @@
-# @craftile/preview-client
+# @compose/preview-client
 
 ## 1.0.3
 

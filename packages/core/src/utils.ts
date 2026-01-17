@@ -1,4 +1,4 @@
-import type { Region } from '@craftile/types';
+import type { Region } from '@compose/types';
 
 export const generateId = (): string => {
   if (crypto.randomUUID) {

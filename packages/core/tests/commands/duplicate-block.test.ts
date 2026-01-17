@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { DuplicateBlockCommand } from '../../src/commands/duplicate-block';
-import type { Page } from '@craftile/types';
+import type { Page } from '@compose/types';
 
 const testPage: Page = {
   blocks: {

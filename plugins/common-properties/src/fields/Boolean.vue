@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { PropertyField } from '@craftile/types';
+import type { PropertyField } from '@compose/types';
 import { Switch } from '@ark-ui/vue/switch';
 
 interface Props {

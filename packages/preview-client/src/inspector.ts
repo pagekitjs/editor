@@ -1,5 +1,5 @@
-import type { WindowMessenger } from '@craftile/messenger';
-import type { WindowMessages } from '@craftile/types';
+import type { WindowMessenger } from '@compose/messenger';
+import type { WindowMessages } from '@compose/types';
 
 export class Inspector {
   private active = true;

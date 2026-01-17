@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PropertyField } from '@craftile/types';
+import type { PropertyField } from '@compose/types';
 import { Field } from '@ark-ui/vue/field';
 
 interface Props {

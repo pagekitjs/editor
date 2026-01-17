@@ -1,13 +1,13 @@
 import { computed, inject, toRaw } from 'vue';
-import { getRegionId } from '@craftile/core';
+import { getRegionId } from '@compose/core';
 import { useCraftileEngine } from './craftile-engine';
-import type { CraftileEditor } from '../editor';
+import type { ComposeEditor } from '../editor';
 import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
 
 export function useClipboard() {
-  const editor = inject<CraftileEditor>(CRAFTILE_EDITOR_SYMBOL);
+  const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL);
   if (!editor) {
-    throw new Error('useClipboard must be used within a component that has access to CraftileEditor');
+    throw new Error('useClipboard must be used within a component that has access to ComposeEditor');
   }
 
   const { engine, pasteBlock } = useCraftileEngine();

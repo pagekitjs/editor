@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
-import type { CraftileEditor } from '../editor';
+import type { ComposeEditor } from '../editor';
 import type { HeaderAction } from '../types/ui';
 import { isComponentString, isHtmlRenderFunction, isVueComponent } from '../utils';
 
@@ -8,7 +8,7 @@ const props = defineProps<{
   action: HeaderAction;
 }>();
 
-const editor = inject<CraftileEditor>(CRAFTILE_EDITOR_SYMBOL)!;
+const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL)!;
 
 const loading = ref(false);
 

@@ -1,4 +1,4 @@
-import type { Block, Page } from '@craftile/types';
+import type { Block, Page } from '@compose/types';
 import type { Command, EngineEmitFn } from '../types';
 import { getRegionId } from '../utils';
 

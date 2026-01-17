@@ -103,7 +103,7 @@ For detailed specifications, visit https://www.conventionalcommits.org/ or check
 
 ### Pull Request Steps
 
-1. Fork the craftile/editor repository and clone your fork
+1. Fork the compose/editor repository and clone your fork
 
 2. Create a new branch from the `main` branch following the convention `[type/scope]`. Examples: `fix/keyboard-shortcuts` or `docs/readme-update`. The `type` should be a conventional commit type, and `scope` is a brief description of the work area.
 
@@ -133,7 +133,7 @@ We'd love that! Please reach out to the core team by opening an issue or discuss
 
 ## Want to build a plugin?
 
-Craftile Editor is designed for extensibility through plugins. You can contribute by:
+Compose Editor is designed for extensibility through plugins. You can contribute by:
 
 - Creating new property field types
 - Building block renderers for different frameworks
@@ -144,4 +144,4 @@ Explore existing plugins in the `plugins/` directory for inspiration.
 
 ## License
 
-By contributing code to the craftile/editor GitHub repository, you agree to license your contribution under the MIT license.
+By contributing code to the compose/editor GitHub repository, you agree to license your contribution under the MIT license.

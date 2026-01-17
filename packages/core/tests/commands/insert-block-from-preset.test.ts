@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { BlockSchema, Page } from '@craftile/types';
+import type { BlockSchema, Page } from '@compose/types';
 import { InsertBlockFromPresetCommand } from '../../src/commands/insert-block-from-preset';
 import { BlocksManager } from '../../src/blocks-manager';
 

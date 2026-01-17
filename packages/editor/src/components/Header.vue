@@ -7,7 +7,7 @@ const rightActions = computed(() => headerActions.value.filter((action) => actio
 </script>
 
 <template>
-  <header class="h-14 flex items-center justify-between relative z-50 px-4 border-b bg-white">
+  <header class="h-8 flex items-center justify-between relative z-50 border-b bg-white dark:bg-gray-800">
     <div class="flex items-center gap-2">
       <HeaderActionRenderer v-for="action in leftActions" :key="action.id" :action="action" />
     </div>

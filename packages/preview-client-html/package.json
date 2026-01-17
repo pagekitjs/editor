@@ -1,9 +1,9 @@
 {
-  "name": "@craftile/preview-client-html",
+  "name": "@compose/preview-client-html",
   "version": "1.0.3",
-  "description": "HTML preview client for static block rendering in Craftile",
+  "description": "HTML preview client for static block rendering in Compose",
   "keywords": [
-    "craftile",
+    "compose",
     "preview",
     "html",
     "static",
@@ -36,8 +36,8 @@
     "build": "tsc && vite build && vite build --mode cdn"
   },
   "devDependencies": {
-    "@craftile/preview-client": "workspace:*",
-    "@craftile/types": "workspace:*",
+    "@compose/preview-client": "workspace:*",
+    "@compose/types": "workspace:*",
     "morphdom": "^2.7.5",
     "jsdom": "^25.0.1",
     "typescript": "~5.8.3",
@@ -47,7 +47,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/craftile/editor.git"
+    "url": "git+https://github.com/compose/editor.git"
   },
   "publishConfig": {
     "access": "public"

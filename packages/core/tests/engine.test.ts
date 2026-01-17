@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { Engine } from '../src/engine';
-import type { BlockSchema, Page } from '@craftile/types';
+import type { BlockSchema, Page } from '@compose/types';
 
 const testPage: Page = {
   blocks: {

@@ -1,6 +1,6 @@
 import type { Command, EngineEmitFn } from '../types';
 import { getRegionId } from '../utils';
-import type { Block, Page } from '@craftile/types';
+import type { Block, Page } from '@compose/types';
 import { generateId } from '../utils';
 
 export interface DuplicateBlockOptions {

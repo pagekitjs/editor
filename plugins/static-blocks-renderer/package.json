@@ -1,9 +1,9 @@
 {
-  "name": "@craftile/plugin-static-blocks-renderer",
+  "name": "@compose/plugin-static-blocks-renderer",
   "version": "1.0.3",
-  "description": "Craftile plugin for static HTML block rendering",
+  "description": "Compose plugin for static HTML block rendering",
   "keywords": [
-    "craftile",
+    "compose",
     "plugin",
     "static",
     "rendering",
@@ -36,17 +36,17 @@
     "build": "tsc && vite build"
   },
   "devDependencies": {
-    "@craftile/core": "workspace:*",
-    "@craftile/editor": "workspace:*",
-    "@craftile/preview-client-html": "workspace:*",
-    "@craftile/types": "workspace:*",
+    "@compose/core": "workspace:*",
+    "@compose/editor": "workspace:*",
+    "@compose/preview-client-html": "workspace:*",
+    "@compose/types": "workspace:*",
     "typescript": "~5.8.3",
     "vite": "^7.0.0",
     "vite-plugin-dts": "^4.5.4"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/craftile/editor.git"
+    "url": "git+https://github.com/stevebrainng/compose.git"
   },
   "publishConfig": {
     "access": "public"

@@ -1,11 +1,11 @@
-import type { CraftileEditor } from '../editor';
+import type { ComposeEditor } from '../editor';
 import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
 
 export function useInspector() {
-  const editor = inject<CraftileEditor>(CRAFTILE_EDITOR_SYMBOL);
+  const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL);
 
   if (!editor) {
-    throw new Error('useInspector must be used within a component that has access to CraftileEditor');
+    throw new Error('useInspector must be used within a component that has access to ComposeEditor');
   }
 
   const isEnabled = computed(() => editor.inspector.state.enabled);

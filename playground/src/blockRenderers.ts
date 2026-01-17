@@ -1,4 +1,4 @@
-import type { BlockRenderer } from '@craftile/plugin-static-blocks-renderer';
+import type { BlockRenderer } from '@compose/plugin-static-blocks-renderer';
 
 function escapeHtml(text: string): string {
   const div = { innerHTML: '' } as any;
