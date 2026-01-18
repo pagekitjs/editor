@@ -1,4 +1,4 @@
-# @compose/messenger
+# @composely/messenger
 
 ## 1.0.3
 

@@ -1,5 +1,5 @@
-import { createIframeMessenger, type TypedMessage, type WindowMessenger } from '@compose/messenger';
-import type { WindowMessages } from '@compose/types';
+import { createIframeMessenger, type TypedMessage, type WindowMessenger } from '@composely/messenger';
+import type { WindowMessages } from '@composely/types';
 
 export interface PreviewState {
   previewUrl: string;

@@ -1,5 +1,5 @@
 import { computed, inject, toRaw } from 'vue';
-import { getRegionId } from '@compose/core';
+import { getRegionId } from '@composely/core';
 import { useCraftileEngine } from './craftile-engine';
 import type { ComposeEditor } from '../editor';
 import { CRAFTILE_EDITOR_SYMBOL } from '../constants';

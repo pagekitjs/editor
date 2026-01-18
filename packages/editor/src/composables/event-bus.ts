@@ -1,4 +1,4 @@
-import type { EventBus } from '@compose/event-bus';
+import type { EventBus } from '@composely/event-bus';
 import type { ComposeEditor } from '../editor';
 import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
 

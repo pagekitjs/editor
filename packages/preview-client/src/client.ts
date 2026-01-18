@@ -1,6 +1,6 @@
-import type { WindowMessages } from '@compose/types';
-import { createParentMessenger, WindowMessenger } from '@compose/messenger';
-import { EventBus } from '@compose/event-bus';
+import type { WindowMessages } from '@composely/types';
+import { createParentMessenger, WindowMessenger } from '@composely/messenger';
+import { EventBus } from '@composely/event-bus';
 import { Inspector } from './inspector';
 
 export class PreviewClient extends EventBus {

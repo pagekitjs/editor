@@ -1,7 +1,7 @@
 import { createApp, h, provide, type App } from 'vue';
-import { Engine } from '@compose/core';
-import { EventBus } from '@compose/event-bus';
-import type { Block, BlockSchema, Page } from '@compose/types';
+import { Engine } from '@composely/core';
+import { EventBus } from '@composely/event-bus';
+import type { Block, BlockSchema, Page } from '@composely/types';
 
 import Editor from './components/Editor.vue';
 import { CRAFTILE_EDITOR_SYMBOL } from './constants';

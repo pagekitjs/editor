@@ -1,6 +1,6 @@
 {
-  "name": "@compose/types",
-  "version": "1.0.3",
+  "name": "@composely/types",
+  "version": "1.0.0",
   "description": "Shared TypeScript type definitions for Compose Editor",
   "keywords": [
     "compose",
@@ -24,9 +24,9 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/stevebrainng/compose.git"
+    "url": "git+https://gitlab.com/utaptech/composely.git"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "restricted"
   }
 }

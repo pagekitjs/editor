@@ -1,4 +1,4 @@
-# @compose/event-bus
+# @composely/event-bus
 
 ## 1.0.3
 

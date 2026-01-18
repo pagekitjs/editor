@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PropertyField } from '@compose/types';
+import type { PropertyField } from '@composely/types';
 import { isComponentString, isHtmlRenderFunction, isVueComponent } from '../utils';
 import ResponsivePropertyField from './ResponsivePropertyField.vue';
 

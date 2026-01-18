@@ -1,5 +1,5 @@
-import type { BlockSchema } from '@compose/types';
-import { getRegionId } from '@compose/core';
+import type { BlockSchema } from '@composely/types';
+import { getRegionId } from '@composely/core';
 import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
 import type { ComposeEditor } from '../editor';
 

@@ -1,5 +1,5 @@
-import type { EventBus } from '@compose/event-bus';
-import type { Engine } from '@compose/core';
+import type { EventBus } from '@composely/event-bus';
+import type { Engine } from '@composely/core';
 import type { PreviewManager } from './preview';
 import type { UIManager } from './ui';
 

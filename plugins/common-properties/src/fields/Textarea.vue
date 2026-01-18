@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Field } from '@ark-ui/vue/field';
-import type { PropertyField } from '@compose/types';
+import type { PropertyField } from '@composely/types';
 
 interface Props {
   field: PropertyField;

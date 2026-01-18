@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { Engine } from '../src/engine';
-import type { BlockSchema, Page } from '@compose/types';
+import type { BlockSchema, Page } from '@composely/types';
 
 const testPage: Page = {
   blocks: {

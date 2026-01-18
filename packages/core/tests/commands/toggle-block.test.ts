@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { Page } from '@compose/types';
+import type { Page } from '@composely/types';
 import { ToggleBlockCommand } from '../../src/commands/toggle-block';
 
 const testPage: Page = {

@@ -1,6 +1,6 @@
 {
-  "name": "@compose/preview-client-html",
-  "version": "1.0.3",
+  "name": "@composely/preview-client-html",
+  "version": "1.0.0",
   "description": "HTML preview client for static block rendering in Compose",
   "keywords": [
     "compose",
@@ -36,8 +36,8 @@
     "build": "tsc && vite build && vite build --mode cdn"
   },
   "devDependencies": {
-    "@compose/preview-client": "workspace:*",
-    "@compose/types": "workspace:*",
+    "@composely/preview-client": "workspace:*",
+    "@composely/types": "workspace:*",
     "morphdom": "^2.7.5",
     "jsdom": "^25.0.1",
     "typescript": "~5.8.3",
@@ -47,9 +47,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/compose/editor.git"
+    "url": "git+https://gitlab.com/utaptech/composely.git"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "restricted"
   }
 }

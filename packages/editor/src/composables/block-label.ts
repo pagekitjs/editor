@@ -1,4 +1,4 @@
-import type { Block, BlockSchema } from '@compose/types';
+import type { Block, BlockSchema } from '@composely/types';
 import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
 import type { ComposeEditor } from '../editor';
 

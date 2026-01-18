@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { Slider } from '@ark-ui/vue/slider';
 import { NumberInput } from '@ark-ui/vue/number-input';
-import type { PropertyField } from '@compose/types';
+import type { PropertyField } from '@composely/types';
 
 interface RangeField extends PropertyField {
   min?: number;

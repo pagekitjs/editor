@@ -8,7 +8,7 @@ There are many ways you can contribute to open source, and we value all of them.
 
 Follow these steps to get up and running with Craftile Editor development:
 
-1. Fork the repository (click the <kbd>Fork</kbd> button at the top right of [this page](https://github.com/craftile/editor))
+1. Fork the repository (click the <kbd>Fork</kbd> button at the top right of [this page](https://github.com/stevebrainng/compose))
 
 2. Clone your fork locally
 
@@ -115,7 +115,7 @@ For detailed specifications, visit https://www.conventionalcommits.org/ or check
 
 ```typescript
 // Example
-const editor = createCraftileEditor({
+const editor = createComposeEditor({
   el: '#app',
   blockSchemas: [...]
 })

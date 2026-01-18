@@ -1,6 +1,6 @@
 {
-  "name": "@compose/editor",
-  "version": "1.0.3",
+  "name": "@composely/editor",
+  "version": "1.0.0",
   "description": "Vue.js-based editor UI components for compose blocks engine",
   "keywords": [
     "compose",
@@ -40,10 +40,10 @@
     "build": "tsc && vite build"
   },
   "dependencies": {
-    "@compose/core": "workspace:*",
-    "@compose/event-bus": "workspace:*",
-    "@compose/messenger": "workspace:*",
-    "@compose/types": "workspace:*",
+    "@composely/core": "workspace:*",
+    "@composely/event-bus": "workspace:*",
+    "@composely/messenger": "workspace:*",
+    "@composely/types": "workspace:*",
     "vue": "^3.5.17",
     "vue-draggable-plus": "^0.6.0"
   },
@@ -64,9 +64,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/stevebrainng/compose.git"
+    "url": "git+https://gitlab.com/utaptech/composely.git"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "restricted"
   }
 }

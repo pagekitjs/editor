@@ -1,4 +1,4 @@
-import type { Block, Page } from '@compose/types';
+import type { Block, Page } from '@composely/types';
 import { getRegionId } from '../utils';
 import type { Command, EngineEmitFn } from '../types';
 

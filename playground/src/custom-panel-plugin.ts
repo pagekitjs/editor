@@ -1,5 +1,5 @@
-import type { ComposeEditorPlugin } from '@compose/editor';
-import { PropertyField } from '@compose/editor/ui';
+import type { ComposeEditorPlugin } from '@composely/editor';
+import { PropertyField } from '@composely/editor/ui';
 import { defineComponent, h, ref } from 'vue';
 
 /**
@@ -27,7 +27,7 @@ const CustomPanel = defineComponent({
         h(
           'p',
           { class: 'text-sm text-gray-600 mb-4' },
-          'This demonstrates the PropertyField component exported from @compose/editor/ui'
+          'This demonstrates the PropertyField component exported from @composely/editor/ui'
         ),
 
         h(PropertyField, {

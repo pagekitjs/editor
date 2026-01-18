@@ -1,6 +1,6 @@
 {
-  "name": "@compose/preview-client",
-  "version": "1.0.3",
+  "name": "@composely/preview-client",
+  "version": "1.0.0",
   "description": "Browser client for Compose editor preview iframe functionality",
   "keywords": [
     "compose",
@@ -37,18 +37,18 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "@compose/event-bus": "workspace:*",
-    "@compose/messenger": "workspace:*",
-    "@compose/types": "workspace:*",
+    "@composely/event-bus": "workspace:*",
+    "@composely/messenger": "workspace:*",
+    "@composely/types": "workspace:*",
     "typescript": "^5.8.4",
     "vite": "^7.0.0",
     "vite-plugin-dts": "^4.3.0"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/stevebrainng/compose.git"
+    "url": "git+https://gitlab.com/utaptech/composely.git"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "restricted"
   }
 }

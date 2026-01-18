@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getRegionId } from '@compose/core';
+import { getRegionId } from '@composely/core';
 import { Menu } from '@ark-ui/vue';
 
 interface Props {

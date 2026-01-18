@@ -1,4 +1,4 @@
-import { getRegionId } from '@compose/core';
+import { getRegionId } from '@composely/core';
 import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
 import type { ComposeEditor } from '../editor';
 

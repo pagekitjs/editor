@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { Page } from '@compose/types';
+import type { Page } from '@composely/types';
 import { MoveBlockCommand } from '../../src/commands/move-block';
 
 const testPage: Page = {

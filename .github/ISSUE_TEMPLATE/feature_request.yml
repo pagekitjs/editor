@@ -37,7 +37,7 @@ body:
       placeholder: |
         ```typescript
         // Example API usage
-        const editor = createCraftileEditor({
+        const editor = createComposeEditor({
           // your proposed API here
         })
         ```

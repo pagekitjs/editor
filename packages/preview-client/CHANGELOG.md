@@ -1,4 +1,4 @@
-# @compose/preview-client
+# @composely/preview-client
 
 ## 1.0.3
 

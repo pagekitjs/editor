@@ -44,7 +44,7 @@ body:
     id: "craftile-version"
     attributes:
       label: "Craftile Editor Version"
-      description: "The version of @compose/editor you're using"
+      description: "The version of @composely/editor you're using"
       placeholder: "0.1.0"
     validations:
       required: true

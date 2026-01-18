@@ -1,5 +1,5 @@
-import type { WindowMessenger } from '@compose/messenger';
-import type { WindowMessages } from '@compose/types';
+import type { WindowMessenger } from '@composely/messenger';
+import type { WindowMessages } from '@composely/types';
 
 export class Inspector {
   private active = true;

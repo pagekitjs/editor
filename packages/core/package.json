@@ -1,6 +1,6 @@
 {
-  "name": "@compose/core",
-  "version": "1.0.3",
+  "name": "@composely/core",
+  "version": "1.0.0",
   "description": "Framework-agnostic block editor engine for Compose",
   "keywords": [
     "compose",
@@ -29,8 +29,8 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@compose/event-bus": "workspace:*",
-    "@compose/types": "workspace:*"
+    "@composely/event-bus": "workspace:*",
+    "@composely/types": "workspace:*"
   },
   "devDependencies": {
     "vitest": "^3.2.4",
@@ -41,9 +41,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/stevebrainng/compose.git"
+    "url": "git+https://gitlab.com/utaptech/composely.git"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "restricted"
   }
 }

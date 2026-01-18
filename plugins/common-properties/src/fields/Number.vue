@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PropertyField } from '@compose/types';
+import type { PropertyField } from '@composely/types';
 import { NumberInput } from '@ark-ui/vue/number-input';
 import { computed } from 'vue';
 

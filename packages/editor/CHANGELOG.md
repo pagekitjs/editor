@@ -1,24 +1,24 @@
-# @compose/editor
+# @composely/editor
 
 ## 1.0.3
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/core@1.0.3
-  - @compose/event-bus@1.0.3
-  - @compose/messenger@1.0.3
-  - @compose/types@1.0.3
+  - @composely/core@1.0.3
+  - @composely/event-bus@1.0.3
+  - @composely/messenger@1.0.3
+  - @composely/types@1.0.3
 
 ## 1.0.2
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/core@1.0.2
-  - @compose/event-bus@1.0.2
-  - @compose/messenger@1.0.2
-  - @compose/types@1.0.2
+  - @composely/core@1.0.2
+  - @composely/event-bus@1.0.2
+  - @composely/messenger@1.0.2
+  - @composely/types@1.0.2
 
 ## 1.0.1
 
@@ -30,15 +30,15 @@
 
   ```typescript
   // Now available
-  import { ComposeEditor } from '@compose/editor';
-  import type { ComposeEditor } from '@compose/editor';
+  import { ComposeEditor } from '@composely/editor';
+  import type { ComposeEditor } from '@composely/editor';
   ```
 
 - Updated dependencies []:
-  - @compose/core@1.0.1
-  - @compose/event-bus@1.0.1
-  - @compose/messenger@1.0.1
-  - @compose/types@1.0.1
+  - @composely/core@1.0.1
+  - @composely/event-bus@1.0.1
+  - @composely/messenger@1.0.1
+  - @composely/types@1.0.1
 
 ## 1.0.0
 
@@ -53,13 +53,13 @@
   This release adds support for optional `id` field on regions, allowing regions to have a unique identifier separate from their display name.
 
   ## Breaking Changes
-  - **@compose/core**: Renamed `regionName` to `regionId` in all engine events (`block:insert`, `block:move`, `block:duplicate`, `block:remove`)
-  - **@compose/core**: Engine methods now use `regionId` parameter instead of `regionName`
-  - **@compose/types**: `EngineEvents` interfaces now use `regionId` and `sourceRegionId` fields
+  - **@composely/core**: Renamed `regionName` to `regionId` in all engine events (`block:insert`, `block:move`, `block:duplicate`, `block:remove`)
+  - **@composely/core**: Engine methods now use `regionId` parameter instead of `regionName`
+  - **@composely/types**: `EngineEvents` interfaces now use `regionId` and `sourceRegionId` fields
 
   ## New Features
-  - **@compose/types**: Added optional `id` field to `Region` interface
-  - **@compose/core**: Added `getRegionId()` helper function that returns `region.id || region.name`
+  - **@composely/types**: Added optional `id` field to `Region` interface
+  - **@composely/core**: Added `getRegionId()` helper function that returns `region.id || region.name`
   - Regions now support both `id` (unique identifier) and `name` (display label)
   - Automatic fallback to `name` when `id` is not provided for backward compatibility
 
@@ -100,10 +100,10 @@
   ```
 
 - Updated dependencies [[`668c3d9`](https://github.com/compose/editor/commit/668c3d90abcbbf6835c78be991d0896bad020500)]:
-  - @compose/types@1.0.0
-  - @compose/core@1.0.0
-  - @compose/event-bus@1.0.0
-  - @compose/messenger@1.0.0
+  - @composely/types@1.0.0
+  - @composely/core@1.0.0
+  - @composely/event-bus@1.0.0
+  - @composely/messenger@1.0.0
 
 ## 0.11.0
 
@@ -118,10 +118,10 @@
 - [`cd9d14d`](https://github.com/compose/editor/commit/cd9d14de043a1cefc04dd574b9d001ca941c6488) Thanks [@eldomagan](https://github.com/eldomagan)! - Fix property field responsive device selector positioning.
 
 - Updated dependencies []:
-  - @compose/core@0.11.0
-  - @compose/event-bus@0.11.0
-  - @compose/messenger@0.11.0
-  - @compose/types@0.11.0
+  - @composely/core@0.11.0
+  - @composely/event-bus@0.11.0
+  - @composely/messenger@0.11.0
+  - @composely/types@0.11.0
 
 ## 0.10.0
 
@@ -132,20 +132,20 @@
 ### Patch Changes
 
 - Updated dependencies [[`b4edf64`](https://github.com/compose/editor/commit/b4edf64c5994c4b5341fb71604c24d89e9e0a27a)]:
-  - @compose/types@0.10.0
-  - @compose/core@0.10.0
-  - @compose/event-bus@0.10.0
-  - @compose/messenger@0.10.0
+  - @composely/types@0.10.0
+  - @composely/core@0.10.0
+  - @composely/event-bus@0.10.0
+  - @composely/messenger@0.10.0
 
 ## 0.9.0
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/core@0.9.0
-  - @compose/event-bus@0.9.0
-  - @compose/messenger@0.9.0
-  - @compose/types@0.9.0
+  - @composely/core@0.9.0
+  - @composely/event-bus@0.9.0
+  - @composely/messenger@0.9.0
+  - @composely/types@0.9.0
 
 ## 0.8.1
 
@@ -154,10 +154,10 @@
 - [`b9a6a8e`](https://github.com/compose/editor/commit/b9a6a8e489dcc68b81ec7a2d633935f19a61c26c) Thanks [@eldomagan](https://github.com/eldomagan)! - Clear selection and hover overlay state when preview page changes. When a new preview page loads (via loadFromHtml or URL change), both the selected block and hovered block states are now cleared to prevent stale overlays and references to blocks that no longer exist in the new preview.
 
 - Updated dependencies []:
-  - @compose/core@0.8.1
-  - @compose/event-bus@0.8.1
-  - @compose/messenger@0.8.1
-  - @compose/types@0.8.1
+  - @composely/core@0.8.1
+  - @composely/event-bus@0.8.1
+  - @composely/messenger@0.8.1
+  - @composely/types@0.8.1
 
 ## 0.8.0
 
@@ -168,10 +168,10 @@
 ### Patch Changes
 
 - Updated dependencies [[`1e939d3`](https://github.com/compose/editor/commit/1e939d305f2cb66d759413d3938ac3c371933b3d)]:
-  - @compose/types@0.8.0
-  - @compose/core@0.8.0
-  - @compose/event-bus@0.8.0
-  - @compose/messenger@0.8.0
+  - @composely/types@0.8.0
+  - @composely/core@0.8.0
+  - @composely/event-bus@0.8.0
+  - @composely/messenger@0.8.0
 
 ## 0.7.3
 
@@ -180,10 +180,10 @@
 - [`ded9149`](https://github.com/compose/editor/commit/ded9149c616c75ce49b3702e6a4fad3395bc670a) Thanks [@eldomagan](https://github.com/eldomagan)! - Fix reactivity issue when updating block properties. Use toRaw() to unwrap Vue proxies before passing property values to the engine, preventing potential structuredClone errors.
 
 - Updated dependencies []:
-  - @compose/core@0.7.3
-  - @compose/event-bus@0.7.3
-  - @compose/messenger@0.7.3
-  - @compose/types@0.7.3
+  - @composely/core@0.7.3
+  - @composely/event-bus@0.7.3
+  - @composely/messenger@0.7.3
+  - @composely/types@0.7.3
 
 ## 0.7.2
 
@@ -192,10 +192,10 @@
 - [`7e70822`](https://github.com/compose/editor/commit/7e708225d7cb605c1966ff172d220cc256b5d689) Thanks [@eldomagan](https://github.com/eldomagan)! - Fix reactivity issue when updating block properties. Use toRaw() to unwrap Vue proxies before passing property values to the engine, preventing potential structuredClone errors.
 
 - Updated dependencies []:
-  - @compose/core@0.7.2
-  - @compose/event-bus@0.7.2
-  - @compose/messenger@0.7.2
-  - @compose/types@0.7.2
+  - @composely/core@0.7.2
+  - @composely/event-bus@0.7.2
+  - @composely/messenger@0.7.2
+  - @composely/types@0.7.2
 
 ## 0.7.1
 
@@ -204,10 +204,10 @@
 - [`865d3e1`](https://github.com/compose/editor/commit/865d3e1a6b28df019f346ebbeb31765d938c2702) Thanks [@eldomagan](https://github.com/eldomagan)! - Display loop icon for repeated blocks in layers panel. Repeated blocks now show an arrow-path icon instead of their default block icon, making it easier to identify blocks that are part of a repeating pattern.
 
 - Updated dependencies [[`865d3e1`](https://github.com/compose/editor/commit/865d3e1a6b28df019f346ebbeb31765d938c2702)]:
-  - @compose/types@0.7.1
-  - @compose/core@0.7.1
-  - @compose/event-bus@0.7.1
-  - @compose/messenger@0.7.1
+  - @composely/types@0.7.1
+  - @composely/core@0.7.1
+  - @composely/event-bus@0.7.1
+  - @composely/messenger@0.7.1
 
 ## 0.7.0
 
@@ -222,10 +222,10 @@
 ### Patch Changes
 
 - Updated dependencies [[`a18d794`](https://github.com/compose/editor/commit/a18d794b83d71277b9d5d038b37fdbff19a22f0a)]:
-  - @compose/core@0.7.0
-  - @compose/types@0.7.0
-  - @compose/event-bus@0.7.0
-  - @compose/messenger@0.7.0
+  - @composely/core@0.7.0
+  - @composely/types@0.7.0
+  - @composely/event-bus@0.7.0
+  - @composely/messenger@0.7.0
 
 ## 0.6.3
 
@@ -234,20 +234,20 @@
 - [`c9d6181`](https://github.com/compose/editor/commit/c9d6181fb8c2cc6bb5ecbe2797133b02779f7b3e) Thanks [@eldomagan](https://github.com/eldomagan)! - Fix repeated blocks not updating in preview when edited. All instances of a repeated block now update correctly when the block or its descendants are modified.
 
 - Updated dependencies []:
-  - @compose/core@0.6.3
-  - @compose/event-bus@0.6.3
-  - @compose/messenger@0.6.3
-  - @compose/types@0.6.3
+  - @composely/core@0.6.3
+  - @composely/event-bus@0.6.3
+  - @composely/messenger@0.6.3
+  - @composely/types@0.6.3
 
 ## 0.6.2
 
 ### Patch Changes
 
 - Updated dependencies [[`da52cd9`](https://github.com/compose/editor/commit/da52cd98d6e66cdfc61f36989c6a00091089ed15)]:
-  - @compose/types@0.6.2
-  - @compose/core@0.6.2
-  - @compose/event-bus@0.6.2
-  - @compose/messenger@0.6.2
+  - @composely/types@0.6.2
+  - @composely/core@0.6.2
+  - @composely/event-bus@0.6.2
+  - @composely/messenger@0.6.2
 
 ## 0.6.1
 
@@ -256,10 +256,10 @@
 - [`d15e79e`](https://github.com/compose/editor/commit/d15e79e04ec65e5acf948045b4a346d7ccb08387) Thanks [@eldomagan](https://github.com/eldomagan)! - Improve icon sizing and spacing consistency in BlockItem
 
 - Updated dependencies []:
-  - @compose/core@0.6.1
-  - @compose/event-bus@0.6.1
-  - @compose/messenger@0.6.1
-  - @compose/types@0.6.1
+  - @composely/core@0.6.1
+  - @composely/event-bus@0.6.1
+  - @composely/messenger@0.6.1
+  - @composely/types@0.6.1
 
 ## 0.6.0
 
@@ -268,10 +268,10 @@
 - [`16df030`](https://github.com/compose/editor/commit/16df0307e8fdba862c7fbb2c3901ecc5eb36334b) Thanks [@eldomagan](https://github.com/eldomagan)! - Show block schema icons in layers panel instead of generic squares-plus icon. Each block type now displays its custom icon from the schema metadata when available.
 
 - Updated dependencies [[`75955f8`](https://github.com/compose/editor/commit/75955f85852ae4a374799d6d781dd5c739ffb99d)]:
-  - @compose/types@0.6.0
-  - @compose/core@0.6.0
-  - @compose/event-bus@0.6.0
-  - @compose/messenger@0.6.0
+  - @composely/types@0.6.0
+  - @composely/core@0.6.0
+  - @composely/event-bus@0.6.0
+  - @composely/messenger@0.6.0
 
 ## 0.5.0
 
@@ -284,20 +284,20 @@
 - [`d461adc`](https://github.com/compose/editor/commit/d461adc60f862ff98eecc22bdca66aed9090c3e6) Thanks [@eldomagan](https://github.com/eldomagan)! - Fix z-index for responsive property field action buttons to ensure they appear above other elements
 
 - Updated dependencies []:
-  - @compose/core@0.5.0
-  - @compose/event-bus@0.5.0
-  - @compose/messenger@0.5.0
-  - @compose/types@0.5.0
+  - @composely/core@0.5.0
+  - @composely/event-bus@0.5.0
+  - @composely/messenger@0.5.0
+  - @composely/types@0.5.0
 
 ## 0.4.2
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/core@0.4.2
-  - @compose/event-bus@0.4.2
-  - @compose/messenger@0.4.2
-  - @compose/types@0.4.2
+  - @composely/core@0.4.2
+  - @composely/event-bus@0.4.2
+  - @composely/messenger@0.4.2
+  - @composely/types@0.4.2
 
 ## 0.4.1
 
@@ -310,10 +310,10 @@
 - [`b48ed79`](https://github.com/compose/editor/commit/b48ed795c05c8acb98de360ea2ad51e7d752fd6a) Thanks [@eldomagan](https://github.com/eldomagan)! - Fix the issue where custom panels with render function does not update when the active panel change
 
 - Updated dependencies []:
-  - @compose/core@0.4.1
-  - @compose/event-bus@0.4.1
-  - @compose/messenger@0.4.1
-  - @compose/types@0.4.1
+  - @composely/core@0.4.1
+  - @composely/event-bus@0.4.1
+  - @composely/messenger@0.4.1
+  - @composely/types@0.4.1
 
 ## 0.4.0
 
@@ -349,10 +349,10 @@
 ### Patch Changes
 
 - Updated dependencies [[`76e3dbe`](https://github.com/compose/editor/commit/76e3dbe736887a90005a8d5366f833730f86f974)]:
-  - @compose/types@0.4.0
-  - @compose/core@0.4.0
-  - @compose/event-bus@0.4.0
-  - @compose/messenger@0.4.0
+  - @composely/types@0.4.0
+  - @composely/core@0.4.0
+  - @composely/event-bus@0.4.0
+  - @composely/messenger@0.4.0
 
 ## 0.3.1
 
@@ -363,10 +363,10 @@
   Handle the block:update event to properly track and propagate block metadata changes (like block name updates) to the preview for re-rendering.
 
 - Updated dependencies []:
-  - @compose/core@0.3.1
-  - @compose/event-bus@0.3.1
-  - @compose/messenger@0.3.1
-  - @compose/types@0.3.1
+  - @composely/core@0.3.1
+  - @composely/event-bus@0.3.1
+  - @composely/messenger@0.3.1
+  - @composely/types@0.3.1
 
 ## 0.3.0
 
@@ -410,22 +410,22 @@
 - [`e6686f1`](https://github.com/compose/editor/commit/e6686f1ef540ffe5c49b51d02bbc23f79950a65c) Thanks [@eldomagan](https://github.com/eldomagan)! - Add relative positioning to configuration panels container
 
 - Updated dependencies [[`61eefa4`](https://github.com/compose/editor/commit/61eefa45d358abbfdc9c0c2a9d52263a436e170c), [`f2f0ecd`](https://github.com/compose/editor/commit/f2f0ecd68a0b3eaadf8676622788058f5fdc422d)]:
-  - @compose/types@0.3.0
-  - @compose/core@0.3.0
-  - @compose/event-bus@0.3.0
-  - @compose/messenger@0.3.0
+  - @composely/types@0.3.0
+  - @composely/core@0.3.0
+  - @composely/event-bus@0.3.0
+  - @composely/messenger@0.3.0
 
 ## 0.2.1
 
 ### Patch Changes
 
-- [`acf8afa`](https://github.com/compose/editor/commit/acf8afa174abc19d4e6b4eb4c409b2cfbad6b3b3) Thanks [@eldomagan](https://github.com/eldomagan)! - Export PropertyField in @compose/editor/ui component for plugin use
+- [`acf8afa`](https://github.com/compose/editor/commit/acf8afa174abc19d4e6b4eb4c409b2cfbad6b3b3) Thanks [@eldomagan](https://github.com/eldomagan)! - Export PropertyField in @composely/editor/ui component for plugin use
 
 - Updated dependencies []:
-  - @compose/core@0.2.1
-  - @compose/event-bus@0.2.1
-  - @compose/messenger@0.2.1
-  - @compose/types@0.2.1
+  - @composely/core@0.2.1
+  - @composely/event-bus@0.2.1
+  - @composely/messenger@0.2.1
+  - @composely/types@0.2.1
 
 ## 0.2.0
 
@@ -441,7 +441,7 @@
   - Optional preset metadata overrides (icon, category, description)
 
   **Changes:**
-  - Added `BlockPreset` and `PresetChild` interfaces to `@compose/types`
+  - Added `BlockPreset` and `PresetChild` interfaces to `@composely/types`
   - Added `presets` field to BlockSchema
   - New `InsertBlockFromPresetCommand` for preset-based insertion
   - New `insertBlockFromPreset()` method on Engine and useBlocksEngine
@@ -486,10 +486,10 @@
 - [`1681768`](https://github.com/compose/editor/commit/168176805bffccb3693c1c44b930a2eba18387c7) Thanks [@eldomagan](https://github.com/eldomagan)! - Sort block categories alphabetically in blocks popover
 
 - Updated dependencies [[`01f3243`](https://github.com/compose/editor/commit/01f3243a863a540deee4c62afa36c4ce06121a5d), [`2cef7d1`](https://github.com/compose/editor/commit/2cef7d1c9d555045c6ecac054607923f435febdb)]:
-  - @compose/types@0.2.0
-  - @compose/core@0.2.0
-  - @compose/event-bus@0.2.0
-  - @compose/messenger@0.2.0
+  - @composely/types@0.2.0
+  - @composely/core@0.2.0
+  - @composely/event-bus@0.2.0
+  - @composely/messenger@0.2.0
 
 ## 0.1.6
 
@@ -498,10 +498,10 @@
 - [`8b97773`](https://github.com/compose/editor/commit/8b9777382fe1ebe46b31927d014e71c564730905) Thanks [@eldomagan](https://github.com/eldomagan)! - Fix custom sidebar panel switching issue
 
 - Updated dependencies []:
-  - @compose/core@0.1.6
-  - @compose/event-bus@0.1.6
-  - @compose/messenger@0.1.6
-  - @compose/types@0.1.6
+  - @composely/core@0.1.6
+  - @composely/event-bus@0.1.6
+  - @composely/messenger@0.1.6
+  - @composely/types@0.1.6
 
 ## 0.1.5
 
@@ -510,10 +510,10 @@
 - [`4e9652c`](https://github.com/compose/editor/commit/4e9652c57214b72e8f7b8519fac8aead14297a4c) Thanks [@eldomagan](https://github.com/eldomagan)! - Fix block deselection sync issue
 
 - Updated dependencies [[`4e9652c`](https://github.com/compose/editor/commit/4e9652c57214b72e8f7b8519fac8aead14297a4c)]:
-  - @compose/types@0.1.5
-  - @compose/core@0.1.5
-  - @compose/event-bus@0.1.5
-  - @compose/messenger@0.1.5
+  - @composely/types@0.1.5
+  - @composely/core@0.1.5
+  - @composely/event-bus@0.1.5
+  - @composely/messenger@0.1.5
 
 ## 0.1.4
 
@@ -524,10 +524,10 @@
 - [`6fbf803`](https://github.com/compose/editor/commit/6fbf803067b4bc7b6a56e9813fcb30b8ea7dc564) Thanks [@eldomagan](https://github.com/eldomagan)! - Sync block selection between layers panel and preview
 
 - Updated dependencies [[`6fbf803`](https://github.com/compose/editor/commit/6fbf803067b4bc7b6a56e9813fcb30b8ea7dc564)]:
-  - @compose/types@0.1.4
-  - @compose/core@0.1.4
-  - @compose/event-bus@0.1.4
-  - @compose/messenger@0.1.4
+  - @composely/types@0.1.4
+  - @composely/core@0.1.4
+  - @composely/event-bus@0.1.4
+  - @composely/messenger@0.1.4
 
 ## 0.1.3
 
@@ -542,27 +542,27 @@
 - [`3ac078f`](https://github.com/compose/editor/commit/3ac078f0e875f634c3ef78edd38c3ce78b0c45b3) Thanks [@eldomagan](https://github.com/eldomagan)! - Add drag-and-drop sorting for region-level blocks
 
 - Updated dependencies []:
-  - @compose/core@0.1.3
-  - @compose/event-bus@0.1.3
-  - @compose/messenger@0.1.3
-  - @compose/types@0.1.3
+  - @composely/core@0.1.3
+  - @composely/event-bus@0.1.3
+  - @composely/messenger@0.1.3
+  - @composely/types@0.1.3
 
 ## 0.1.2
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/core@0.1.2
-  - @compose/event-bus@0.1.2
-  - @compose/messenger@0.1.2
-  - @compose/types@0.1.2
+  - @composely/core@0.1.2
+  - @composely/event-bus@0.1.2
+  - @composely/messenger@0.1.2
+  - @composely/types@0.1.2
 
 ## 0.1.1
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/core@0.1.1
-  - @compose/event-bus@0.1.1
-  - @compose/messenger@0.1.1
-  - @compose/types@0.1.1
+  - @composely/core@0.1.1
+  - @composely/event-bus@0.1.1
+  - @composely/messenger@0.1.1
+  - @composely/types@0.1.1

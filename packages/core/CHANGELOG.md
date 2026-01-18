@@ -1,28 +1,28 @@
-# @compose/core
+# @composely/core
 
 ## 1.0.3
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@1.0.3
-  - @compose/types@1.0.3
+  - @composely/event-bus@1.0.3
+  - @composely/types@1.0.3
 
 ## 1.0.2
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@1.0.2
-  - @compose/types@1.0.2
+  - @composely/event-bus@1.0.2
+  - @composely/types@1.0.2
 
 ## 1.0.1
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@1.0.1
-  - @compose/types@1.0.1
+  - @composely/event-bus@1.0.1
+  - @composely/types@1.0.1
 
 ## 1.0.0
 
@@ -33,13 +33,13 @@
   This release adds support for optional `id` field on regions, allowing regions to have a unique identifier separate from their display name.
 
   ## Breaking Changes
-  - **@compose/core**: Renamed `regionName` to `regionId` in all engine events (`block:insert`, `block:move`, `block:duplicate`, `block:remove`)
-  - **@compose/core**: Engine methods now use `regionId` parameter instead of `regionName`
-  - **@compose/types**: `EngineEvents` interfaces now use `regionId` and `sourceRegionId` fields
+  - **@composely/core**: Renamed `regionName` to `regionId` in all engine events (`block:insert`, `block:move`, `block:duplicate`, `block:remove`)
+  - **@composely/core**: Engine methods now use `regionId` parameter instead of `regionName`
+  - **@composely/types**: `EngineEvents` interfaces now use `regionId` and `sourceRegionId` fields
 
   ## New Features
-  - **@compose/types**: Added optional `id` field to `Region` interface
-  - **@compose/core**: Added `getRegionId()` helper function that returns `region.id || region.name`
+  - **@composely/types**: Added optional `id` field to `Region` interface
+  - **@composely/core**: Added `getRegionId()` helper function that returns `region.id || region.name`
   - Regions now support both `id` (unique identifier) and `name` (display label)
   - Automatic fallback to `name` when `id` is not provided for backward compatibility
 
@@ -82,40 +82,40 @@
 ### Patch Changes
 
 - Updated dependencies [[`668c3d9`](https://github.com/compose/editor/commit/668c3d90abcbbf6835c78be991d0896bad020500)]:
-  - @compose/types@1.0.0
-  - @compose/event-bus@1.0.0
+  - @composely/types@1.0.0
+  - @composely/event-bus@1.0.0
 
 ## 0.11.0
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@0.11.0
-  - @compose/types@0.11.0
+  - @composely/event-bus@0.11.0
+  - @composely/types@0.11.0
 
 ## 0.10.0
 
 ### Patch Changes
 
 - Updated dependencies [[`b4edf64`](https://github.com/compose/editor/commit/b4edf64c5994c4b5341fb71604c24d89e9e0a27a)]:
-  - @compose/types@0.10.0
-  - @compose/event-bus@0.10.0
+  - @composely/types@0.10.0
+  - @composely/event-bus@0.10.0
 
 ## 0.9.0
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@0.9.0
-  - @compose/types@0.9.0
+  - @composely/event-bus@0.9.0
+  - @composely/types@0.9.0
 
 ## 0.8.1
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@0.8.1
-  - @compose/types@0.8.1
+  - @composely/event-bus@0.8.1
+  - @composely/types@0.8.1
 
 ## 0.8.0
 
@@ -126,32 +126,32 @@
 ### Patch Changes
 
 - Updated dependencies [[`1e939d3`](https://github.com/compose/editor/commit/1e939d305f2cb66d759413d3938ac3c371933b3d)]:
-  - @compose/types@0.8.0
-  - @compose/event-bus@0.8.0
+  - @composely/types@0.8.0
+  - @composely/event-bus@0.8.0
 
 ## 0.7.3
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@0.7.3
-  - @compose/types@0.7.3
+  - @composely/event-bus@0.7.3
+  - @composely/types@0.7.3
 
 ## 0.7.2
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@0.7.2
-  - @compose/types@0.7.2
+  - @composely/event-bus@0.7.2
+  - @composely/types@0.7.2
 
 ## 0.7.1
 
 ### Patch Changes
 
 - Updated dependencies [[`865d3e1`](https://github.com/compose/editor/commit/865d3e1a6b28df019f346ebbeb31765d938c2702)]:
-  - @compose/types@0.7.1
-  - @compose/event-bus@0.7.1
+  - @composely/types@0.7.1
+  - @composely/event-bus@0.7.1
 
 ## 0.7.0
 
@@ -162,16 +162,16 @@
 ### Patch Changes
 
 - Updated dependencies [[`a18d794`](https://github.com/compose/editor/commit/a18d794b83d71277b9d5d038b37fdbff19a22f0a)]:
-  - @compose/types@0.7.0
-  - @compose/event-bus@0.7.0
+  - @composely/types@0.7.0
+  - @composely/event-bus@0.7.0
 
 ## 0.6.3
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@0.6.3
-  - @compose/types@0.6.3
+  - @composely/event-bus@0.6.3
+  - @composely/types@0.6.3
 
 ## 0.6.2
 
@@ -184,16 +184,16 @@
   ```
 
 - Updated dependencies [[`da52cd9`](https://github.com/compose/editor/commit/da52cd98d6e66cdfc61f36989c6a00091089ed15)]:
-  - @compose/types@0.6.2
-  - @compose/event-bus@0.6.2
+  - @composely/types@0.6.2
+  - @composely/event-bus@0.6.2
 
 ## 0.6.1
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@0.6.1
-  - @compose/types@0.6.1
+  - @composely/event-bus@0.6.1
+  - @composely/types@0.6.1
 
 ## 0.6.0
 
@@ -224,48 +224,48 @@
 ### Patch Changes
 
 - Updated dependencies [[`75955f8`](https://github.com/compose/editor/commit/75955f85852ae4a374799d6d781dd5c739ffb99d)]:
-  - @compose/types@0.6.0
-  - @compose/event-bus@0.6.0
+  - @composely/types@0.6.0
+  - @composely/event-bus@0.6.0
 
 ## 0.5.0
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@0.5.0
-  - @compose/types@0.5.0
+  - @composely/event-bus@0.5.0
+  - @composely/types@0.5.0
 
 ## 0.4.2
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@0.4.2
-  - @compose/types@0.4.2
+  - @composely/event-bus@0.4.2
+  - @composely/types@0.4.2
 
 ## 0.4.1
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@0.4.1
-  - @compose/types@0.4.1
+  - @composely/event-bus@0.4.1
+  - @composely/types@0.4.1
 
 ## 0.4.0
 
 ### Patch Changes
 
 - Updated dependencies [[`76e3dbe`](https://github.com/compose/editor/commit/76e3dbe736887a90005a8d5366f833730f86f974)]:
-  - @compose/types@0.4.0
-  - @compose/event-bus@0.4.0
+  - @composely/types@0.4.0
+  - @composely/event-bus@0.4.0
 
 ## 0.3.1
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@0.3.1
-  - @compose/types@0.3.1
+  - @composely/event-bus@0.3.1
+  - @composely/types@0.3.1
 
 ## 0.3.0
 
@@ -276,16 +276,16 @@
 ### Patch Changes
 
 - Updated dependencies [[`61eefa4`](https://github.com/compose/editor/commit/61eefa45d358abbfdc9c0c2a9d52263a436e170c), [`f2f0ecd`](https://github.com/compose/editor/commit/f2f0ecd68a0b3eaadf8676622788058f5fdc422d)]:
-  - @compose/types@0.3.0
-  - @compose/event-bus@0.3.0
+  - @composely/types@0.3.0
+  - @composely/event-bus@0.3.0
 
 ## 0.2.1
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@0.2.1
-  - @compose/types@0.2.1
+  - @composely/event-bus@0.2.1
+  - @composely/types@0.2.1
 
 ## 0.2.0
 
@@ -301,7 +301,7 @@
   - Optional preset metadata overrides (icon, category, description)
 
   **Changes:**
-  - Added `BlockPreset` and `PresetChild` interfaces to `@compose/types`
+  - Added `BlockPreset` and `PresetChild` interfaces to `@composely/types`
   - Added `presets` field to BlockSchema
   - New `InsertBlockFromPresetCommand` for preset-based insertion
   - New `insertBlockFromPreset()` method on Engine and useBlocksEngine
@@ -340,53 +340,53 @@
 ### Patch Changes
 
 - Updated dependencies [[`01f3243`](https://github.com/compose/editor/commit/01f3243a863a540deee4c62afa36c4ce06121a5d), [`2cef7d1`](https://github.com/compose/editor/commit/2cef7d1c9d555045c6ecac054607923f435febdb)]:
-  - @compose/types@0.2.0
-  - @compose/event-bus@0.2.0
+  - @composely/types@0.2.0
+  - @composely/event-bus@0.2.0
 
 ## 0.1.6
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@0.1.6
-  - @compose/types@0.1.6
+  - @composely/event-bus@0.1.6
+  - @composely/types@0.1.6
 
 ## 0.1.5
 
 ### Patch Changes
 
 - Updated dependencies [[`4e9652c`](https://github.com/compose/editor/commit/4e9652c57214b72e8f7b8519fac8aead14297a4c)]:
-  - @compose/types@0.1.5
-  - @compose/event-bus@0.1.5
+  - @composely/types@0.1.5
+  - @composely/event-bus@0.1.5
 
 ## 0.1.4
 
 ### Patch Changes
 
 - Updated dependencies [[`6fbf803`](https://github.com/compose/editor/commit/6fbf803067b4bc7b6a56e9813fcb30b8ea7dc564)]:
-  - @compose/types@0.1.4
-  - @compose/event-bus@0.1.4
+  - @composely/types@0.1.4
+  - @composely/event-bus@0.1.4
 
 ## 0.1.3
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@0.1.3
-  - @compose/types@0.1.3
+  - @composely/event-bus@0.1.3
+  - @composely/types@0.1.3
 
 ## 0.1.2
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@0.1.2
-  - @compose/types@0.1.2
+  - @composely/event-bus@0.1.2
+  - @composely/types@0.1.2
 
 ## 0.1.1
 
 ### Patch Changes
 
 - Updated dependencies []:
-  - @compose/event-bus@0.1.1
-  - @compose/types@0.1.1
+  - @composely/event-bus@0.1.1
+  - @composely/types@0.1.1

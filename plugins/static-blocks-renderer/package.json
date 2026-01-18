@@ -1,6 +1,6 @@
 {
-  "name": "@compose/plugin-static-blocks-renderer",
-  "version": "1.0.3",
+  "name": "@composely/plugin-static-blocks-renderer",
+  "version": "1.0.0",
   "description": "Compose plugin for static HTML block rendering",
   "keywords": [
     "compose",
@@ -36,19 +36,19 @@
     "build": "tsc && vite build"
   },
   "devDependencies": {
-    "@compose/core": "workspace:*",
-    "@compose/editor": "workspace:*",
-    "@compose/preview-client-html": "workspace:*",
-    "@compose/types": "workspace:*",
+    "@composely/core": "workspace:*",
+    "@composely/editor": "workspace:*",
+    "@composely/preview-client-html": "workspace:*",
+    "@composely/types": "workspace:*",
     "typescript": "~5.8.3",
     "vite": "^7.0.0",
     "vite-plugin-dts": "^4.5.4"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/stevebrainng/compose.git"
+    "url": "git+https://gitlab.com/utaptech/composely.git"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "restricted"
   }
 }

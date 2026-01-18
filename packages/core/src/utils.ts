@@ -1,4 +1,4 @@
-import type { Region } from '@compose/types';
+import type { Region } from '@composely/types';
 
 export const generateId = (): string => {
   if (crypto.randomUUID) {

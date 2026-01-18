@@ -1,6 +1,6 @@
 {
-  "name": "@compose/plugin-common-properties",
-  "version": "1.0.3",
+  "name": "@composely/plugin-common-properties",
+  "version": "1.0.0",
   "description": "Common block properties fields for compose editor",
   "keywords": [
     "compose",
@@ -37,9 +37,9 @@
   },
   "devDependencies": {
     "@ark-ui/vue": "^5.24.1",
-    "@compose/core": "workspace:*",
-    "@compose/editor": "workspace:*",
-    "@compose/types": "workspace:*",
+    "@composely/core": "workspace:*",
+    "@composely/editor": "workspace:*",
+    "@composely/types": "workspace:*",
     "@iconify-json/heroicons": "^1.2.2",
     "@tailwindcss/vite": "^4.1.13",
     "@vitejs/plugin-vue": "^6.0.1",
@@ -58,9 +58,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/stevebrainng/compose.git"
+    "url": "git+https://gitlab.com/utaptech/composely.git"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "restricted"
   }
 }

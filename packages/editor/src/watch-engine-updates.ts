@@ -1,5 +1,5 @@
-import type { Engine } from '@compose/core';
-import type { Block, MoveInstruction, UpdatesEvent } from '@compose/types';
+import type { Engine } from '@composely/core';
+import type { Block, MoveInstruction, UpdatesEvent } from '@composely/types';
 
 export interface WatchEngineUpdatesOptions {
   debounceMs?: number;

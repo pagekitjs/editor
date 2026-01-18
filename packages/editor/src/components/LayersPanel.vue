@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { VueDraggable, type SortableEvent } from 'vue-draggable-plus';
-import { getRegionId } from '@compose/core';
+import { getRegionId } from '@composely/core';
 import CollapseAllIcon from './CollapseAllIcon.vue';
 import type { InsertBlockContext } from '../composables/blocks-popover';
 

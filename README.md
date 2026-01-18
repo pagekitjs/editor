@@ -4,7 +4,7 @@
 
 **A modern, extensible block-based page editor for the web**
 
-[![NPM Version](https://img.shields.io/npm/v/@compose/editor)](https://www.npmjs.com/package/@compose/editor)
+[![NPM Version](https://img.shields.io/npm/v/@composely/editor)](https://www.npmjs.com/package/@composely/editor)
 [![License](https://img.shields.io/github/license/craftile/editor)](https://github.com/craftile/editor/blob/main/LICENSE)
 
 </div>
@@ -21,15 +21,15 @@
 ### Installation
 
 ```bash
-npm install @compose/editor
+npm install @composely/editor
 ```
 
 ### Basic Usage
 
 ```typescript
-import { createCraftileEditor } from '@compose/editor';
+import { createComposeEditor } from '@composely/editor';
 
-const editor = createCraftileEditor({
+const editor = createComposeEditor({
   el: '#app',
   blockSchemas: [
     {
@@ -102,11 +102,11 @@ const editor = createCraftileEditor({
 ### With Plugins
 
 ```typescript
-import { createCraftileEditor } from '@compose/editor';
-import CommonPropertiesPlugin from '@compose/plugin-common-properties';
-import StaticBlocksRenderer from '@compose/plugin-static-blocks-renderer';
+import { createComposeEditor } from '@composely/editor';
+import CommonPropertiesPlugin from '@composely/plugin-common-properties';
+import StaticBlocksRenderer from '@composely/plugin-static-blocks-renderer';
 
-const editor = createCraftileEditor({
+const editor = createComposeEditor({
   el: '#app',
   blockSchemas: [
     /** your block schemas */
@@ -154,8 +154,8 @@ const editor = createCraftileEditor({
 
 ## 🔌 Official Plugins
 
-- **@compose/plugin-common-properties** - Common property field types (text, color, range, etc.)
-- **@compose/plugin-static-blocks-renderer** - static html blocks renderer
+- **@composely/plugin-common-properties** - Common property field types (text, color, range, etc.)
+- **@composely/plugin-static-blocks-renderer** - static html blocks renderer
 
 ## 📁 Directory Structure
 

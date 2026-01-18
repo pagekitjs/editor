@@ -1,5 +1,5 @@
 import type { Component } from 'vue';
-import type { VisibilityRule, VisibilityCondition, VisibilityLogicGroup, BlockProperties } from '@compose/types';
+import type { VisibilityRule, VisibilityCondition, VisibilityLogicGroup, BlockProperties } from '@composely/types';
 import { getDeviceValue, isResponsiveValue } from './utils/responsive';
 
 /**

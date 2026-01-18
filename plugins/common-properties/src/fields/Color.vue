@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ColorPicker, parseColor, type Color } from '@ark-ui/vue/color-picker';
-import type { PropertyField } from '@compose/types';
+import type { PropertyField } from '@composely/types';
 import { ref } from 'vue';
 
 interface Props {

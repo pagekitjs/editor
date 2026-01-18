@@ -1,4 +1,4 @@
-# @compose/preview-client-html
+# @composely/preview-client-html
 
 ## 1.0.3
 
@@ -19,13 +19,13 @@
   This release adds support for optional `id` field on regions, allowing regions to have a unique identifier separate from their display name.
 
   ## Breaking Changes
-  - **@compose/core**: Renamed `regionName` to `regionId` in all engine events (`block:insert`, `block:move`, `block:duplicate`, `block:remove`)
-  - **@compose/core**: Engine methods now use `regionId` parameter instead of `regionName`
-  - **@compose/types**: `EngineEvents` interfaces now use `regionId` and `sourceRegionId` fields
+  - **@composely/core**: Renamed `regionName` to `regionId` in all engine events (`block:insert`, `block:move`, `block:duplicate`, `block:remove`)
+  - **@composely/core**: Engine methods now use `regionId` parameter instead of `regionName`
+  - **@composely/types**: `EngineEvents` interfaces now use `regionId` and `sourceRegionId` fields
 
   ## New Features
-  - **@compose/types**: Added optional `id` field to `Region` interface
-  - **@compose/core**: Added `getRegionId()` helper function that returns `region.id || region.name`
+  - **@composely/types**: Added optional `id` field to `Region` interface
+  - **@composely/core**: Added `getRegionId()` helper function that returns `region.id || region.name`
   - Regions now support both `id` (unique identifier) and `name` (display label)
   - Automatic fallback to `name` when `id` is not provided for backward compatibility
 

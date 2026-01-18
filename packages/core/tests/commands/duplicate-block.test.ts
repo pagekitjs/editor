@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { DuplicateBlockCommand } from '../../src/commands/duplicate-block';
-import type { Page } from '@compose/types';
+import type { Page } from '@composely/types';
 
 const testPage: Page = {
   blocks: {

@@ -1,6 +1,6 @@
 {
-  "name": "@compose/event-bus",
-  "version": "1.0.3",
+  "name": "@composely/event-bus",
+  "version": "1.0.0",
   "description": "Generic event bus utility for Compose packages",
   "keywords": [
     "compose",
@@ -24,9 +24,9 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/stevebrainng/compose.git"
+    "url": "git+https://gitlab.com/utaptech/composely.git"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "restricted"
   }
 }

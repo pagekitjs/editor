@@ -1,4 +1,4 @@
-import { useBlocksEngine, type UseBlocksEngineReturn } from '@compose/core/vue';
+import { useBlocksEngine, type UseBlocksEngineReturn } from '@composely/core/vue';
 import type { ComposeEditor } from '../editor';
 import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
 

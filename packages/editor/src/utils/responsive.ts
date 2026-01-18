@@ -1,4 +1,4 @@
-import type { ResponsiveValue } from '@compose/types';
+import type { ResponsiveValue } from '@composely/types';
 
 /**
  * Check if a value is a responsive value object

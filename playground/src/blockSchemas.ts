@@ -1,4 +1,4 @@
-import type { BlockSchema } from '@compose/types';
+import type { BlockSchema } from '@composely/types';
 
 export const blockSchemas: BlockSchema[] = [
   {
