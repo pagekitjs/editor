@@ -7,7 +7,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
-const { engine, getBlockById } = useCraftileEngine();
+const { engine, getBlockById } = useComposeEngine();
 const { isEnabled, iframeRect, hoveredBlockId, hoveredBlockRect, hoveredParentRect, parentFlexDirection } =
   useInspector();
 const { selectedBlockId } = useSelectedBlock();

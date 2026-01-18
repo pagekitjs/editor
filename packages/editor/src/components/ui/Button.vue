@@ -1,21 +1,26 @@
 <script setup lang="ts">
 const variantClasses = {
-  default: 'bg-white text-gray-900 hover:bg-gray-50 border border-gray-200',
+  default: 'bg-white text-gray-900 hover:bg-gray-50',
   primary: 'bg-primary text-primary-foreground hover:bg-primary/90',
   secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/90',
   accent: 'bg-accent text-accent-foreground hover:bg-accent/90',
-  sutble: 'bg-accent-foreground text-accent',
+  subtle: 'bg-accent-foreground text-accent',
   destructive: 'bg-red-600 text-white hover:bg-red-700',
-  rounded_full: 'rounded-full',
-  rounded_lg: 'rounded-lg',
-  rounded_md: 'rounded-md',
-  rounded_sm: 'rounded-sm',
+  none: 'bg-transparent text-gray-700 hover:bg-gray-200',
 } as const;
 
 const sizeClasses = {
   sm: 'h-6 px-3 text-xs',
   md: 'h-8 px-4',
   lg: 'h-10 px-6 text-base',
+} as const;
+
+const roundedClasses = {
+  none: 'rounded-none',
+  full: 'rounded-full',
+  lg: 'rounded-lg',
+  md: 'rounded-md',
+  sm: 'rounded-sm',
 } as const;
 
 const squareSizeClasses = {
@@ -26,11 +31,13 @@ const squareSizeClasses = {
 
 type Variant = keyof typeof variantClasses;
 type Size = keyof typeof sizeClasses;
+type Rounded = keyof typeof roundedClasses;
 
 const props = withDefaults(
   defineProps<{
     variant?: Variant;
     size?: Size;
+    rounded?: Rounded;
     type?: 'button' | 'submit' | 'reset' | undefined;
     disabled?: boolean;
     fullWidth?: boolean;
@@ -40,6 +47,7 @@ const props = withDefaults(
   {
     variant: 'default',
     size: 'md',
+    rounded: 'none',
     type: 'button',
     disabled: false,
     fullWidth: false,
@@ -58,6 +66,7 @@ const isDisabled = computed(() => props.disabled || props.loading);
       variantClasses[variant],
       props.square ? squareSizeClasses[size] : sizeClasses[size],
       fullWidth && 'w-full',
+      roundedClasses[rounded],
     ]"
     :type="type"
     :disabled="isDisabled"

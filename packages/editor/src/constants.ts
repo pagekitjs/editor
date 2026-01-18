@@ -1,1 +1,1 @@
-export const CRAFTILE_EDITOR_SYMBOL = Symbol.for('craftile-editor');
+export const COMPOSE_EDITOR_SYMBOL = Symbol.for('composely-editor');

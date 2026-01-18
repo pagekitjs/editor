@@ -3,23 +3,23 @@ import { useUI } from '../composables/ui';
 import { useI18n } from '../composables/i18n';
 import { isComponentString, isHtmlRenderFunction, isVueComponent } from '../utils';
 import type { ComposeEditor } from '../editor';
-import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
+import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 
 const { t } = useI18n();
 const { activeSidebarPanel, setActiveSidebarPanel, sidebarPanels } = useUI();
 
-const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL)!;
+const editor = inject<ComposeEditor>(COMPOSE_EDITOR_SYMBOL)!;
 </script>
 
 <template>
-  <div class="h-full w-14 border-r bg-white">
-    <div class="flex flex-col gap-1 p-1.5">
+  <div class="h-full w-11 border-r bg-panel">
+    <div class="flex flex-col gap-0 p-0">
       <!-- Default Layers Tab -->
       <button
         @click="setActiveSidebarPanel('layers')"
         :class="[
-          'aspect-square flex items-center justify-center rounded-md cursor-pointer transition-colors',
-          activeSidebarPanel === 'layers' ? 'bg-accent-foreground text-accent' : 'hover:bg-gray-100 text-gray-700',
+          'aspect-square flex items-center justify-center rounded-none cursor-pointer transition-colors',
+          activeSidebarPanel === 'layers' ? 'bg-accent-foreground text-accent' : 'hover:bg-gray-800 text-gray-700',
         ]"
         :title="t('layers.title')"
       >
@@ -31,8 +31,8 @@ const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL)!;
         :key="'panel-icon-' + panel.id"
         @click="setActiveSidebarPanel(panel.id!)"
         :class="[
-          'aspect-square flex items-center justify-center rounded-md cursor-pointer transition-colors text-sm font-medium',
-          activeSidebarPanel === panel.id ? 'bg-accent-foreground text-accent' : 'hover:bg-gray-100 text-gray-700',
+          'aspect-square flex items-center justify-center rounded-none cursor-pointer transition-colors text-sm font-medium',
+          activeSidebarPanel === panel.id ? 'bg-accent-foreground text-accent' : 'hover:bg-gray-800 text-gray-700',
         ]"
         :title="panel.title"
       >

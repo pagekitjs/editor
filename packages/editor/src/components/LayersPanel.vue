@@ -5,12 +5,13 @@ import CollapseAllIcon from './CollapseAllIcon.vue';
 import type { InsertBlockContext } from '../composables/blocks-popover';
 
 const { t } = useI18n();
-const { regions, moveBlock } = useCraftileEngine();
+const { regions, moveBlock } = useComposeEngine();
 const { collapseRegion, expandAncestors } = useLayersPanel();
 const { open: openBlocksPopover } = useBlocksPopover();
 const eventBus = useEventBus();
 const { isExtraExtraLarge } = useBreakpoints();
 const { hasSelection } = useSelectedBlock();
+const { sidebarCollapsed } = useUI();
 
 // Expand ancestors and scroll to block when selected
 eventBus.on('ui:block:select', (data: { blockId: string }) => {
@@ -115,7 +116,7 @@ function addBlockToRegion(event: Event, regionId: string) {
       </div>
     </div>
 
-    <div v-if="hasSelection && !isExtraExtraLarge" class="absolute inset-0 z-10">
+    <div v-if="hasSelection && !isExtraExtraLarge && !sidebarCollapsed" class="absolute inset-0 z-10">
       <ConfigurationPanels is-overlay />
     </div>
   </div>

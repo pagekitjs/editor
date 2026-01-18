@@ -9,7 +9,7 @@ interface Props {
 const props = defineProps<Props>();
 
 const { t } = useI18n();
-const { engine, moveBlock, duplicateBlock, toggleBlock, removeBlock } = useCraftileEngine();
+const { engine, moveBlock, duplicateBlock, toggleBlock, removeBlock } = useComposeEngine();
 const { open: openBlocksPopover, getInsertionContext } = useBlocksPopover();
 const { block: blockData, nextSibling, previousSibling } = useBlock(props.blockId);
 const { copyBlock, canPasteAfter, pasteBlockAfter, hasCopiedBlock, copyBlockAsJSON } = useClipboard();

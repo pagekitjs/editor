@@ -4,7 +4,7 @@ import { EventBus } from '@composely/event-bus';
 import type { Block, BlockSchema, Page } from '@composely/types';
 
 import Editor from './components/Editor.vue';
-import { CRAFTILE_EDITOR_SYMBOL } from './constants';
+import { COMPOSE_EDITOR_SYMBOL } from './constants';
 import { UIManager } from './managers/ui';
 import type { I18n, I18nConfig } from './types';
 import { createI18n } from './composables/i18n';
@@ -96,7 +96,7 @@ export class ComposeEditor {
 
     this.vueApp = createApp({
       setup: () => {
-        provide(CRAFTILE_EDITOR_SYMBOL, this);
+        provide(COMPOSE_EDITOR_SYMBOL, this);
 
         const stopWatching = this.setupEngineWatcher(this.previewUpdateDelay ?? 150);
         onBeforeUnmount(stopWatching);

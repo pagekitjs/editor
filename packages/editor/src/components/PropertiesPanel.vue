@@ -4,7 +4,7 @@ import { evaluateVisibilityRule } from '../utils';
 
 const { t } = useI18n();
 const { selectedBlock } = useSelectedBlock();
-const { engine, setBlockProperty } = useCraftileEngine();
+const { engine, setBlockProperty } = useComposeEngine();
 const { currentDevice } = useDeviceMode();
 
 const propertyFields = computed(() => {

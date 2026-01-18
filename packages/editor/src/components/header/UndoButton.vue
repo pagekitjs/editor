@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { t } = useI18n();
-const { undo, canUndo } = useCraftileEngine();
+const { undo, canUndo } = useComposeEngine();
 
 const handleUndo = () => {
   undo();

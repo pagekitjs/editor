@@ -8,7 +8,7 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const { t } = useI18n();
-const { engine, getBlockById } = useCraftileEngine();
+const { engine, getBlockById } = useComposeEngine();
 const { isEnabled, selectedBlockRect, iframeRect } = useInspector();
 const { selectedBlock, canMoveToPrevious, canMoveToNext, moveToPrevious, moveToNext, duplicate, toggle, remove } =
   useSelectedBlock();

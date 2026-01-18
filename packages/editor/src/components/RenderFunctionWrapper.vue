@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
+import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 import type { ComposeEditor } from '../editor';
 
 interface Props {
   renderFn: ((context?: { editor: ComposeEditor }) => HTMLElement) | (() => HTMLElement);
 }
 
-const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL)!;
+const editor = inject<ComposeEditor>(COMPOSE_EDITOR_SYMBOL)!;
 const props = defineProps<Props>();
 
 const containerRef = ref<HTMLElement>();

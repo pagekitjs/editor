@@ -9,7 +9,7 @@ import type { BlockSchema } from '@composely/types';
 
 const { t } = useI18n();
 const eventBus = useEventBus();
-const { engine, insertBlock, insertBlockFromPreset } = useCraftileEngine();
+const { engine, insertBlock, insertBlockFromPreset } = useComposeEngine();
 const { getAllowedBlockSchemas, expandPresetsToBlockOptions } = useBlocksPopover();
 const { setExpanded } = useLayersPanel();
 

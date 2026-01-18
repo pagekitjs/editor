@@ -42,4 +42,15 @@ export function registerDefaultKeyboardShortcuts(ui: UIManager) {
     key: 'meta+shift+z',
     handler: handleRedo,
   });
+
+  // Toggle sidebar shortcut
+  ui.registerKeyboardShortcut({
+    key: 'ctrl+b',
+    handler: ({ editor }) => editor.ui.toggleSidebar(),
+  });
+
+  ui.registerKeyboardShortcut({
+    key: 'meta+b',
+    handler: ({ editor }) => editor.ui.toggleSidebar(),
+  });
 }

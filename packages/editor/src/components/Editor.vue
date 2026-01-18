@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { useBreakpoints } from '../composables/breakpoints';
+import { useSelectedBlock } from '../composables/selected-block';
 import type { ComposeEditor } from '../editor';
-import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
+import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 import '../index.css';
 
 const { isExtraExtraLarge } = useBreakpoints();
-const { keyboardShortcuts } = useUI();
-const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL)!;
+const { keyboardShortcuts, sidebarCollapsed, toggleSidebar } = useUI();
+const { hasSelection } = useSelectedBlock();
+const editor = inject<ComposeEditor>(COMPOSE_EDITOR_SYMBOL)!;
 
 const handleKeyDown = (event: KeyboardEvent) => {
   const shortcutKey = [
@@ -34,13 +36,23 @@ const handleKeyDown = (event: KeyboardEvent) => {
       <Header />
       <main class="flex-1 flex overflow-hidden relative">
         <Sidebar />
-        <Panels />
+        <div class="relative flex h-full">
+          <Panels />
+          <!-- Toggle Button -->
+          <button
+            @click="toggleSidebar"
+            class="absolute -right-5 top-1/2 transform -translate-y-1/5 z-20 bg-white h-12 rounded-r-lg p-1 shadow-lg hover:bg-gray-50 transition-all"
+          >
+            <icon-chevron-right v-if="sidebarCollapsed" class="w-3 h-3 text-gray-600" />
+            <icon-chevron-left v-else class="w-3 h-3 text-gray-600" />
+          </button>
+        </div>
 
         <div class="flex-1 p-3 bg-gray-100 overflow-auto preview-container flex justify-center">
           <PreviewCanvas />
         </div>
 
-        <aside v-if="isExtraExtraLarge" class="h-full flex-none overflow-y-hidden w-75 border-l">
+        <aside v-if="isExtraExtraLarge && hasSelection" class="h-full flex-none overflow-y-hidden w-75 border-l">
           <ConfigurationPanels />
         </aside>
       </main>

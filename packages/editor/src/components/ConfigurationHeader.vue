@@ -11,7 +11,7 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const { t } = useI18n();
-const { engine, moveBlock, duplicateBlock, toggleBlock, removeBlock, setBlockName } = useCraftileEngine();
+const { engine, moveBlock, duplicateBlock, toggleBlock, removeBlock, setBlockName } = useComposeEngine();
 const { selectedBlock, clearSelection } = useSelectedBlock();
 
 const blockDisplayName = computed(() => {

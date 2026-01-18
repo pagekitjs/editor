@@ -1,15 +1,15 @@
 import { getRegionId } from '@composely/core';
-import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
+import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 import type { ComposeEditor } from '../editor';
 
 export function useSelectedBlock() {
-  const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL);
+  const editor = inject<ComposeEditor>(COMPOSE_EDITOR_SYMBOL);
 
   if (!editor) {
     throw new Error('useSelectedBlock must be used within a component that has access to ComposeEditor');
   }
 
-  const { regions, blocks, moveBlock, duplicateBlock, toggleBlock, removeBlock } = useCraftileEngine();
+  const { regions, blocks, moveBlock, duplicateBlock, toggleBlock, removeBlock } = useComposeEngine();
 
   const hasSelection = computed(() => !!editor.ui.state.selectedBlockId);
   const selectedBlockId = computed(() => editor.ui.state.selectedBlockId);

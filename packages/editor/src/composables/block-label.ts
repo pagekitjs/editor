@@ -1,5 +1,5 @@
 import type { Block, BlockSchema } from '@composely/types';
-import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
+import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 import type { ComposeEditor } from '../editor';
 
 /**
@@ -18,8 +18,8 @@ const getSchemaName = (block: Block, schema: BlockSchema | undefined): string =>
 };
 
 export function useBlockLabel() {
-  const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL);
-  const { engine, getBlockById } = useCraftileEngine();
+  const editor = inject<ComposeEditor>(COMPOSE_EDITOR_SYMBOL);
+  const { engine, getBlockById } = useComposeEngine();
 
   const labelFunction = editor?.blockLabelFunction;
 

@@ -2,9 +2,9 @@
 import { Dialog } from '@ark-ui/vue';
 import { isVueComponent, isComponentString, isHtmlRenderFunction } from '../utils';
 import type { ComposeEditor } from '../editor';
-import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
+import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 
-const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL)!;
+const editor = inject<ComposeEditor>(COMPOSE_EDITOR_SYMBOL)!;
 const { openModals, modals: registeredModals, closeModal } = useUI();
 
 const modals = computed(() => {

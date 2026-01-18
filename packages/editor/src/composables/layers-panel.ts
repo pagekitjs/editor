@@ -1,9 +1,9 @@
 import { getRegionId } from '@composely/core';
-import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
+import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 import type { ComposeEditor } from '../editor';
 
 export function useLayersPanel() {
-  const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL);
+  const editor = inject<ComposeEditor>(COMPOSE_EDITOR_SYMBOL);
 
   if (!editor) {
     throw new Error('useLayersPanel must be used within a component that has access to ComposeEditor');

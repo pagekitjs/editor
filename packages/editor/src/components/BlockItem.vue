@@ -24,7 +24,7 @@ const { isExpanded: isExpandedFn, toggleExpanded: toggleExpandedFn } = useLayers
 const { getBlockLabelReactive, getBlockSchemaNameReactive } = useBlockLabel();
 const { selectedBlockId, selectBlock } = useSelectedBlock();
 const { open: openBlocksPopover } = useBlocksPopover();
-const { engine, moveBlock, removeBlock, blocks } = useCraftileEngine();
+const { engine, moveBlock, removeBlock, blocks } = useComposeEngine();
 
 const isSelected = computed(() => selectedBlockId.value === props.blockId);
 const isExpanded = computed(() => isExpandedFn(props.blockId));

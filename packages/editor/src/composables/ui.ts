@@ -1,8 +1,8 @@
 import type { ComposeEditor } from '../editor';
-import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
+import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 
 export function useUI() {
-  const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL);
+  const editor = inject<ComposeEditor>(COMPOSE_EDITOR_SYMBOL);
 
   if (!editor) {
     throw new Error('useUI must be used within a component that has access to ComposeEditor');
@@ -18,9 +18,12 @@ export function useUI() {
       Array.from(editor.ui.state.sidebarPanels.values()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
     ),
     activeSidebarPanel: computed(() => editor.ui.state.activeSidebarPanel),
+    sidebarCollapsed: computed(() => editor.ui.state.sidebarCollapsed),
     registerSidebarPanel: editor.ui.registerSidebarPanel.bind(editor.ui),
     removeSidebarPanel: editor.ui.removeSidebarPanel.bind(editor.ui),
     setActiveSidebarPanel,
+    toggleSidebar: editor.ui.toggleSidebar.bind(editor.ui),
+    setSidebarCollapsed: editor.ui.setSidebarCollapsed.bind(editor.ui),
 
     headerActions: computed(() =>
       Array.from(editor.ui.state.headerActions.values()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0))

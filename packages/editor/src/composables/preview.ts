@@ -1,8 +1,8 @@
-import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
+import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 import type { ComposeEditor } from '../editor';
 
 export function usePreview() {
-  const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL);
+  const editor = inject<ComposeEditor>(COMPOSE_EDITOR_SYMBOL);
 
   if (!editor) {
     throw new Error('usePreview must be used within a component that has access to ComposeEditor');

@@ -27,6 +27,7 @@ export interface UIState {
   clipboard: {
     copiedBlock: BlockStructure | null;
   };
+  sidebarCollapsed: boolean;
 }
 
 export class UIManager {
@@ -53,6 +54,7 @@ export class UIManager {
       clipboard: {
         copiedBlock: null,
       },
+      sidebarCollapsed: false,
     });
 
     this.toaster = createToaster({
@@ -207,5 +209,15 @@ export class UIManager {
   clearClipboard(): void {
     this.state.clipboard.copiedBlock = null;
     this.events.emit('ui:clipboard:clear', {});
+  }
+
+  toggleSidebar(): void {
+    this.state.sidebarCollapsed = !this.state.sidebarCollapsed;
+    this.events.emit('ui:sidebar:toggle', { collapsed: this.state.sidebarCollapsed });
+  }
+
+  setSidebarCollapsed(collapsed: boolean): void {
+    this.state.sidebarCollapsed = collapsed;
+    this.events.emit('ui:sidebar:toggle', { collapsed });
   }
 }

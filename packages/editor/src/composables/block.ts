@@ -16,7 +16,7 @@ export function useBlock(blockId: string) {
     duplicateBlock,
     moveBlock,
     regions,
-  } = useCraftileEngine();
+  } = useComposeEngine();
 
   const block = computed(() => getBlockById(blockId));
   const properties = computed(() => block.value?.properties || {});

@@ -1,4 +1,4 @@
-import { CRAFTILE_EDITOR_SYMBOL } from '../constants';
+import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 import type { ComposeEditor } from '../editor';
 import { en } from '../locales/en';
 import type { I18n, I18nConfig, TranslationKey } from '../types';
@@ -64,7 +64,7 @@ export function createTranslationFunction(i18n: I18n) {
 }
 
 export function useI18n() {
-  const editor = inject<ComposeEditor>(CRAFTILE_EDITOR_SYMBOL);
+  const editor = inject<ComposeEditor>(COMPOSE_EDITOR_SYMBOL);
 
   if (!editor) {
     throw new Error('useI18n must be used within a component that has access to ComposeEditor');
