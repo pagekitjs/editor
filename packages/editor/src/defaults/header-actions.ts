@@ -25,7 +25,7 @@ export function registerDefaultHeaderActions(ui: UIManager) {
   // Right side actions
   ui.registerHeaderAction({
     id: 'device-mode',
-    slot: 'right',
+    slot: 'center',
     render: DeviceModeSwitcher,
     order: -40,
   });

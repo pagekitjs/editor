@@ -23,9 +23,10 @@ export interface HeaderActionButtonClickContext {
 
 export interface HeaderActionButton {
   text: string;
-  variant?: 'default' | 'primary' | 'destructive' | 'secondary' | 'accent';
+  variant?: 'default' | 'primary' | 'destructive' | 'secondary' | 'accent' | 'none' | 'subtle';
   onClick: (event: MouseEvent, context: HeaderActionButtonClickContext) => void;
   loading?: boolean;
+  size?: 'md' | 'full' | 'sm' | 'lg';
 }
 
 export interface HeaderAction {

@@ -74,7 +74,7 @@ const handleDeviceChange = (deviceId: string) => {
         :on-change="handleInput"
       />
 
-      <div v-else class="mb-4 p-3 bg-red-50 border border-red-200 rounded-md">
+      <div v-else class="mb-3 p-2 bg-red-50 border border-red-200 rounded-md">
         <p class="text-sm text-red-600">
           Unknown field type: <code class="font-mono">{{ field.type }}</code>
         </p>

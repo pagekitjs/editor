@@ -59,7 +59,7 @@ const editor = createComposeEditor({
         id: 'site-title',
         type: 'text',
         properties: {
-          content: 'Craftile Editor',
+          content: 'Composely',
           fontSize: 'xl',
           color: '#1f2937',
         },
@@ -115,7 +115,7 @@ const editor = createComposeEditor({
         id: 'welcome-text',
         type: 'text',
         properties: {
-          content: 'Welcome to Craftile Editor!',
+          content: 'Welcome to Composely!',
           fontSize: 'lg',
           color: '#1f2937',
           booleanField: true,
@@ -232,7 +232,7 @@ const editor = createComposeEditor({
         id: 'copyright-text',
         type: 'text',
         properties: {
-          content: '© 2024 Craftile Editor. All rights reserved.',
+          content: '© 2024 Composely. All rights reserved.',
           fontSize: 'sm',
           color: '#9ca3af',
         },
@@ -352,14 +352,14 @@ editor.ui.registerSidebarPanel({
     const div = document.createElement('div');
     div.style.height = '100%';
     div.style.padding = '16px';
-    div.style.backgroundColor = '#f9fafb';
+    // div.style.backgroundColor = '#f9fafb';
 
     const title = document.createElement('h3');
     title.textContent = 'Page Information';
     title.style.fontSize = '18px';
     title.style.fontWeight = '600';
     title.style.marginBottom = '16px';
-    title.style.color = '#111827';
+    // title.style.color = '#111827';
 
     const info = document.createElement('div');
     info.style.display = 'flex';
@@ -418,8 +418,9 @@ editor.ui.registerHeaderAction({
   id: 'save-button-demo',
   slot: 'right',
   button: {
-    text: 'Save',
-    variant: 'primary',
+    text: 'Save Changes',
+    variant: 'accent',
+    size: 'full',
     onClick: async (_event, { editor, toggleLoading }) => {
       toggleLoading(); // Show loading spinner
       try {
@@ -436,7 +437,7 @@ editor.ui.registerHeaderAction({
       }
     },
   },
-  order: 100,
+  order: 1000,
 });
 
 editor.engine.on('block:property:set', console.log);

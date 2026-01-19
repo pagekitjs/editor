@@ -6,8 +6,9 @@ const { isEnabled, toggle } = useInspector();
 <template>
   <UiButton
     @click="toggle"
-    :variant="isEnabled ? 'subtle' : 'default'"
+    :variant="isEnabled ? 'subtle' : 'none'"
     size="md"
+    rounded="full"
     square
     :title="isEnabled ? t('header.disableInspector') : t('header.enableInspector')"
   >

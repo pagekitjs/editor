@@ -6,7 +6,7 @@ import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 import '../index.css';
 
 const { isExtraExtraLarge } = useBreakpoints();
-const { keyboardShortcuts, sidebarCollapsed, toggleSidebar } = useUI();
+const { keyboardShortcuts, sidebarCollapsed, toggleSidebar, alignPropertiesPanel } = useUI();
 const { hasSelection } = useSelectedBlock();
 const editor = inject<ComposeEditor>(COMPOSE_EDITOR_SYMBOL)!;
 
@@ -41,10 +41,10 @@ const handleKeyDown = (event: KeyboardEvent) => {
           <!-- Toggle Button -->
           <button
             @click="toggleSidebar"
-            class="absolute -right-5 top-1/2 transform -translate-y-1/5 z-20 bg-white h-12 rounded-r-lg p-1 shadow-lg hover:bg-gray-50 transition-all"
+            class="absolute -right-6 top-1/2 transform -translate-y-1/5 z-[1200] bg-panel h-12 rounded-r-lg p-1 shadow-lg hover:bg-neutral-700 transition-all"
           >
-            <icon-chevron-right v-if="sidebarCollapsed" class="w-3 h-3 text-gray-600" />
-            <icon-chevron-left v-else class="w-3 h-3 text-gray-600" />
+            <icon-chevron-right v-if="sidebarCollapsed" class="w-4 h-4 text-gray-100" />
+            <icon-chevron-left v-else class="w-4 h-4 text-gray-100" />
           </button>
         </div>
 
@@ -52,7 +52,13 @@ const handleKeyDown = (event: KeyboardEvent) => {
           <PreviewCanvas />
         </div>
 
-        <aside v-if="isExtraExtraLarge && hasSelection" class="h-full flex-none overflow-y-hidden w-75 border-l">
+        <aside
+          v-if="
+            (hasSelection && !isExtraExtraLarge && alignPropertiesPanel == 'right') ||
+            (!sidebarCollapsed && hasSelection && alignPropertiesPanel == 'right')
+          "
+          class="h-full flex-none overflow-y-hidden w-70"
+        >
           <ConfigurationPanels />
         </aside>
       </main>

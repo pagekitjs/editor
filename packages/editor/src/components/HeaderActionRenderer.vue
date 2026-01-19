@@ -28,6 +28,7 @@ const handleButtonClick = (event: MouseEvent) => {
     <UiButton
       v-if="action.button"
       :variant="action.button.variant || 'default'"
+      :size="action.button.size || 'full'"
       :loading="loading"
       @click="handleButtonClick"
     >

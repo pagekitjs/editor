@@ -56,7 +56,7 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
         with:
           args: |
-            🎉 **New Craftile Editor Release Published!**
+            🎉 **New Composely Release Published!**
 
             📦 **Packages:** ${{ steps.changesets.outputs.publishedPackages }}
             🔗 **Repository:** ${{ github.repository }}

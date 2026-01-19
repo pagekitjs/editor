@@ -103,7 +103,7 @@ function updateProperty(propertyId: string, value: any) {
             class="border-b border-gray-100"
           >
             <Accordion.ItemTrigger
-              class="flex w-full items-center justify-between p-3 text-left hover:bg-gray-50 transition-colors"
+              class="flex w-full items-center justify-between p-3 text-left hover:bg-neutral-700 transition-colors"
             >
               <span class="text-sm font-medium text-gray-700 capitalize">{{ group.label }}</span>
               <Accordion.ItemIndicator class="transition-transform duration-200 data-[state=open]:rotate-180">
@@ -111,7 +111,7 @@ function updateProperty(propertyId: string, value: any) {
               </Accordion.ItemIndicator>
             </Accordion.ItemTrigger>
             <Accordion.ItemContent class="overflow-hidden">
-              <div class="p-3">
+              <div class="p-2">
                 <TransitionGroup name="property-field" tag="div" class="space-y-4">
                   <PropertyField
                     v-for="field in group.fields"
@@ -126,8 +126,8 @@ function updateProperty(propertyId: string, value: any) {
           </Accordion.Item>
         </Accordion.Root>
       </template>
-      <div v-else class="p-4">
-        <TransitionGroup name="property-field" tag="div" class="space-y-4">
+      <div v-else class="p-2">
+        <TransitionGroup name="property-field" tag="div" class="space-y-2">
           <PropertyField
             v-for="field in propertyFields"
             :key="field.id"
@@ -139,7 +139,7 @@ function updateProperty(propertyId: string, value: any) {
       </div>
     </template>
     <div v-else class="text-center py-8">
-      <p class="text-sm text-gray-500">
+      <p class="text-sm text-gray-200">
         {{ t('configPanels.noProperties') }}
       </p>
     </div>

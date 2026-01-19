@@ -8,7 +8,7 @@ const handleUndo = () => {
 </script>
 
 <template>
-  <UiButton square :disabled="!canUndo" @click="handleUndo" :title="t('header.undo')">
+  <UiButton square variant="none" rounded="full" :disabled="!canUndo" @click="handleUndo" :title="t('header.undo')">
     <icon-arrow-uturn-left />
   </UiButton>
 </template>

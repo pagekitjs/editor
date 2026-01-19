@@ -187,16 +187,16 @@ function handleRemoveBlock() {
 </script>
 
 <template>
-  <div v-if="selectedBlock" class="border-b border-gray-200 bg-white px-3 py-2 flex-none">
+  <div v-if="selectedBlock" class="border-b border-neutral-700 px-3 py-1 flex-none">
     <div class="flex items-center gap-2">
       <!-- Back Button (not visible on 2xl screens) -->
       <button
         v-if="props.isOverlay"
         @click="clearSelection"
-        class="flex-none flex items-center justify-center w-8 h-8 rounded-md hover:bg-gray-100 transition-colors"
+        class="flex-none flex items-center justify-center w-8 h-8 rounded-md hover:bg-neutral-700 transition-colors"
         :aria-label="t('common.close')"
       >
-        <icon-chevron-left class="w-4 h-4 text-gray-600" />
+        <icon-chevron-left class="w-4 h-4 text-gray-100" />
       </button>
 
       <!-- Block Name (editable) -->
@@ -208,12 +208,12 @@ function handleRemoveBlock() {
           type="text"
           @blur="saveBlockName"
           @keydown="handleNameKeydown"
-          class="w-full text-sm font-medium text-gray-900 px-2 py-1 rounded border border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          class="w-full text-sm font-medium text-gray-100 px-2 py-1 rounded border border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
         />
         <button
           v-else
           @click="startEditingName"
-          class="w-full text-left text-sm font-medium text-gray-900 truncate capitalize px-2 py-1 rounded hover:bg-gray-100 transition-colors"
+          class="w-full text-left text-sm font-medium text-gray-100 truncate capitalize px-2 py-1 rounded hover:bg-gray-700 transition-colors"
         >
           {{ blockDisplayName }}
         </button>
@@ -221,19 +221,19 @@ function handleRemoveBlock() {
 
       <!-- Actions Menu -->
       <Menu.Root :positioning="{ strategy: 'fixed', placement: 'bottom-end' }">
-        <Menu.Trigger class="flex items-center justify-center w-8 h-8 rounded-md hover:bg-gray-100 transition-colors">
-          <icon-ellipsis-vertical class="w-4 h-4 text-gray-600" />
+        <Menu.Trigger
+          class="flex items-center justify-center w-8 h-8 rounded-full outline-0 hover:bg-neutral-700 transition-colors"
+        >
+          <icon-ellipsis-vertical class="w-4 h-4 text-gray-200" />
         </Menu.Trigger>
         <Menu.Positioner class="!z-10">
-          <Menu.Content
-            class="bg-white rounded-lg shadow-lg border border-gray-200 py-1 min-w-[160px] focus:outline-none"
-          >
+          <Menu.Content class="bg-neutral-800 shadow-lg border border-neutral-700 min-w-[160px] focus:outline-none">
             <!-- Duplicate -->
             <Menu.Item
               value="duplicate"
               :disabled="selectedBlock.static"
               @select="handleDuplicateBlock"
-              class="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
+              class="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-100 hover:bg-neutral-700 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
             >
               <icon-document-duplicate class="w-4 h-4" />
               {{ t('block.duplicate') }}
@@ -244,7 +244,7 @@ function handleRemoveBlock() {
               value="move-next"
               :disabled="!canMoveToPrevious"
               @select="handleMoveToPrevious"
-              class="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
+              class="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-100 hover:bg-neutral-700 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
             >
               <icon-arrow-long-left class="w-4 h-4" />
               {{ t('block.moveToPrevious') }}
@@ -255,7 +255,7 @@ function handleRemoveBlock() {
               value="move-next"
               :disabled="!canMoveToNext"
               @select="handleMoveToNext"
-              class="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
+              class="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-100 hover:bg-neutral-700 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
             >
               <icon-arrow-long-right class="w-4 h-4" />
               {{ t('block.moveToNext') }}
@@ -265,7 +265,7 @@ function handleRemoveBlock() {
             <Menu.Item
               value="toggle"
               @select="handleToggleBlock"
-              class="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer"
+              class="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-200 hover:bg-neutral-700 cursor-pointer"
             >
               <icon-eye v-if="selectedBlock.disabled" class="w-4 h-4" />
               <icon-eye-slash v-else class="w-4 h-4" />

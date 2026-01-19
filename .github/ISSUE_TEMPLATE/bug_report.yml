@@ -43,7 +43,7 @@ body:
   - type: "input"
     id: "craftile-version"
     attributes:
-      label: "Craftile Editor Version"
+      label: "Composely Version"
       description: "The version of @composely/editor you're using"
       placeholder: "0.1.0"
     validations:

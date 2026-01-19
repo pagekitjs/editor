@@ -12,7 +12,7 @@ const editor = inject<ComposeEditor>(COMPOSE_EDITOR_SYMBOL)!;
 </script>
 
 <template>
-  <div class="h-full w-11 border-r bg-panel">
+  <div class="h-full w-10 border-r border-gray-900 bg-panel">
     <div class="flex flex-col gap-0 p-0">
       <!-- Default Layers Tab -->
       <button

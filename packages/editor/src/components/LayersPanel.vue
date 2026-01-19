@@ -11,7 +11,7 @@ const { open: openBlocksPopover } = useBlocksPopover();
 const eventBus = useEventBus();
 const { isExtraExtraLarge } = useBreakpoints();
 const { hasSelection } = useSelectedBlock();
-const { sidebarCollapsed } = useUI();
+const { sidebarCollapsed, alignPropertiesPanel } = useUI();
 
 // Expand ancestors and scroll to block when selected
 eventBus.on('ui:block:select', (data: { blockId: string }) => {
@@ -72,16 +72,20 @@ function addBlockToRegion(event: Event, regionId: string) {
 
 <template>
   <div class="h-full flex flex-col overflow-y-hidden relative">
-    <div class="flex-none h-12 flex items-center border-b px-4">
+    <div class="flex-none h-9 flex items-center text-gray-200 border-b border-neutral-800 px-4">
       <h2>{{ t('layers.header') }}</h2>
     </div>
     <div class="flex-1 overflow-y-auto">
-      <div v-for="region in regionList" :key="getRegionId(region)" class="not-last:border-b px-4 mt-2">
+      <div
+        v-for="region in regionList"
+        :key="getRegionId(region)"
+        class="not-last:border-b border-neutral-800 px-4 mt-1"
+      >
         <div class="flex items-center justify-between">
           <h3 class="text-sm capitalize">{{ region.name }}</h3>
           <button
             v-if="region.blocks.length > 0"
-            class="p-1 hover:bg-gray-200 rounded text-gray-500 hover:text-gray-700 transition-colors"
+            class="p-1 rounded text-gray-100 hover:text-gray-600 transition-colors"
             :title="t('layers.collapseAll')"
             @click="collapseRegion(getRegionId(region))"
           >
@@ -116,7 +120,10 @@ function addBlockToRegion(event: Event, regionId: string) {
       </div>
     </div>
 
-    <div v-if="hasSelection && !isExtraExtraLarge && !sidebarCollapsed" class="absolute inset-0 z-10">
+    <div
+      v-if="(hasSelection && !isExtraExtraLarge && !sidebarCollapsed) || alignPropertiesPanel == 'left'"
+      class="absolute inset-0 z-10"
+    >
       <ConfigurationPanels is-overlay />
     </div>
   </div>

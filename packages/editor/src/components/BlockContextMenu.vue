@@ -194,13 +194,13 @@ function handleCopyAsJSON() {
     </Menu.ContextTrigger>
     <Menu.Positioner>
       <Menu.Content
-        class="bg-white rounded-lg shadow-lg border border-gray-200 py-1 min-w-[180px] focus:outline-none z-50"
+        class="bg-neutral-800 rounded-lg shadow-lg border border-neutral-700 min-w-[180px] focus:outline-none z-50"
       >
         <!-- Copy -->
         <Menu.Item
           value="copy"
           @select="handleCopyBlock"
-          class="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer"
+          class="flex items-center gap-2 px-3 py-1.5 rounded-t-lg text-sm text-gray-200 hover:bg-neutral-700 cursor-pointer"
         >
           <icon-clipboard-document class="w-4 h-4" />
           {{ t('block.copy') }}
@@ -211,7 +211,7 @@ function handleCopyAsJSON() {
           value="paste-after"
           :disabled="!isPasteEnabled"
           @select="handlePasteAfter"
-          class="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
+          class="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-200 hover:bg-neutral-700 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
         >
           <icon-clipboard class="w-4 h-4" />
           {{ t('block.pasteAfter') }}
@@ -222,7 +222,7 @@ function handleCopyAsJSON() {
           value="duplicate"
           :disabled="isStatic"
           @select="handleDuplicateBlock"
-          class="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
+          class="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-200 hover:bg-neutral-700 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
         >
           <icon-document-duplicate class="w-4 h-4" />
           {{ t('block.duplicate') }}
@@ -232,21 +232,21 @@ function handleCopyAsJSON() {
         <Menu.Item
           value="toggle"
           @select="handleToggleBlock"
-          class="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer"
+          class="flex items-center gap-2 px-3 py-1 text-sm text-gray-200 hover:bg-neutral-700 cursor-pointer"
         >
           <icon-eye v-if="blockData.disabled" class="w-4 h-4" />
           <icon-eye-slash v-else class="w-4 h-4" />
           {{ blockData.disabled ? t('block.enable') : t('block.disable') }}
         </Menu.Item>
 
-        <Menu.Separator class="my-1 h-px bg-gray-200" />
+        <Menu.Separator class="my-1 h-px bg-neutral-700" />
 
         <!-- Move to Previous -->
         <Menu.Item
           value="move-previous"
           :disabled="!canMoveToPrevious"
           @select="handleMoveToPrevious"
-          class="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
+          class="flex items-center gap-2 px-3 py-1 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
         >
           <icon-arrow-long-up class="w-4 h-4" />
           {{ t('block.moveToPrevious') }}
@@ -257,20 +257,20 @@ function handleCopyAsJSON() {
           value="move-next"
           :disabled="!canMoveToNext"
           @select="handleMoveToNext"
-          class="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
+          class="flex items-center gap-2 px-3 py-1 text-sm text-gray-200 hover:bg-neutral-700 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
         >
           <icon-arrow-long-down class="w-4 h-4" />
           {{ t('block.moveToNext') }}
         </Menu.Item>
 
-        <Menu.Separator class="my-1 h-px bg-gray-200" />
+        <Menu.Separator class="my-1 h-px bg-neutral-700" />
 
         <!-- Insert Before -->
         <Menu.Item
           value="insert-before"
           :disabled="!canInsertBefore"
           @select="handleInsertBefore"
-          class="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
+          class="flex items-center gap-2 px-3 py-1 text-sm text-gray-200 hover:bg-neutral-700 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
         >
           <icon-arrow-up-on-square class="w-4 h-4" />
           {{ insertBeforeLabel }}
@@ -281,19 +281,19 @@ function handleCopyAsJSON() {
           value="insert-after"
           :disabled="!canInsertAfter"
           @select="handleInsertAfter"
-          class="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
+          class="flex items-center gap-2 px-3 py-1 text-sm text-gray-200 hover:bg-neutral-700 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
         >
           <icon-arrow-down-on-square class="w-4 h-4" />
           {{ insertAfterLabel }}
         </Menu.Item>
 
-        <Menu.Separator class="my-1 h-px bg-gray-200" />
+        <Menu.Separator class="my-1 h-px bg-neutral-700" />
 
         <!-- Copy as JSON -->
         <Menu.Item
           value="copy-as-json"
           @select="handleCopyAsJSON"
-          class="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer"
+          class="flex items-center gap-2 px-3 py-1 text-sm text-gray-200 hover:bg-neutral-700 cursor-pointer"
         >
           <icon-code-bracket class="w-4 h-4" />
           {{ t('block.copyAsJson') }}
@@ -304,7 +304,7 @@ function handleCopyAsJSON() {
           value="remove"
           :disabled="isStatic"
           @select="handleRemoveBlock"
-          class="flex items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
+          class="flex items-center gap-2 px-3 py-1 rounded-b-lg text-sm text-red-600 hover:bg-red-50 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
         >
           <icon-trash class="w-4 h-4" />
           {{ t('block.remove') }}

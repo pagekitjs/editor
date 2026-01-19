@@ -8,7 +8,7 @@ const handleRedo = () => {
 </script>
 
 <template>
-  <UiButton square :disabled="!canRedo" @click="handleRedo" :title="t('header.redo')">
+  <UiButton square variant="none" rounded="full" :disabled="!canRedo" @click="handleRedo" :title="t('header.redo')">
     <icon-arrow-uturn-right />
   </UiButton>
 </template>

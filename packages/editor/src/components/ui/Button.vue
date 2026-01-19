@@ -6,12 +6,13 @@ const variantClasses = {
   accent: 'bg-accent text-accent-foreground hover:bg-accent/90',
   subtle: 'bg-accent-foreground text-accent',
   destructive: 'bg-red-600 text-white hover:bg-red-700',
-  none: 'bg-transparent text-gray-700 hover:bg-gray-200',
+  none: 'bg-transparent text-gray-100 hover:bg-neutral-800',
 } as const;
 
 const sizeClasses = {
+  full: 'h-10 px-4',
   sm: 'h-6 px-3 text-xs',
-  md: 'h-8 px-4',
+  md: 'h-8 px-3',
   lg: 'h-10 px-6 text-base',
 } as const;
 
@@ -24,6 +25,7 @@ const roundedClasses = {
 } as const;
 
 const squareSizeClasses = {
+  full: 'h-10 w-10',
   sm: 'w-6 h-6 text-xs p-0',
   md: 'w-8 h-8 p-0',
   lg: 'w-10 h-10 text-base p-0',

@@ -18,7 +18,7 @@ defineEmits<{
 
 const buttonClasses = computed(() => {
   const baseClasses =
-    'w-6 h-6 flex items-center justify-center border-0 bg-transparent rounded-md cursor-pointer relative disabled:text-gray-600 disabled:cursor-not-allowed [&>svg]:w-3.5 &[&>svg]:h-3.5';
+    'w-6 h-6 flex items-center justify-center border-0 bg-transparent rounded-full cursor-pointer relative disabled:text-gray-600 disabled:cursor-not-allowed [&>svg]:w-3.5 &[&>svg]:h-3.5';
 
   const variantClasses = {
     default: 'text-gray-400 hover:enabled:bg-gray-500 hover:enabled:text-gray-100 active:enabled:bg-gray-600',

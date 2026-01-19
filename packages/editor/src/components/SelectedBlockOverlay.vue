@@ -141,7 +141,7 @@ const toolbarStyle = computed(() => {
     <!-- Selection toolbar positioned within highlight box boundaries -->
     <div
       ref="toolbarElement"
-      class="absolute flex gap-0.5 bg-gray-800 rounded p-0.5 shadow-lg shadow-black/25 ring-1 ring-white/10 z-10 pointer-events-auto"
+      class="absolute flex gap-0.5 bg-gray-800 rounded-full p-1 shadow-lg shadow-black/25 ring-1 ring-white/10 z-10 pointer-events-auto"
       :style="toolbarStyle"
     >
       <!-- Move Up Button -->

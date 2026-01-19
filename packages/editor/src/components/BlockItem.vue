@@ -140,16 +140,16 @@ function remove() {
 </script>
 
 <template>
-  <div v-if="blockData" :class="{ 'bg-gray-100': isActive, 'is-static': isStatic }" :data-block-id="blockData.id">
+  <div v-if="blockData" :class="{ 'bg-neutral-700': isActive, 'is-static': isStatic }" :data-block-id="blockData.id">
     <BlockContextMenu :block-id="blockData.id">
       <div
         :data-block-id="blockData.id"
         :data-selected="isSelected ? 'true' : undefined"
-        class="flex items-center h-8 text-sm hover:bg-gray-50 data-selected:bg-accent/10 data-selected:border data-selected:border-accent/20 data-selected:hover:bg-accent/10 cursor-pointer rounded-md group transition-all duration-200"
+        class="flex items-center h-8 text-sm hover:bg-neutral-600 data-selected:bg-accent/10 data-selected:border data-selected:border-accent/20 data-selected:hover:bg-accent/10 cursor-pointer rounded-md group transition-all duration-200"
         :class="{
-          'text-gray-700': !blockData.disabled && !isGhost,
-          'text-gray-500': isGhost && !blockData.disabled,
-          'text-gray-400': blockData.disabled,
+          'text-gray-100': !blockData.disabled && !isGhost,
+          'text-gray-400': isGhost && !blockData.disabled,
+          'text-gray-600': blockData.disabled,
         }"
         @click="selectBlock(blockData.id)"
       >
@@ -171,7 +171,7 @@ function remove() {
         <button
           v-if="canHaveChildren"
           @click.stop="() => toggleExpandedFn(props.blockId)"
-          class="h-full mr-0.5 px-1 flex items-center justify-center hover:bg-gray-200 rounded cursor-pointer"
+          class="h-full mr-0.5 px-1 flex items-center justify-center hover:bg-neutral-700 rounded cursor-pointer"
         >
           <icon-chevron-right class="w-3 h-3 transition-transform duration-200" :class="{ 'rotate-90': isExpanded }" />
         </button>
@@ -183,7 +183,7 @@ function remove() {
           <icon-cube
             v-if="isGhost"
             :class="{ 'group-hover:opacity-0': isStatic }"
-            class="w-4 h-4 transition-opacity text-gray-400"
+            class="w-4 h-4 transition-opacity text-gray-200"
           />
           <!-- Show loop icon for repeated blocks -->
           <icon-arrow-path
@@ -218,7 +218,7 @@ function remove() {
           <!-- Eye button - always visible when disabled, only on hover when enabled -->
           <button
             @click.stop="() => toggle()"
-            class="p-1 hover:bg-gray-200 rounded text-gray-500 hover:text-gray-700 transition-colors"
+            class="p-1 hover:bg-neutral-500 rounded text-gray-200 hover:text-gray-300 transition-colors"
             :class="{ 'opacity-100': blockData.disabled, 'opacity-0 group-hover:opacity-100': !blockData.disabled }"
             :title="blockData.disabled ? t('block.show') : t('block.hide')"
           >
@@ -230,7 +230,7 @@ function remove() {
           <button
             v-if="!isStatic"
             @click.stop="() => remove()"
-            class="p-1 hover:bg-red-100 rounded text-gray-500 hover:text-red-600 transition-colors opacity-0 group-hover:opacity-100"
+            class="p-1 hover:bg-red-100 rounded text-gray-300 hover:text-red-600 transition-colors opacity-0 group-hover:opacity-100"
             :title="t('block.remove')"
           >
             <icon-trash class="w-4 h-4" />
@@ -259,7 +259,7 @@ function remove() {
       <div v-if="!hasChildren" class="">
         <button
           @click="handleAddFirstChild($event)"
-          class="flex items-center gap-1.5 w-full p-1.5 text-xs text-gray-400 hover:text-gray-600 hover:bg-gray-50 rounded transition-colors"
+          class="flex items-center gap-1.5 w-full p-1.5 text-xs text-gray-200 hover:text-gray-300 hover:bg-neutral-700 rounded transition-colors"
         >
           <icon-plus class="w-3 h-3" />
           <span>{{ t('layers.addBlockToBlock') }}</span>

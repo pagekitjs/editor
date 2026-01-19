@@ -8,15 +8,15 @@ const rightActions = computed(() => headerActions.value.filter((action) => actio
 
 <template>
   <header class="header__main">
-    <div class="flex items-center gap-0">
+    <div class="flex items-center gap-1">
       <HeaderActionRenderer v-for="action in leftActions" :key="action.id" :action="action" />
     </div>
 
-    <div class="flex items-center gap-0">
+    <div class="flex items-center gap-1">
       <HeaderActionRenderer v-for="action in centerActions" :key="action.id" :action="action" />
     </div>
 
-    <div class="flex items-center gap-0">
+    <div class="flex items-center gap-1">
       <HeaderActionRenderer v-for="action in rightActions" :key="action.id" :action="action" />
     </div>
   </header>

@@ -28,6 +28,7 @@ export interface UIState {
     copiedBlock: BlockStructure | null;
   };
   sidebarCollapsed: boolean;
+  alignPropertiesPanel: 'left' | 'right';
 }
 
 export class UIManager {
@@ -55,6 +56,7 @@ export class UIManager {
         copiedBlock: null,
       },
       sidebarCollapsed: false,
+      alignPropertiesPanel: 'right',
     });
 
     this.toaster = createToaster({
@@ -219,5 +221,10 @@ export class UIManager {
   setSidebarCollapsed(collapsed: boolean): void {
     this.state.sidebarCollapsed = collapsed;
     this.events.emit('ui:sidebar:toggle', { collapsed });
+  }
+
+  setAlignPropertiesPanel(align: 'left' | 'right'): void {
+    this.state.alignPropertiesPanel = align;
+    this.events.emit('ui:align-properties:toggle', { align });
   }
 }

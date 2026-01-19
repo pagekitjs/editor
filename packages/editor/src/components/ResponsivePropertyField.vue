@@ -116,12 +116,12 @@ const fieldRenderer = computed(() => {
         </Select.Trigger>
 
         <Select.Positioner class="">
-          <Select.Content class="bg-white border border-gray-200 rounded-lg shadow-lg p-1 min-w-[160px] z-50">
+          <Select.Content class="bg-panel border border-neutral-700 rounded-lg shadow-lg p-1 min-w-[160px] z-50">
             <Select.Item
               v-for="item in deviceCollection.items"
               :key="item.value"
               :item="item"
-              class="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded cursor-pointer data-[state=checked]:bg-accent/10 data-[state=checked]:text-accent"
+              class="flex items-center gap-2 px-3 py-2 text-sm text-gray-800 hover:bg-neutral-700 rounded cursor-pointer data-[state=checked]:bg-accent/10 data-[state=checked]:text-accent"
             >
               <Select.ItemText class="flex items-center gap-2">
                 <component :is="getIconComponent(item.icon)" class="w-4 h-4" />

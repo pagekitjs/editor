@@ -1,12 +1,12 @@
-# Contributing to Craftile Editor
+# Contributing to Composely
 
-Thanks for your interest in contributing to Craftile Editor 💖, you're awesome!
+Thanks for your interest in contributing to Composely 💖, you're awesome!
 
 There are many ways you can contribute to open source, and we value all of them. Here are some guidelines to help you prepare your contribution.
 
 ## Setup the Project
 
-Follow these steps to get up and running with Craftile Editor development:
+Follow these steps to get up and running with Composely development:
 
 1. Fork the repository (click the <kbd>Fork</kbd> button at the top right of [this page](https://github.com/stevebrainng/compose))
 
@@ -23,7 +23,7 @@ cd editor
 
 ## Development
 
-We've established tooling and systems to streamline our development process. Craftile Editor uses a monorepo architecture with the following structure:
+We've established tooling and systems to streamline our development process. Composely uses a monorepo architecture with the following structure:
 
 ### Directory Structure
 

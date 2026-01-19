@@ -30,16 +30,16 @@ const activePanel = computed(() => {
 </script>
 
 <template>
-  <div class="h-full w-full flex flex-col bg-white relative">
+  <div class="h-full w-full flex flex-col bg-panel relative">
     <ConfigurationHeader :is-overlay="isOverlay" class="flex-none" />
     <template v-if="hasSelection">
       <Tabs.Root v-if="showTabs" v-model="activePanelId" class="flex-1 flex flex-col overflow-y-hidden">
-        <Tabs.List class="flex border-b flex-none">
+        <Tabs.List class="flex border-b border-neutral-700 flex-none">
           <Tabs.Trigger
             v-for="panel in configurationPanels"
             :key="panel.id"
             :value="panel.id!"
-            class="flex items-center gap-0.5 px-1.5 py-2 text-xs font-medium transition-colors text-gray-500 data-selected:border-b-2 data-selected:border-accent data-selected:text-accent hover:text-gray-700"
+            class="flex items-center gap-0.5 px-1.5 py-1 text-xs font-medium transition-colors border-neutral-700 text-gray-100 data-selected:border-b-2 data-selected:border-accent data-selected:text-accent hover:text-gray-300"
           >
             <component
               v-if="panel.icon && (isVueComponent(panel.icon) || isComponentString(panel.icon))"
@@ -85,11 +85,11 @@ const activePanel = computed(() => {
 
     <!-- Empty State - No block selected -->
     <div v-else class="h-full flex flex-col items-center justify-center p-6 text-center">
-      <div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mb-4">
-        <icon-adjustments-horizontal class="w-8 h-8 text-gray-400" />
+      <div class="w-16 h-16 bg-neutral-700 rounded-lg flex items-center justify-center mb-4">
+        <icon-adjustments-horizontal class="w-8 h-8 text-gray-100" />
       </div>
-      <h3 class="text-lg font-medium text-gray-900 mb-2">{{ t('configPanels.properties') }}</h3>
-      <p class="text-sm text-gray-500 max-w-xs">
+      <h3 class="text-lg font-medium text-gray-100 mb-2">{{ t('configPanels.properties') }}</h3>
+      <p class="text-sm text-gray-100 max-w-xs">
         {{ t('configPanels.selectedBlock') }}
       </p>
     </div>

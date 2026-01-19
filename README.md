@@ -135,7 +135,7 @@ const editor = createComposeEditor({
         id: 'welcome-text',
         type: 'text',
         properties: {
-          content: 'Welcome to Craftile Editor!',
+          content: 'Welcome to Composely!',
           fontSize: 'lg',
           color: '#1f2937',
         },

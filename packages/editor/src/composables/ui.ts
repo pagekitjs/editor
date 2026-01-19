@@ -24,6 +24,8 @@ export function useUI() {
     setActiveSidebarPanel,
     toggleSidebar: editor.ui.toggleSidebar.bind(editor.ui),
     setSidebarCollapsed: editor.ui.setSidebarCollapsed.bind(editor.ui),
+    alignPropertiesPanel: computed(() => editor.ui.state.alignPropertiesPanel),
+    setAlignPropertiesPanel: editor.ui.setAlignPropertiesPanel.bind(editor.ui),
 
     headerActions: computed(() =>
       Array.from(editor.ui.state.headerActions.values()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0))

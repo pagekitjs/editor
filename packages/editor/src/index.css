@@ -19,8 +19,8 @@
   --color-secondary: var(--color-secondary, oklch(92% 0.004 286.32));
   --color-secondary-foreground: var(--color-secondary-foreground, oklch(37% 0.013 285.805));
 
-  --color-accent: var(--color-accent, oklch(24.6% 0.245 262.881));
-  --color-accent-foreground: var(--color-accent-foreground, oklch(93.2% 0.032 255.585));
+  --color-accent: var(--color-accent, oklch(75.36% 0.16254 130.522)); 
+  --color-accent-foreground: var(--color-accent-foreground, oklch(33.2% 0.032 255.585));
 
   --color-dark: var(--color-dark, oklch(14.7% 0.004 49.25));
   --color-panel: var(--color-panel, oklch(.241 .005 285.823));

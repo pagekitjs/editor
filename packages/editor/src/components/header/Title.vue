@@ -1,3 +1,3 @@
 <template>
-  <h1 class="text-xl">Craftile Editor</h1>
+  <h1 class="text-xl">Composely</h1>
 </template>

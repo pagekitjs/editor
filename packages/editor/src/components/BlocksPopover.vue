@@ -143,22 +143,25 @@ onUnmounted(() => {
 
 <template>
   <Popover.RootProvider :value="popover">
-    <Popover.Positioner class="!z-[1100]">
-      <Popover.Content class="bg-white shadow rounded-md w-[640px] h-[520px] border flex flex-col">
+    <Popover.Positioner class="!z-[1500]">
+      <Popover.Content class="bg-panel shadow rounded-md w-[640px] h-[520px] border border-neutral-700 flex flex-col">
         <Field.Root class="flex-none p-2">
           <Field.Input
             v-model="searchQuery"
-            class="rounded border w-full text-sm h-8 px-3 focus-visible:ring-2 focus-visible:border-transparent focus-visible:ring-accent focus-visible:outline-none"
+            class="rounded-lg border border-neutral-700 text-gray-100 w-full text-sm h-8 px-3 focus-visible:ring-2 focus-visible:border-transparent focus-visible:ring-accent focus-visible:outline-none"
             :placeholder="t('blocksPopover.searchPlaceholder')"
           />
         </Field.Root>
 
         <Tabs.Root v-if="hasSavedBlocks" class="flex-1 flex flex-col overflow-hidden" :defaultValue="'blocks'">
-          <Tabs.List class="flex flex-none bg-gray-100 p-[2px] rounded mx-2">
-            <Tabs.Trigger value="blocks" class="flex-1 py-1.5 rounded data-selected:bg-white data-selected:shadow">
+          <Tabs.List class="flex flex-none bg-neutral-800 p-[2px] rounded mx-2">
+            <Tabs.Trigger
+              value="blocks"
+              class="flex-1 py-1.5 rounded data-selected:bg-neutral-800 data-selected:shadow"
+            >
               {{ t('blocksPopover.tabBlocks') }}
             </Tabs.Trigger>
-            <Tabs.Trigger value="saved" class="flex-1 py-1.5 rounded data-selected:bg-white data-selected:shadow">
+            <Tabs.Trigger value="saved" class="flex-1 py-1.5 rounded data-selected:bg-neutral-800 data-selected:shadow">
               {{ t('blocksPopover.tabSaved') }}
             </Tabs.Trigger>
           </Tabs.List>
