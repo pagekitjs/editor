@@ -42,23 +42,23 @@ export class InspectorManager {
     });
 
     this.preview.onReady(() => {
-      this.preview.onMessage('craftile.preview.block-hover', (data) => {
+      this.preview.onMessage('composely.preview.block-hover', (data) => {
         this.setHoveredBlock(data.blockId, data.blockRect, data.parentRect);
         this.state.parentFlexDirection = data.parentFlexDirection;
       });
 
-      this.preview.onMessage('craftile.preview.block-select', (data) => {
+      this.preview.onMessage('composely.preview.block-select', (data) => {
         this.setSelectedBlock(data.blockId, data.blockRect);
         this.ui.setSelectedBlock(data.blockId);
       });
 
-      this.preview.onMessage('craftile.preview.update-selected-block', (data) => {
+      this.preview.onMessage('composely.preview.update-selected-block', (data) => {
         if (this.state.selectedBlockId) {
           this.setSelectedBlock(data.blockId, data.blockRect);
         }
       });
 
-      this.preview.onMessage('craftile.preview.block-leave', () => {
+      this.preview.onMessage('composely.preview.block-leave', () => {
         this.clearHoveredBlock();
       });
     });
@@ -71,11 +71,11 @@ export class InspectorManager {
         return;
       }
 
-      this.preview.sendMessage('craftile.editor.select-block', { blockId: data.blockId });
+      this.preview.sendMessage('composely.editor.select-block', { blockId: data.blockId });
     });
 
     this.events.on('ui:block:clear-selection', () => {
-      this.preview.sendMessage('craftile.editor.deselect-block');
+      this.preview.sendMessage('composely.editor.deselect-block');
       this.clearSelectedBlock();
     });
   }
@@ -83,13 +83,13 @@ export class InspectorManager {
   enable() {
     this.state.enabled = true;
     this.events.emit('inspector:enabled', {});
-    this.preview.sendMessage('craftile.inspector.enable');
+    this.preview.sendMessage('composely.inspector.enable');
   }
 
   disable(): void {
     this.state.enabled = false;
     this.events.emit('inspector:disabled', {});
-    this.preview.sendMessage('craftile.inspector.disable');
+    this.preview.sendMessage('composely.inspector.disable');
   }
 
   toggle(): void {

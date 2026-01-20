@@ -50,7 +50,7 @@ export class PreviewManager {
     this.messenger = createIframeMessenger(frame);
 
     if (!this.readyListenerInitialized) {
-      this.messenger.listen('craftile.preview.ready', () => {
+      this.messenger.listen('composely.preview.ready', () => {
         this.state.isIframeReady = true;
         this.runReadyCallbacks();
         this.flushMessageQueue();

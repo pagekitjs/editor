@@ -113,7 +113,7 @@ export class ComposeEditor {
       debounceMs,
       onUpdates: (updates) => {
         // Send updates to preview iframe
-        this.preview.sendMessage('craftile.editor.updates', updates);
+        this.preview.sendMessage('composely.editor.updates', updates);
 
         // Emit event for plugins
         this.events.emit('updates', updates);

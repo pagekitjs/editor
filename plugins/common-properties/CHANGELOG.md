@@ -1,4 +1,4 @@
-# @craftile/plugin-common-properties
+# @composely/plugin-common-properties
 
 ## 1.0.3
 
@@ -6,7 +6,7 @@
 
 ### Patch Changes
 
-- [`3761cf1`](https://github.com/craftile/editor/commit/3761cf1bcc68137d6da52413ea5c2ba1a61f14ee) Thanks [@eldomagan](https://github.com/eldomagan)! - Replace native HTML number input with Ark UI NumberInput component in Range field for consistency and better UX
+- [`3761cf1`](https://github.com/composely/editor/commit/3761cf1bcc68137d6da52413ea5c2ba1a61f14ee) Thanks [@eldomagan](https://github.com/eldomagan)! - Replace native HTML number input with Ark UI NumberInput component in Range field for consistency and better UX
 
 ## 1.0.1
 
@@ -52,7 +52,7 @@
 
 ### Patch Changes
 
-- [`756b152`](https://github.com/craftile/editor/commit/756b15291e71b408a3b22b70797cc667cfb79504) Thanks [@eldomagan](https://github.com/eldomagan)! - Replace Ark UI checkbox with native HTML checkbox and export field components
+- [`756b152`](https://github.com/composely/editor/commit/756b15291e71b408a3b22b70797cc667cfb79504) Thanks [@eldomagan](https://github.com/eldomagan)! - Replace Ark UI checkbox with native HTML checkbox and export field components
 
 ## 0.2.1
 
@@ -66,7 +66,7 @@
 
 ### Patch Changes
 
-- [`c856c11`](https://github.com/craftile/editor/commit/c856c112f0e431f532ea9088c8323dad39214c77) Thanks [@eldomagan](https://github.com/eldomagan)! - Add Number field component
+- [`c856c11`](https://github.com/composely/editor/commit/c856c112f0e431f532ea9088c8323dad39214c77) Thanks [@eldomagan](https://github.com/eldomagan)! - Add Number field component
 
 ## 0.1.3
 

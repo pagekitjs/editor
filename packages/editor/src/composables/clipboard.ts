@@ -1,6 +1,6 @@
 import { computed, inject, toRaw } from 'vue';
 import { getRegionId } from '@composely/core';
-import { useComposeEngine } from './craftile-engine';
+import { useComposeEngine } from './composely-engine';
 import type { ComposeEditor } from '../editor';
 import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 

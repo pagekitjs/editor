@@ -26,7 +26,7 @@ body:
       label: "Link to Reproduction"
       description: |
         A link to a minimal reproduction which demonstrates the bug (CodeSandbox, StackBlitz, GitHub repo, etc.)
-      placeholder: "https://codesandbox.io/s/craftile-bug-reproduction"
+      placeholder: "https://codesandbox.io/s/composely-bug-reproduction"
     validations:
       required: true
   - type: "textarea"
@@ -41,7 +41,7 @@ body:
         3. Scroll down to '...'
         4. See error
   - type: "input"
-    id: "craftile-version"
+    id: "composely-version"
     attributes:
       label: "Composely Version"
       description: "The version of @composely/editor you're using"

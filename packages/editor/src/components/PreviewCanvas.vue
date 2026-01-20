@@ -67,11 +67,11 @@ const onFrameLoad = (event: Event) => {
 };
 
 const handleOverlayButtonHover = (blockId: string) => {
-  sendMessage('craftile.inspector.overlay-button-enter', { blockId });
+  sendMessage('composely.inspector.overlay-button-enter', { blockId });
 };
 
 const handleOverlayButtonLeave = (blockId: string) => {
-  sendMessage('craftile.inspector.overlay-button-leave', { blockId });
+  sendMessage('composely.inspector.overlay-button-leave', { blockId });
 };
 
 const handleInsertBefore = (targetBlockId: string, event: MouseEvent) => {

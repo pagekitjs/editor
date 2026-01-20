@@ -68,6 +68,8 @@ function addBlockToRegion(event: Event, regionId: string) {
     context,
   });
 }
+
+console.log(alignPropertiesPanel.value);
 </script>
 
 <template>
@@ -120,10 +122,7 @@ function addBlockToRegion(event: Event, regionId: string) {
       </div>
     </div>
 
-    <div
-      v-if="(hasSelection && !isExtraExtraLarge && !sidebarCollapsed) || alignPropertiesPanel == 'left'"
-      class="absolute inset-0 z-10"
-    >
+    <div v-if="hasSelection && alignPropertiesPanel == 'left' && !sidebarCollapsed" class="absolute inset-0 z-10">
       <ConfigurationPanels is-overlay />
     </div>
   </div>

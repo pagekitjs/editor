@@ -18,7 +18,7 @@ export class PreviewClient extends EventBus {
 
   private initialize() {
     window.addEventListener('load', () => {
-      this.messenger.send('craftile.preview.ready', {});
+      this.messenger.send('composely.preview.ready', {});
       setTimeout(() => {
         this.sendPageData();
       }, 0);
@@ -39,7 +39,7 @@ export class PreviewClient extends EventBus {
 
     try {
       const pageData = JSON.parse(pageDataElement.textContent || '{}');
-      this.messenger.send('craftile.preview.page-data', { pageData });
+      this.messenger.send('composely.preview.page-data', { pageData });
     } catch (error) {
       console.error('Failed to parse page data:', error);
     }

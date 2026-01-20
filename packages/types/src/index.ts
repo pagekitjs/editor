@@ -112,16 +112,16 @@ export interface UpdatesEvent {
 }
 
 export interface WindowMessages {
-  'craftile.preview.ready': {};
+  'composely.preview.ready': {};
 
-  'craftile.preview.page-data': {
+  'composely.preview.page-data': {
     pageData: {
       blocks: Record<string, Block>;
       regions?: Region[];
     };
   };
 
-  'craftile.editor.updates': UpdatesEvent;
+  'composely.editor.updates': UpdatesEvent;
   'updates.effects': UpdatesEvent & {
     effects?: {
       html?: Record<string, string>;
@@ -131,13 +131,13 @@ export interface WindowMessages {
     };
   };
 
-  'craftile.inspector.enable': void;
-  'craftile.inspector.disable': void;
-  'craftile.editor.select-block': { blockId: string };
-  'craftile.editor.deselect-block': void;
-  'craftile.preview.click': void;
-  'craftile.preview.block-leave': void;
-  'craftile.preview.block-hover': {
+  'composely.inspector.enable': void;
+  'composely.inspector.disable': void;
+  'composely.editor.select-block': { blockId: string };
+  'composely.editor.deselect-block': void;
+  'composely.preview.click': void;
+  'composely.preview.block-leave': void;
+  'composely.preview.block-hover': {
     blockId: string;
     blockRect: DOMRect;
     parentRect?: DOMRect;
@@ -145,18 +145,18 @@ export interface WindowMessages {
     scrollLeft: number;
     parentFlexDirection: 'row' | 'column';
   };
-  'craftile.preview.block-select': {
+  'composely.preview.block-select': {
     blockId: string;
     blockRect: DOMRect;
     scrollTop: number;
     scrollLeft: number;
   };
-  'craftile.preview.update-selected-block': {
+  'composely.preview.update-selected-block': {
     blockId: string;
     blockRect: DOMRect;
     scrollTop: number;
     scrollLeft: number;
   };
-  'craftile.inspector.overlay-button-enter': { blockId: string };
-  'craftile.inspector.overlay-button-leave': { blockId: string };
+  'composely.inspector.overlay-button-enter': { blockId: string };
+  'composely.inspector.overlay-button-leave': { blockId: string };
 }

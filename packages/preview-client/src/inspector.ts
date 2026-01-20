@@ -14,12 +14,12 @@ export class Inspector {
   constructor(messenger: WindowMessenger<WindowMessages>) {
     this.messenger = messenger;
 
-    this.messenger.listen('craftile.inspector.enable', () => this.enable());
-    this.messenger.listen('craftile.inspector.disable', () => this.disable());
-    this.messenger.listen('craftile.inspector.overlay-button-enter', this.handleOverlayButtonEnter.bind(this));
-    this.messenger.listen('craftile.inspector.overlay-button-leave', this.handleOverlayButtonLeave.bind(this));
-    this.messenger.listen('craftile.editor.select-block', this.handleEditorSelectBlock.bind(this));
-    this.messenger.listen('craftile.editor.deselect-block', this.handleEditorDeselectBlock.bind(this));
+    this.messenger.listen('composely.inspector.enable', () => this.enable());
+    this.messenger.listen('composely.inspector.disable', () => this.disable());
+    this.messenger.listen('composely.inspector.overlay-button-enter', this.handleOverlayButtonEnter.bind(this));
+    this.messenger.listen('composely.inspector.overlay-button-leave', this.handleOverlayButtonLeave.bind(this));
+    this.messenger.listen('composely.editor.select-block', this.handleEditorSelectBlock.bind(this));
+    this.messenger.listen('composely.editor.deselect-block', this.handleEditorDeselectBlock.bind(this));
 
     window.addEventListener('scroll', this.handleScroll.bind(this), { passive: true });
     this.setupGlobalEventListeners();
@@ -48,7 +48,7 @@ export class Inspector {
 
   enable() {
     this.active = true;
-    document.body.classList.add('craftile-inspector-active');
+    document.body.classList.add('composely-inspector-active');
 
     // Re-track selected block if it exists
     if (this.currentSelectedBlock) {
@@ -58,7 +58,7 @@ export class Inspector {
 
   disable() {
     this.active = false;
-    document.body.classList.remove('craftile-inspector-active');
+    document.body.classList.remove('composely-inspector-active');
     this.currentHoveredBlock = null;
     this.overlayButtonHovered = false;
 
@@ -81,7 +81,7 @@ export class Inspector {
     this.overlayButtonHovered = false;
 
     if (!this.currentHoveredBlock) {
-      this.messenger.send('craftile.preview.block-leave');
+      this.messenger.send('composely.preview.block-leave');
     }
   }
 
@@ -159,12 +159,12 @@ export class Inspector {
     // Only clear overlay if button is not being hovered
     if (!this.overlayButtonHovered) {
       this.currentHoveredBlock = null;
-      this.messenger.send('craftile.preview.block-leave');
+      this.messenger.send('composely.preview.block-leave');
     }
   }
 
   private handleGlobalClick(e: Event) {
-    this.messenger.send('craftile.preview.click');
+    this.messenger.send('composely.preview.click');
 
     if (!this.active) {
       return;
@@ -195,7 +195,7 @@ export class Inspector {
   private sendHoveredBlockPosition() {
     const position = this.computeElementPositioning(this.currentHoveredBlock!);
 
-    this.messenger.send('craftile.preview.block-hover', {
+    this.messenger.send('composely.preview.block-hover', {
       blockRect: position.rect,
       parentRect: position.parentRect,
       scrollTop: position.scrollTop,
@@ -211,7 +211,7 @@ export class Inspector {
     }
 
     const position = this.computeElementPositioning(this.currentSelectedBlock!);
-    this.messenger.send(updates ? 'craftile.preview.update-selected-block' : 'craftile.preview.block-select', {
+    this.messenger.send(updates ? 'composely.preview.update-selected-block' : 'composely.preview.block-select', {
       blockRect: position.rect,
       scrollTop: position.scrollTop,
       scrollLeft: position.scrollLeft,

@@ -100,14 +100,14 @@ function updateProperty(propertyId: string, value: any) {
             v-for="group in propertyGroups"
             :key="group.id"
             :value="group.id"
-            class="border-b border-gray-100"
+            class="border-b border-gray-700"
           >
             <Accordion.ItemTrigger
-              class="flex w-full items-center justify-between p-3 text-left hover:bg-neutral-700 transition-colors"
+              class="flex w-full items-center justify-between p-2 text-left hover:bg-neutral-700 transition-colors"
             >
-              <span class="text-sm font-medium text-gray-700 capitalize">{{ group.label }}</span>
+              <span class="text-sm font-medium text-gray-100 hover:text-gray-200 capitalize">{{ group.label }}</span>
               <Accordion.ItemIndicator class="transition-transform duration-200 data-[state=open]:rotate-180">
-                <icon-chevron-down class="w-4 h-4 text-gray-500" />
+                <icon-chevron-down class="w-4 h-4 text-gray-200" />
               </Accordion.ItemIndicator>
             </Accordion.ItemTrigger>
             <Accordion.ItemContent class="overflow-hidden">

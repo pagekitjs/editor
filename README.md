@@ -5,7 +5,7 @@
 **A modern, extensible block-based page editor for the web**
 
 [![NPM Version](https://img.shields.io/npm/v/@composely/editor)](https://www.npmjs.com/package/@composely/editor)
-[![License](https://img.shields.io/github/license/craftile/editor)](https://github.com/craftile/editor/blob/main/LICENSE)
+[![License](https://img.shields.io/github/license/composely/editor)](https://github.com/composely/editor/blob/main/LICENSE)
 
 </div>
 
@@ -160,7 +160,7 @@ const editor = createComposeEditor({
 ## 📁 Directory Structure
 
 ```
-craftile-editor/
+composely-editor/
 ├── packages/                      # Core packages
 │   ├── core/                     # Framework-agnostic editor engine
 │   ├── editor/                   # Vue.js-based editor UI
@@ -186,7 +186,7 @@ We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) f
 
 ## 📄 License
 
-MIT © [Craftile Team](https://github.com/craftile)
+MIT © [Craftile Team](https://github.com/composely)
 
 ---
 

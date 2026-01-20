@@ -59,7 +59,7 @@ declare global {
   const useBlocksPopover: typeof import('./composables/blocks-popover')['useBlocksPopover']
   const useBreakpoints: typeof import('./composables/breakpoints')['useBreakpoints']
   const useClipboard: typeof import('./composables/clipboard')['useClipboard']
-  const useComposeEngine: typeof import('./composables/craftile-engine')['useComposeEngine']
+  const useComposeEngine: typeof import('./composables/composely-engine')['useComposeEngine']
   const useCssModule: typeof import('vue')['useCssModule']
   const useCssVars: typeof import('vue')['useCssVars']
   const useDeviceMode: typeof import('./composables/device-mode')['useDeviceMode']
@@ -147,7 +147,7 @@ declare module 'vue' {
     readonly useBlocksPopover: UnwrapRef<typeof import('./composables/blocks-popover')['useBlocksPopover']>
     readonly useBreakpoints: UnwrapRef<typeof import('./composables/breakpoints')['useBreakpoints']>
     readonly useClipboard: UnwrapRef<typeof import('./composables/clipboard')['useClipboard']>
-    readonly useComposeEngine: UnwrapRef<typeof import('./composables/craftile-engine')['useComposeEngine']>
+    readonly useComposeEngine: UnwrapRef<typeof import('./composables/composely-engine')['useComposeEngine']>
     readonly useCssModule: UnwrapRef<typeof import('vue')['useCssModule']>
     readonly useCssVars: UnwrapRef<typeof import('vue')['useCssVars']>
     readonly useDeviceMode: UnwrapRef<typeof import('./composables/device-mode')['useDeviceMode']>

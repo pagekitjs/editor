@@ -10,6 +10,8 @@ const { keyboardShortcuts, sidebarCollapsed, toggleSidebar, alignPropertiesPanel
 const { hasSelection } = useSelectedBlock();
 const editor = inject<ComposeEditor>(COMPOSE_EDITOR_SYMBOL)!;
 
+console.debug(alignPropertiesPanel.value);
+
 const handleKeyDown = (event: KeyboardEvent) => {
   const shortcutKey = [
     event.ctrlKey && 'ctrl',
@@ -53,10 +55,7 @@ const handleKeyDown = (event: KeyboardEvent) => {
         </div>
 
         <aside
-          v-if="
-            (hasSelection && !isExtraExtraLarge && alignPropertiesPanel == 'right') ||
-            (!sidebarCollapsed && hasSelection && alignPropertiesPanel == 'right')
-          "
+          v-if="!sidebarCollapsed && hasSelection && alignPropertiesPanel == 'right'"
           class="h-full flex-none overflow-y-hidden w-70"
         >
           <ConfigurationPanels />
