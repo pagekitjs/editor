@@ -1,6 +1,6 @@
 {
   "name": "@composely/plugin-static-blocks-renderer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Compose plugin for static HTML block rendering",
   "keywords": [
     "compose",

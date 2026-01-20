@@ -1,6 +1,6 @@
 {
   "name": "@composely/core",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Framework-agnostic block editor engine for Compose",
   "keywords": [
     "compose",
