@@ -1,6 +1,9 @@
 {
   "$schema": "https://unpkg.com/@changesets/config@3.0.3/schema.json",
-  "changelog": ["@changesets/changelog-github", { "repo": "stevebrainng/compose" }],
+  "changelog": [
+    "@changesets/changelog-gitlab",
+    { "repo": "composely/editor" }
+  ],
   "commit": false,
   "fixed": [["@composely/**"]],
   "linked": [],

@@ -1,6 +1,6 @@
 {
   "name": "@composely/editor",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "prepare": "husky",
@@ -38,9 +38,13 @@
     "@commitlint/cli": "^19.6.0",
     "@commitlint/config-conventional": "^19.6.0",
     "@types/node": "^24.3.0",
+    "changesets-gitlab": "^0.13.4",
     "husky": "^9.1.7",
     "lint-staged": "^15.2.11",
     "prettier": "^3.4.2",
     "typescript": "^5.9.2"
+  },
+  "publishConfig": {
+    "registry": "https://gitlab.com/api/v4/projects/77784738/packages/npm/"
   }
 }

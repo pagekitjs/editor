@@ -41,7 +41,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/utaptech/composely.git"
+    "url": "git+https://gitlab.com/composely/editor.git"
   },
   "publishConfig": {
     "access": "restricted"

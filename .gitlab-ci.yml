@@ -1,13 +1,62 @@
+stages:
+  - lint
+  - test
+  - build
+  - release
+
 default:
-image: node:latest
+  image: node:20
+  cache:
+    key:
+      files:
+        - pnpm-lock.yaml
+    paths:
+      - .pnpm-store
+
+variables:
+  PNPM_HOME: "/root/.pnpm"
+  PATH: "$PNPM_HOME:$PATH"
+
 before_script:
-- npm ci --cache .npm --prefer-offline
-- |
-{
-echo "@${CI_PROJECT_ROOT_NAMESPACE}:registry=${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/npm/"
-echo "${CI_API_V4_URL#https?}/projects/${CI_PROJECT_ID}/packages/npm/:_authToken=\${CI_JOB_TOKEN}"
-} | tee --append .npmrc
-cache:
-  key: ${CI_COMMIT_REF_SLUG}
-paths:
-- .npm/
+  - corepack enable
+  - corepack prepare pnpm@10.16.1 --activate
+  - pnpm config set store-dir .pnpm-store
+  - pnpm install --frozen-lockfile
+
+# ---------- CI JOBS ----------
+
+prettier:
+  stage: lint
+  script:
+    - pnpm format:check
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "main"
+
+types:
+  stage: build
+  script:
+    - pnpm build:packages
+    - pnpm typecheck
+
+test:
+  stage: test
+  script:
+    - pnpm test
+
+# ---------- RELEASE JOB ----------
+
+release:
+  stage: release
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  before_script:
+    - corepack enable
+    - corepack prepare pnpm@10.16.1 --activate
+    - pnpm config set @composely:registry https://gitlab.com/api/v4/projects/77784738/packages/npm/
+    - pnpm config set //gitlab.com/api/v4/projects/77784738/packages/npm/:_authToken $GITLAB_DEPLOY_TOKEN
+    - pnpm install --frozen-lockfile
+  script:
+    - pnpm build
+    - pnpm changeset version
+    - pnpm changeset publish
