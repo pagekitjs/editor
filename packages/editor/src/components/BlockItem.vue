@@ -145,11 +145,11 @@ function remove() {
       <div
         :data-block-id="blockData.id"
         :data-selected="isSelected ? 'true' : undefined"
-        class="flex items-center h-8 text-sm hover:bg-neutral-600 data-selected:bg-accent/10 data-selected:border data-selected:border-accent/20 data-selected:hover:bg-accent/10 cursor-pointer rounded-md group transition-all duration-200"
+        class="flex items-center pr-1 h-8 text-sm hover:bg-neutral-600 data-selected:bg-accent/10 data-selected:border data-selected:border-accent/20 data-selected:hover:bg-accent/10 cursor-pointer rounded-md group transition-all duration-200"
         :class="{
           'text-gray-100': !blockData.disabled && !isGhost,
           'text-gray-400': isGhost && !blockData.disabled,
-          'text-gray-600': blockData.disabled,
+          'text-gray-600 hover:text-gray-400': blockData.disabled,
         }"
         @click="selectBlock(blockData.id)"
       >
@@ -175,7 +175,7 @@ function remove() {
         >
           <icon-chevron-right class="w-3 h-3 transition-transform duration-200" :class="{ 'rotate-90': isExpanded }" />
         </button>
-        <div v-else class="w-5 h-full" />
+        <div v-else class="w-2 h-full" />
 
         <!-- Block Icon (show lock on hover for static blocks) -->
         <div class="w-4 h-4 mr-1 flex items-center justify-center relative">

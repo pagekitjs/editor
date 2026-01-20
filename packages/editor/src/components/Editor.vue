@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useBreakpoints } from '../composables/breakpoints';
+// import { useBreakpoints } from '../composables/breakpoints';
 import { useSelectedBlock } from '../composables/selected-block';
 import type { ComposeEditor } from '../editor';
 import { COMPOSE_EDITOR_SYMBOL } from '../constants';
@@ -43,7 +43,7 @@ const handleKeyDown = (event: KeyboardEvent) => {
           <!-- Toggle Button -->
           <button
             @click="toggleSidebar"
-            class="absolute -right-6 top-1/2 transform -translate-y-1/5 z-[1200] bg-panel h-12 rounded-r-lg p-1 shadow-lg hover:bg-neutral-700 transition-all"
+            class="absolute -right-5 top-1/2 transform -translate-y-1/5 z-[1200] bg-panel h-12 rounded-r-lg p-[0.120rem] shadow-lg hover:bg-neutral-700 transition-all"
           >
             <icon-chevron-right v-if="sidebarCollapsed" class="w-4 h-4 text-gray-100" />
             <icon-chevron-left v-else class="w-4 h-4 text-gray-100" />
@@ -55,7 +55,7 @@ const handleKeyDown = (event: KeyboardEvent) => {
         </div>
 
         <aside
-          v-if="!sidebarCollapsed && hasSelection && alignPropertiesPanel == 'right'"
+          v-if="hasSelection && !sidebarCollapsed && alignPropertiesPanel == 'right' && isExtraExtraLarge"
           class="h-full flex-none overflow-y-hidden w-70"
         >
           <ConfigurationPanels />

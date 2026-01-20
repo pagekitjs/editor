@@ -42,7 +42,7 @@ const CustomPanel = defineComponent({
   },
 });
 
-const CustomPanelPlugin: ComposeEditorPlugin = ({ editor }) => {
+const CustomPanelPlugin: ComposeEditorPlugin = ({ editor }: any) => {
   editor.ui.registerSidebarPanel({
     id: 'custom-panel-example',
     title: 'PropertyField Example',

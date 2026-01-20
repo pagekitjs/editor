@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Accordion } from '@ark-ui/vue';
 import { evaluateVisibilityRule } from '../utils';
+import type { PropertyField } from '@composely/types';
 
 const { t } = useI18n();
 const { selectedBlock } = useSelectedBlock();
@@ -21,14 +22,14 @@ const propertyFields = computed(() => {
   // Map 'fit' device to '_default' for visibility evaluation
   const deviceId = currentDevice.value === 'fit' ? '_default' : currentDevice.value;
 
-  return schema.properties.filter((field) => {
+  return schema.properties.filter((field: PropertyField) => {
     if (!field.visibleIf) return true;
     return evaluateVisibilityRule(field.visibleIf, selectedBlock.value?.properties || {}, deviceId);
   });
 });
 
 const hasGroupedProperties = computed(() => {
-  return propertyFields.value.some((field) => field.group);
+  return propertyFields.value.some((field: PropertyField) => field.group);
 });
 
 // Group properties by their group attribute
@@ -37,7 +38,7 @@ const propertyGroups = computed(() => {
 
   const groups = new Map<string, { id: string; label: string; fields: any[] }>();
 
-  propertyFields.value.forEach((field) => {
+  propertyFields.value.forEach((field: PropertyField) => {
     const groupId = field.group || 'default';
     const groupLabel = field.group || t('common.default');
 
