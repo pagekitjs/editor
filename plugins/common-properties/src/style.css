@@ -16,5 +16,23 @@
   --color-gray-950: var(--color-gray-950, oklch(38% 0.013 285.805));
 
   --color-accent: var(--color-accent, oklch(75.36% 0.16254 130.522));
-  --color-accent-foreground: var(--color-accent-foreground, oklch(93.2% 0.032 255.585));
+  --color-accent-foreground: var(--color-accent-foreground, oklch(33.2% 0.032 255.585));
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }

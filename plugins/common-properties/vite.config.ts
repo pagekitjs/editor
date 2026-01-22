@@ -38,14 +38,14 @@ export default defineConfig({
 
   css: {
     postcss: {
-      plugins: [PrefixWrap('.__craftile')],
+      plugins: [PrefixWrap('.__compose')],
     },
   },
 
   build: {
     lib: {
       entry: 'src/index.ts',
-      name: 'CraftilePluginCommonProperties',
+      name: 'CommonPropertiesPlugin',
       formats: ['es', 'umd'],
       fileName: (format) => `index.${format === 'es' ? 'js' : 'cjs'}`,
     },

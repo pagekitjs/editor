@@ -18,7 +18,7 @@ const value = defineModel<any>();
 
 <template>
   <RadioGroup.Root v-model="value" class="relative gap-1 flex flex-col">
-    <RadioGroup.Label class="text-sm font-medium text-gray-700">
+    <RadioGroup.Label class="text-sm font-medium text-gray-100">
       {{ field.label }}
     </RadioGroup.Label>
 
@@ -30,9 +30,9 @@ const value = defineModel<any>();
     >
       <RadioGroup.Indicator />
       <RadioGroup.ItemControl
-        class="w-4 h-4 border border-gray-300 rounded-full data-[state=checked]:border-accent data-[state=checked]:outline-accent data-[state=checked]:outline-4 data-[state=checked]:-outline-offset-8"
+        class="w-4 h-4 border border-neutral-700 rounded-full data-[state=checked]:border-accent data-[state=checked]:outline-accent data-[state=checked]:outline-4 data-[state=checked]:-outline-offset-8"
       />
-      <RadioGroup.ItemText class="text-sm text-gray-700">
+      <RadioGroup.ItemText class="text-sm text-gray-100">
         {{ option.label || option.value }}
       </RadioGroup.ItemText>
       <RadioGroup.ItemHiddenInput />

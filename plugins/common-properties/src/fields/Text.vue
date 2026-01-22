@@ -13,13 +13,13 @@ const value = defineModel<string>();
 
 <template>
   <Field.Root>
-    <Field.Label class="block text-sm font-medium text-gray-700 mb-1">
+    <Field.Label class="block text-sm font-medium text-gray-100 mb-1">
       {{ field.label }}
     </Field.Label>
 
     <Field.Input
       v-model="value"
-      class="w-full h-7 px-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+      class="w-full h-9 px-2 border border-neutral-700 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
       :placeholder="field.placeholder"
     />
   </Field.Root>

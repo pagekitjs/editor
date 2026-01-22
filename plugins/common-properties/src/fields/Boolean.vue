@@ -17,13 +17,13 @@ const checked = defineModel<boolean>();
   <!-- Switch variant -->
   <Switch.Root v-if="variant === 'switch'" v-model:checked="checked" class="flex items-center cursor-pointer gap-2">
     <Switch.Control
-      class="w-8 h-4 p-0.5 inline-flex items-center bg-gray-300 rounded-full data-[state=checked]:bg-accent relative transition-colors"
+      class="w-8 h-4 p-0.5 inline-flex items-center bg-neutral-800 rounded-full data-[state=checked]:bg-accent relative transition-colors"
     >
       <Switch.Thumb
-        class="w-3 h-3 bg-white rounded-full shadow-sm data-[state=checked]:translate-x-4 transition-transform"
+        class="w-3 h-3 bg-neutral-700 rounded-full shadow-sm data-[state=checked]:translate-x-4 transition-transform"
       />
     </Switch.Control>
-    <Switch.Label class="text-sm font-medium text-gray-700">
+    <Switch.Label class="text-sm font-medium text-gray-100">
       {{ field.label }}
     </Switch.Label>
     <Switch.HiddenInput />
@@ -34,8 +34,8 @@ const checked = defineModel<boolean>();
     <input
       type="checkbox"
       v-model="checked"
-      class="w-4 h-4 rounded border-gray-300 focus:outline-none text-accent focus:ring-accent focus:ring-2"
+      class="w-4 h-4 rounded border-neutral-700 focus:outline-none text-accent focus:ring-accent focus:ring-2"
     />
-    <span class="text-sm font-medium text-gray-700">{{ field.label }}</span>
+    <span class="text-sm font-medium text-gray-100">{{ field.label }}</span>
   </label>
 </template>

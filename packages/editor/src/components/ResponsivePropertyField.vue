@@ -94,7 +94,7 @@ const fieldRenderer = computed(() => {
         <button
           v-if="hasOverride"
           @click="handleClearOverride"
-          class="hover:text-gray-600 text-gray-400 transition-colors cursor-pointer"
+          class="hover:text-gray-400 text-gray-100 transition-colors cursor-pointer"
         >
           <icon-arrow-uturn-right class="w-3 h-3 rotate-180" />
         </button>
@@ -112,7 +112,7 @@ const fieldRenderer = computed(() => {
         :positioning="{ strategy: 'fixed', placement: 'bottom-end' }"
       >
         <Select.Trigger class="flex items-center gap-1 relative">
-          <component :is="getIconComponent(currentDeviceData.icon)" class="w-4 h-4 text-gray-600" />
+          <component :is="getIconComponent(currentDeviceData.icon)" class="w-4 h-4 text-gray-100" />
         </Select.Trigger>
 
         <Select.Positioner class="">
@@ -121,7 +121,7 @@ const fieldRenderer = computed(() => {
               v-for="item in deviceCollection.items"
               :key="item.value"
               :item="item"
-              class="flex items-center gap-2 px-3 py-2 text-sm text-gray-800 hover:bg-neutral-700 rounded cursor-pointer data-[state=checked]:bg-accent/10 data-[state=checked]:text-accent"
+              class="flex items-center gap-2 px-3 py-2 text-sm text-gray-100 hover:bg-neutral-700 rounded cursor-pointer data-[state=checked]:bg-accent/10 data-[state=checked]:text-accent"
             >
               <Select.ItemText class="flex items-center gap-2">
                 <component :is="getIconComponent(item.icon)" class="w-4 h-4" />

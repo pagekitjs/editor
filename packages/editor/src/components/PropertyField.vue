@@ -81,7 +81,7 @@ const handleDeviceChange = (deviceId: string) => {
       </div>
     </div>
 
-    <p v-if="field.info" class="text-[0.625rem] text-gray-500 mt-1 italic">
+    <p v-if="field.info" class="text-[0.625rem] text-gray-400 mt-1 italic">
       {{ field.info }}
     </p>
   </div>

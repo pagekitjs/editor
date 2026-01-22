@@ -46,14 +46,14 @@ const selectedValues = computed({
 <template>
   <!-- Segment Group variant -->
   <div v-if="variant === 'segment'">
-    <label class="block text-sm font-medium text-gray-700 mb-1">
+    <label class="block text-sm font-medium text-gray-100 mb-1">
       {{ field.label }}
     </label>
 
-    <div class="flex rounded-lg border border-gray-300 bg-gray-100 p-0.5">
+    <div class="flex rounded-lg border border-neutral-600 bg-neutral-800">
       <button
         v-for="option in field.options"
-        class="flex-1 h-9 text-center cursor-pointer rounded text-sm data-[state=checked]:bg-white data-[state=checked]:shadow"
+        class="flex-1 h-8 text-center cursor-pointer rounded text-sm data-[state=checked]:bg-neutral-600 data-[state=checked]:shadow"
         :data-state="value === option.value ? 'checked' : 'unchecked'"
         @click="value = option.value"
       >
@@ -64,27 +64,27 @@ const selectedValues = computed({
 
   <!-- Select dropdown variant -->
   <Select.Root v-else v-model="selectedValues" :collection="selectItems" :positioning="{ gutter: 2 }">
-    <Select.Label class="block text-sm font-medium text-gray-700 mb-1">
+    <Select.Label class="block text-sm font-medium text-gray-100 mb-1">
       {{ field.label }}
     </Select.Label>
     <Select.Control class="w-full">
       <Select.Trigger
-        class="flex items-center justify-between w-full px-3 py-2 border border-gray-300 rounded-md bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+        class="flex items-center justify-between w-full px-3 py-1.5 border border-neutral-700 rounded-md bg-neutral-800 hover:bg-neutral-700 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
       >
-        <Select.ValueText class="text-sm text-gray-900" :placeholder="field.placeholder || 'Select an option...'" />
+        <Select.ValueText class="text-sm text-gray-100" :placeholder="field.placeholder || 'Select an option...'" />
         <Select.Indicator class="ml-2">
-          <icon-chevron-down class="w-4 h-4 text-gray-400" />
+          <icon-chevron-down class="w-4 h-4 text-gray-200" />
         </Select.Indicator>
       </Select.Trigger>
     </Select.Control>
 
     <Select.Positioner class="w-[var(--reference-width)]">
-      <Select.Content class="bg-white border border-gray-300 rounded-md shadow-lg max-h-60 overflow-auto z-50">
+      <Select.Content class="bg-neutral-800 border border-neutral-700 rounded-md shadow-lg max-h-60 overflow-auto z-50">
         <Select.Item
           v-for="item in selectItems.items"
           :key="item.value"
           :item="item"
-          class="flex items-center px-3 py-2 text-sm text-gray-900 hover:bg-gray-100 cursor-pointer data-[state=checked]:bg-accent-foreground data-[state=checked]:text-accent"
+          class="flex items-center px-3 py-1.5 text-sm text-gray-100 hover:bg-neutral-600 cursor-pointer data-[state=checked]:bg-neutral-600 data-[state=checked]:text-accent"
         >
           <Select.ItemText>{{ item.label }}</Select.ItemText>
           <Select.ItemIndicator class="ml-auto">

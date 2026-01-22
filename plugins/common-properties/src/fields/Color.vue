@@ -39,13 +39,13 @@ const handleValueChange = (details: { value: Color }) => {
 
 <template>
   <ColorPicker.Root v-model="value" format="rgba" class="flex flex-col gap-1.5" @value-change="handleValueChange">
-    <ColorPicker.Label class="block text-sm font-medium text-gray-700 mb-1">
+    <ColorPicker.Label class="block text-sm font-medium text-gray-100 mb-1">
       {{ field.label }}
     </ColorPicker.Label>
 
     <ColorPicker.Control class="flex gap-2">
       <ColorPicker.Trigger
-        class="appearance-none rounded cursor-pointer inline-flex items-center justify-center outline-none h-10 min-w-10 gap-2 border border-gray-300"
+        class="appearance-none rounded cursor-pointer inline-flex items-center justify-center outline-none h-10 min-w-10 gap-2 border border-neutral-700"
       >
         <ColorPicker.TransparencyGrid class="rounded" />
         <ColorPicker.ValueSwatch class="h-7 w-7 rounded shadow" />
@@ -53,17 +53,17 @@ const handleValueChange = (details: { value: Color }) => {
 
       <ColorPicker.ChannelInput
         channel="hex"
-        class="appearance-none rounded bg-none outline-0 relative w-full border px-3 h-10 min-w-10 focus:ring focus:ring-accent"
+        class="appearance-none rounded bg-none outline-0 relative w-full border border-neutral-700 px-3 h-10 min-w-10 focus:ring focus:ring-accent"
       />
     </ColorPicker.Control>
 
     <ColorPicker.Positioner class="w-60 !z-20 pl-1">
       <ColorPicker.Content
-        class="flex flex-col p-4 gap-3 rounded bg-white border shadow-sm data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out data-[state=closed]:hidden"
+        class="flex flex-col p-4 gap-3 rounded bg-neutral-800 border border-neutral-700 shadow-sm data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out data-[state=closed]:hidden"
       >
         <ColorPicker.Area class="rounded overflow-hidden h-36 touch-none forced-color-adjust-none">
           <ColorPicker.AreaBackground class="h-full rounded" />
-          <ColorPicker.AreaThumb class="rounded-full w-2.5 h-2.5 outline-none border-2 border-white" />
+          <ColorPicker.AreaThumb class="rounded-full w-2.5 h-2.5 outline-none border-2 border-neutral-600" />
         </ColorPicker.Area>
 
         <div class="flex gap-2">
@@ -77,14 +77,14 @@ const handleValueChange = (details: { value: Color }) => {
             <ColorPicker.ChannelSlider channel="hue" class="rounded w-full">
               <ColorPicker.ChannelSliderTrack class="h-2.5 rounded" />
               <ColorPicker.ChannelSliderThumb
-                class="h-2.5 w-2.5 cursor-pointer rounded-full outline-none border-2 border-white -translate-x-1/2 -translate-y-1/2"
+                class="h-2.5 w-2.5 cursor-pointer rounded-full outline-none border-2 border-neutral-600 -translate-x-1/2 -translate-y-1/2"
               />
             </ColorPicker.ChannelSlider>
             <ColorPicker.ChannelSlider channel="alpha" class="rounded w-full">
               <ColorPicker.TransparencyGrid />
               <ColorPicker.ChannelSliderTrack class="h-2.5 rounded" />
               <ColorPicker.ChannelSliderThumb
-                class="h-2.5 w-2.5 cursor-pointer rounded-full outline-none border-2 border-white -translate-x-1/2 -translate-y-1/2"
+                class="h-2.5 w-2.5 cursor-pointer rounded-full outline-none border-2 border-neutral-600 -translate-x-1/2 -translate-y-1/2"
               />
             </ColorPicker.ChannelSlider>
           </div>
@@ -108,7 +108,7 @@ const handleValueChange = (details: { value: Color }) => {
               v-for="color in recentColors"
               :key="color.toHexInt()"
               :value="color"
-              class="w-6 h-6 rounded border border-gray-300 cursor-pointer hover:scale-110 transition-transform"
+              class="w-6 h-6 rounded border border-neutral-700 cursor-pointer hover:scale-110 transition-transform"
             >
               <ColorPicker.Swatch :value="color" class="w-full h-full rounded" />
             </ColorPicker.SwatchTrigger>

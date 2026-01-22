@@ -1,6 +1,6 @@
 {
   "name": "@composely/editor",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Vue.js-based editor UI components for compose blocks engine",
   "keywords": [
     "compose",
