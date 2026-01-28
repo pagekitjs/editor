@@ -18,6 +18,8 @@ import type { ComposeEditorPlugin } from './types/plugin';
 import { PreviewManager } from './managers/preview';
 import { watchEngineUpdates } from './watch-engine-updates';
 import { InspectorManager } from './managers/inspector';
+import { DirectEditManager } from './managers/direct-edit';
+import { ContextMenuManager } from './managers/context-menu';
 
 export type BlockLabelFunction = (block: Block, schema: BlockSchema | undefined) => string;
 export type BlockFilterFunction = (blockSchema: BlockSchema, context: InsertBlockContext) => boolean;
@@ -42,6 +44,8 @@ export class ComposeEditor {
   public readonly preview: PreviewManager;
   public readonly plugins: PluginsManager;
   public readonly inspector: InspectorManager;
+  public readonly directEdit: DirectEditManager;
+  public readonly contextMenu: ContextMenuManager;
   public readonly blockLabelFunction?: BlockLabelFunction;
   public readonly blockFilterFunction?: BlockFilterFunction;
   public readonly previewUpdateDelay?: number;
@@ -58,6 +62,8 @@ export class ComposeEditor {
     this.ui = new UIManager(this.events);
     this.plugins = new PluginsManager(this);
     this.inspector = new InspectorManager(this.events, this.preview, this.ui, this.engine);
+    this.directEdit = new DirectEditManager(this.events, this.preview, this.engine);
+    this.contextMenu = new ContextMenuManager(this.events, this.preview, this.ui, this.engine);
 
     this.blockLabelFunction = options.blockLabelFunction;
     this.blockFilterFunction = options.blockFilterFunction;
@@ -111,6 +117,8 @@ export class ComposeEditor {
   private setupEngineWatcher(debounceMs: number) {
     return watchEngineUpdates(this.engine, {
       debounceMs,
+      // Enable immediate mode when direct editing is active for real-time updates
+      isImmediateMode: () => this.directEdit.isImmediateMode(),
       onUpdates: (updates) => {
         // Send updates to preview iframe
         this.preview.sendMessage('composely.editor.updates', updates);

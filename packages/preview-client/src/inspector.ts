@@ -1,5 +1,7 @@
 import type { WindowMessenger } from '@composely/messenger';
 import type { WindowMessages } from '@composely/types';
+import { DirectEditHandler } from './direct-edit-handler';
+import { ContextMenuHandler } from './context-menu-handler';
 
 export class Inspector {
   private active = true;
@@ -11,8 +13,16 @@ export class Inspector {
   private resizeObserver: ResizeObserver | null = null;
   private mutationObserver: MutationObserver | null = null;
 
+  // Sub-handlers for direct edit and context menu
+  public readonly directEditHandler: DirectEditHandler;
+  public readonly contextMenuHandler: ContextMenuHandler;
+
   constructor(messenger: WindowMessenger<WindowMessages>) {
     this.messenger = messenger;
+
+    // Initialize sub-handlers
+    this.directEditHandler = new DirectEditHandler(messenger);
+    this.contextMenuHandler = new ContextMenuHandler(messenger);
 
     this.messenger.listen('composely.inspector.enable', () => this.enable());
     this.messenger.listen('composely.inspector.disable', () => this.disable());
@@ -50,6 +60,10 @@ export class Inspector {
     this.active = true;
     document.body.classList.add('composely-inspector-active');
 
+    // Enable sub-handlers
+    this.directEditHandler.enable();
+    this.contextMenuHandler.enable();
+
     // Re-track selected block if it exists
     if (this.currentSelectedBlock) {
       this.trackSelectedBlock();
@@ -61,6 +75,10 @@ export class Inspector {
     document.body.classList.remove('composely-inspector-active');
     this.currentHoveredBlock = null;
     this.overlayButtonHovered = false;
+
+    // Disable sub-handlers
+    this.directEditHandler.disable();
+    this.contextMenuHandler.disable();
 
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
@@ -167,6 +185,11 @@ export class Inspector {
     this.messenger.send('composely.preview.click');
 
     if (!this.active) {
+      return;
+    }
+
+    // Don't intercept clicks if direct editing is active
+    if (this.directEditHandler.isEditing()) {
       return;
     }
 

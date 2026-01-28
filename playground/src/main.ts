@@ -2,6 +2,7 @@ import { createComposeEditor, type UiRenderFunctionContext } from '@composely/ed
 import CommonPropertiesPlugin from '@composely/plugin-common-properties';
 import StaticBlocksRenderer from '@composely/plugin-static-blocks-renderer';
 import CustomPanelPlugin from './custom-panel-plugin';
+import DirectEditPlugin from './direct-edit-plugin';
 import { blockSchemas } from './blockSchemas';
 import { blockRenderers } from './blockRenderers';
 
@@ -19,6 +20,7 @@ const editor = createComposeEditor({
     CommonPropertiesPlugin,
     StaticBlocksRenderer({ blockRenderers, scripts: ['https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4'] }),
     CustomPanelPlugin,
+    DirectEditPlugin, // Enable direct editing and custom context menu
   ],
   // Custom block label function to show block label from properties
   blockLabelFunction: (block: any) => {

@@ -60,9 +60,11 @@ declare global {
   const useBreakpoints: typeof import('./composables/breakpoints')['useBreakpoints']
   const useClipboard: typeof import('./composables/clipboard')['useClipboard']
   const useComposeEngine: typeof import('./composables/composely-engine')['useComposeEngine']
+  const useContextMenu: typeof import('./composables/context-menu')['useContextMenu']
   const useCssModule: typeof import('vue')['useCssModule']
   const useCssVars: typeof import('vue')['useCssVars']
   const useDeviceMode: typeof import('./composables/device-mode')['useDeviceMode']
+  const useDirectEdit: typeof import('./composables/direct-edit')['useDirectEdit']
   const useEventBus: typeof import('./composables/event-bus')['useEventBus']
   const useI18n: typeof import('./composables/i18n')['useI18n']
   const useId: typeof import('vue')['useId']
@@ -149,9 +151,11 @@ declare module 'vue' {
     readonly useBreakpoints: UnwrapRef<typeof import('./composables/breakpoints')['useBreakpoints']>
     readonly useClipboard: UnwrapRef<typeof import('./composables/clipboard')['useClipboard']>
     readonly useComposeEngine: UnwrapRef<typeof import('./composables/composely-engine')['useComposeEngine']>
+    readonly useContextMenu: UnwrapRef<typeof import('./composables/context-menu')['useContextMenu']>
     readonly useCssModule: UnwrapRef<typeof import('vue')['useCssModule']>
     readonly useCssVars: UnwrapRef<typeof import('vue')['useCssVars']>
     readonly useDeviceMode: UnwrapRef<typeof import('./composables/device-mode')['useDeviceMode']>
+    readonly useDirectEdit: UnwrapRef<typeof import('./composables/direct-edit')['useDirectEdit']>
     readonly useEventBus: UnwrapRef<typeof import('./composables/event-bus')['useEventBus']>
     readonly useI18n: UnwrapRef<typeof import('./composables/i18n')['useI18n']>
     readonly useId: UnwrapRef<typeof import('vue')['useId']>

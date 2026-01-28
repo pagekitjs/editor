@@ -66,5 +66,7 @@ const handleKeyDown = (event: KeyboardEvent) => {
     <BlocksPopover />
     <Toasts />
     <Modals />
+    <ContextMenuOverlay />
+    <DirectEditToolbar />
   </div>
 </template>

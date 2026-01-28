@@ -23,8 +23,8 @@ export default (options: StaticBlocksRendererOptions = {}): ComposeEditorPlugin 
     editor.events.on('updates', handleUpdates);
     loadInitialPreview();
 
-    function generateEditorAttributes(blockId: string): string {
-      return `data-block="${blockId}"`;
+    function generateEditorAttributes(blockId: string, blockType: string): string {
+      return `data-block="${blockId}" data-block-type="${blockType}"`;
     }
 
     function loadInitialPreview() {
@@ -61,7 +61,7 @@ export default (options: StaticBlocksRendererOptions = {}): ComposeEditorPlugin 
         ? block.children.map((childId: string) => renderBlock(blocks[childId], blocks)).join('')
         : '';
 
-      const editorAttributes = generateEditorAttributes(block.id);
+      const editorAttributes = generateEditorAttributes(block.id, block.type);
 
       let html: string;
       try {

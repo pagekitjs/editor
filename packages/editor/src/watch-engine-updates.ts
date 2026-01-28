@@ -3,6 +3,12 @@ import type { Block, MoveInstruction, UpdatesEvent } from '@composely/types';
 
 export interface WatchEngineUpdatesOptions {
   debounceMs?: number;
+  /**
+   * Callback to check if immediate mode is active.
+   * When true, updates are emitted synchronously without debouncing.
+   * This is useful for real-time editing scenarios like direct text editing.
+   */
+  isImmediateMode?: () => boolean;
   onUpdates: (updates: UpdatesEvent) => void;
 }
 
@@ -82,6 +88,16 @@ export function watchEngineUpdates(engine: Engine, options?: WatchEngineUpdatesO
   };
 
   const scheduleEmit = () => {
+    // If immediate mode is active, emit synchronously without debouncing
+    if (options?.isImmediateMode?.()) {
+      if (debounceTimeout) {
+        clearTimeout(debounceTimeout);
+        debounceTimeout = null;
+      }
+      emitUpdates();
+      return;
+    }
+
     if (debounceTimeout) {
       clearTimeout(debounceTimeout);
     }

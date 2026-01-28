@@ -111,6 +111,42 @@ export interface UpdatesEvent {
   };
 }
 
+// Direct Edit Types
+export interface DirectEditConfig {
+  selector?: string; // CSS selector within block (default: element itself)
+  multiline?: boolean; // Allow newlines (default: false)
+  placeholder?: string; // Placeholder text when empty
+}
+
+export interface DirectEditableProperty {
+  blockType: string;
+  propertyId: string;
+  config: DirectEditConfig;
+}
+
+// Context Menu Types
+export interface ContextMenuItem {
+  id: string;
+  label: string;
+  icon?: string;
+  shortcut?: string;
+  disabled?: boolean;
+  separator?: boolean;
+  children?: ContextMenuItem[];
+  action?: () => void;
+}
+
+export interface ContextMenuContext {
+  blockId: string;
+  blockType: string;
+  position: { x: number; y: number };
+}
+
+export interface ContextMenuProvider {
+  id: string;
+  getItems: (context: ContextMenuContext) => ContextMenuItem[];
+}
+
 export interface WindowMessages {
   'composely.preview.ready': {};
 
@@ -156,4 +192,39 @@ export interface WindowMessages {
   };
   'composely.inspector.overlay-button-enter': { blockId: string };
   'composely.inspector.overlay-button-leave': { blockId: string };
+
+  // Direct Edit Messages (Preview → Editor)
+  'composely.direct-edit.start': {
+    blockId: string;
+    propertyId: string;
+    initialValue: string;
+    rect: DOMRect;
+  };
+  'composely.direct-edit.change': {
+    blockId: string;
+    propertyId: string;
+    value: string;
+  };
+  'composely.direct-edit.end': {
+    blockId: string;
+    propertyId: string;
+    value: string;
+    cancelled: boolean;
+  };
+
+  // Direct Edit Messages (Editor → Preview)
+  'composely.editor.enable-direct-edit': {
+    editables: DirectEditableProperty[];
+  };
+  'composely.editor.cancel-direct-edit': void;
+
+  // Context Menu Messages (Preview → Editor)
+  'composely.context-menu.request': {
+    blockId: string;
+    blockType: string;
+    position: { x: number; y: number };
+  };
+
+  // Context Menu Messages (Editor → Preview)
+  'composely.context-menu.close': void;
 }
