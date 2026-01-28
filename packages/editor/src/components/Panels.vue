@@ -15,6 +15,7 @@ const activePanel = computed(() => sidebarPanels.value.find((panel) => panel.id 
   >
     <div v-show="!sidebarCollapsed" class="h-full">
       <LayersPanel v-if="activeSidebarPanel === 'layers'" class="h-full" />
+      <BlocksPanel v-else-if="activeSidebarPanel === 'blocks'" class="h-full" />
 
       <template v-else-if="activePanel">
         <component

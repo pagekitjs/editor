@@ -46,6 +46,14 @@ export const en: I18n = {
     hoverToSeeDetails: 'Hover over a block to see details',
     noPreviewAvailable: 'No preview available',
   },
+  blocksPanel: {
+    title: 'Blocks',
+    header: 'Available Blocks',
+    searchPlaceholder: 'Search blocks...',
+    noBlocksAvailable: 'No blocks available',
+    noBlocksFound: 'No blocks found for',
+    clickToInsert: 'Click a block to insert it',
+  },
   configPanels: {
     properties: 'Properties',
     selectedBlock: 'Select a block to edit its properties',

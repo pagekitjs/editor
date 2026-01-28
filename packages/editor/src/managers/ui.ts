@@ -31,6 +31,7 @@ export interface UIState {
   sidebarCollapsed: boolean;
   alignPropertiesPanel: 'left' | 'right';
   toastSettings: ToastSettings;
+  blocksDisplayMode: 'popover' | 'panel';
 }
 
 export class UIManager {
@@ -63,6 +64,7 @@ export class UIManager {
         colorScheme: 'dark',
         position: 'top',
       },
+      blocksDisplayMode: 'panel',
     });
 
     this.toaster = createToaster({
@@ -237,5 +239,10 @@ export class UIManager {
   setToastSettings(settings: ToastSettings): void {
     this.state.toastSettings = settings;
     this.events.emit('ui:toast-notify:settings', { settings });
+  }
+
+  setBlocksDisplayMode(mode: 'popover' | 'panel'): void {
+    this.state.blocksDisplayMode = mode;
+    this.events.emit('ui:blocks-display-mode:change', { mode });
   }
 }

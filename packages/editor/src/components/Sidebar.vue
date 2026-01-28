@@ -26,6 +26,18 @@ const editor = inject<ComposeEditor>(COMPOSE_EDITOR_SYMBOL)!;
         <icon-square-3-stack-3d class="w-5" />
       </button>
 
+      <!-- Blocks Tab -->
+      <button
+        @click="setActiveSidebarPanel('blocks')"
+        :class="[
+          'aspect-square flex items-center justify-center rounded-none cursor-pointer transition-colors',
+          activeSidebarPanel === 'blocks' ? 'bg-accent-foreground text-accent' : 'hover:bg-gray-800 text-gray-200',
+        ]"
+        :title="t('blocksPanel.title')"
+      >
+        <icon-squares-plus class="w-5" />
+      </button>
+
       <button
         v-for="panel in sidebarPanels"
         :key="'panel-icon-' + panel.id"

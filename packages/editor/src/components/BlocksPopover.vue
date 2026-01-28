@@ -12,6 +12,7 @@ const eventBus = useEventBus();
 const { engine, insertBlock, insertBlockFromPreset } = useComposeEngine();
 const { getAllowedBlockSchemas, expandPresetsToBlockOptions } = useBlocksPopover();
 const { setExpanded } = useLayersPanel();
+const { blocksDisplayMode, setActiveSidebarPanel, setSidebarCollapsed } = useUI();
 
 const anchorEl = ref<HTMLElement | null>(null);
 const insertionContext = ref<InsertBlockContext | null>(null);
@@ -118,6 +119,13 @@ const handleBlockSelect = (option: BlockSchemaOption) => {
 
 // Event handlers
 const handleOpen = ({ anchor, context }: { anchor: HTMLElement; context?: InsertBlockContext }) => {
+  // If using panel mode, switch to blocks panel instead of opening popover
+  if (blocksDisplayMode.value === 'panel') {
+    setActiveSidebarPanel('blocks');
+    setSidebarCollapsed(false);
+    return;
+  }
+
   anchorEl.value = anchor;
   insertionContext.value = context || null;
   popover.value.setOpen(true);

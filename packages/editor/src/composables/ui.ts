@@ -53,5 +53,8 @@ export function useUI() {
     keyboardShortcuts: computed(() => editor.ui.state.keyboardShortcuts),
     registerKeyboardShortcut: editor.ui.registerKeyboardShortcut.bind(editor.ui),
     removeKeyboardShortcut: editor.ui.removeKeyboardShortcut.bind(editor.ui),
+
+    blocksDisplayMode: computed(() => editor.ui.state.blocksDisplayMode),
+    setBlocksDisplayMode: editor.ui.setBlocksDisplayMode.bind(editor.ui),
   };
 }

@@ -15,3 +15,5 @@ tsconfig.tsbuildinfo
 .DS_Store
 .idea
 .env.local
+
+.cursor

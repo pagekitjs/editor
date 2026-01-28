@@ -47,6 +47,14 @@ export interface I18n {
     hoverToSeeDetails: string;
     noPreviewAvailable: string;
   };
+  blocksPanel: {
+    title: string;
+    header: string;
+    searchPlaceholder: string;
+    noBlocksAvailable: string;
+    noBlocksFound: string;
+    clickToInsert: string;
+  };
   configPanels: {
     properties: string;
     selectedBlock: string;
@@ -81,5 +89,6 @@ export type TranslationKey =
   | `block.${keyof I18n['block']}`
   | `layers.${keyof I18n['layers']}`
   | `blocksPopover.${keyof I18n['blocksPopover']}`
+  | `blocksPanel.${keyof I18n['blocksPanel']}`
   | `configPanels.${keyof I18n['configPanels']}`
   | `common.${keyof I18n['common']}`;
