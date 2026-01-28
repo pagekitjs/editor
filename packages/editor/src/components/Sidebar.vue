@@ -32,7 +32,7 @@ const editor = inject<ComposeEditor>(COMPOSE_EDITOR_SYMBOL)!;
         @click="setActiveSidebarPanel(panel.id!)"
         :class="[
           'aspect-square flex items-center justify-center rounded-none cursor-pointer transition-colors text-sm font-medium',
-          activeSidebarPanel === panel.id ? 'bg-accent-foreground text-accent' : 'hover:bg-gray-800 text-gray-700',
+          activeSidebarPanel === panel.id ? 'bg-accent-foreground text-accent' : 'hover:bg-gray-800 text-gray-200',
         ]"
         :title="panel.title"
       >

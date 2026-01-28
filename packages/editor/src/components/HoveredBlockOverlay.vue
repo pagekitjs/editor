@@ -76,12 +76,12 @@ const mainHighlightStyle = computed(() => {
 
     <!-- Main highlight box with buttons -->
     <div
-      class="border border-dashed border-blue-500 bg-transparent pointer-events-none box-border relative"
+      class="border border-dashed border-accent bg-transparent pointer-events-none box-border relative"
       :style="mainHighlightStyle"
     >
       <!-- Preview label -->
       <div
-        class="bg-blue-500 text-white px-1 py-0.5 rounded-t font-medium text-[0.60rem] flex items-center gap-0.5 pointer-events-none absolute -left-[1px] -top-[19px]"
+        class="bg-accent text-white px-1 py-0.5 rounded-t font-medium text-[0.60rem] flex items-center gap-0.5 pointer-events-none absolute -left-[1px] -top-[19px]"
       >
         <span
           class="w-3 h-3 flex items-center justify-center [&_svg]:w-full [&_svg]:h-full [&_svg]:fill-current"
@@ -91,7 +91,7 @@ const mainHighlightStyle = computed(() => {
       </div>
 
       <button
-        class="w-4 h-4 bg-blue-500/90 border border-white/20 rounded-full flex items-center justify-center text-white cursor-pointer pointer-events-auto opacity-80 shadow-sm hover:opacity-100 hover:bg-blue-500 absolute"
+        class="w-4 h-4 bg-accent border border-white/20 rounded-full flex items-center justify-center text-white cursor-pointer pointer-events-auto opacity-80 shadow-sm hover:opacity-100 hover:bg-accent absolute"
         :class="{
           '-top-2 left-1/2 -translate-x-1/2': parentFlexDirection === 'column',
           '-left-2 top-1/2 -translate-y-1/2': parentFlexDirection === 'row',
@@ -104,7 +104,7 @@ const mainHighlightStyle = computed(() => {
       </button>
 
       <button
-        class="w-4 h-4 bg-blue-500/90 border border-white/20 rounded-full flex items-center justify-center text-white cursor-pointer pointer-events-auto opacity-80 shadow-sm hover:opacity-100 hover:bg-blue-500 absolute"
+        class="w-4 h-4 bg-accent/90 border border-white/20 rounded-full flex items-center justify-center text-white cursor-pointer pointer-events-auto opacity-80 shadow-sm hover:opacity-100 hover:bg-accent absolute"
         :class="{
           '-bottom-2 left-1/2 -translate-x-1/2': parentFlexDirection === 'column',
           '-right-2 top-1/2 -translate-y-1/2': parentFlexDirection === 'row',

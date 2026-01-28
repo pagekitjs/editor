@@ -8,6 +8,7 @@ import type {
   ModalConfig,
   PropertyFieldConfig,
   SidebarPanel,
+  ToastSettings,
 } from './../types/ui';
 
 export interface UIState {
@@ -29,6 +30,7 @@ export interface UIState {
   };
   sidebarCollapsed: boolean;
   alignPropertiesPanel: 'left' | 'right';
+  toastSettings: ToastSettings;
 }
 
 export class UIManager {
@@ -57,10 +59,13 @@ export class UIManager {
       },
       sidebarCollapsed: false,
       alignPropertiesPanel: 'right',
+      toastSettings: {
+        colorScheme: 'light',
+      },
     });
 
     this.toaster = createToaster({
-      placement: 'bottom',
+      placement: 'top',
       overlap: true,
       gap: 16,
     });

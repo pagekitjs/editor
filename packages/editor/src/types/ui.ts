@@ -68,3 +68,7 @@ export interface PropertyFieldConfig {
   type: string;
   render: string | Component | ((props: FieldRenderProps) => HTMLElement);
 }
+
+export interface ToastSettings {
+  colorScheme: 'light' | 'dark';
+}

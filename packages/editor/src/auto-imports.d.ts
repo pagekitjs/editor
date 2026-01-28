@@ -70,6 +70,7 @@ declare global {
   const useLayersPanel: typeof import('./composables/layers-panel')['useLayersPanel']
   const useModel: typeof import('vue')['useModel']
   const usePreview: typeof import('./composables/preview')['usePreview']
+  const usePreviewInteractivity: typeof import('./composables/preview-interactivity')['usePreviewInteractivity']
   const useSelectedBlock: typeof import('./composables/selected-block')['useSelectedBlock']
   const useSlots: typeof import('vue')['useSlots']
   const useTemplateRef: typeof import('vue')['useTemplateRef']

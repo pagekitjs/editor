@@ -14,6 +14,8 @@ export function useUI() {
 
   return {
     toaster: editor.ui.toaster,
+    toastSettings: editor.ui.state.toastSettings,
+
     sidebarPanels: computed(() =>
       Array.from(editor.ui.state.sidebarPanels.values()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
     ),

@@ -126,7 +126,7 @@ const toolbarStyle = computed(() => {
     <!-- Selected block label -->
     <div
       v-if="shouldShowLabel"
-      class="absolute -top-[18.5px] left-0 bg-blue-500/95 text-white px-1 py-0.5 font-semibold text-[0.6rem] flex items-center gap-0.5 pointer-events-none whitespace-nowrap shadow-lg rounded-t"
+      class="absolute -top-[18.5px] left-0 bg-accent text-white px-1 py-0.5 font-semibold text-[0.6rem] flex items-center gap-0.5 pointer-events-none whitespace-nowrap shadow-lg rounded-t"
     >
       <span
         class="w-3 h-3 flex items-center justify-center [&_svg]:w-full [&_svg]:h-full [&_svg]:fill-current"
@@ -136,7 +136,7 @@ const toolbarStyle = computed(() => {
     </div>
 
     <!-- Selection highlight box -->
-    <div class="absolute inset-0 border border-blue-500 bg-blue-500/5" />
+    <div class="absolute inset-0 border border-accent bg-accent/0.5" />
 
     <!-- Selection toolbar positioned within highlight box boundaries -->
     <div

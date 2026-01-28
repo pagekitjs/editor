@@ -21,7 +21,7 @@ const editor = createComposeEditor({
     CustomPanelPlugin,
   ],
   // Custom block label function to show block label from properties
-  blockLabelFunction: (block) => {
+  blockLabelFunction: (block: any) => {
     // For text blocks, show the content as label
     if (block.type === 'text' && block.properties?.content) {
       const content = String(block.properties.content);
@@ -421,7 +421,7 @@ editor.ui.registerHeaderAction({
     text: 'Save Changes',
     variant: 'accent',
     size: 'full',
-    onClick: async (_event, { editor, toggleLoading }) => {
+    onClick: async (_event: any, { editor, toggleLoading }: any) => {
       toggleLoading(); // Show loading spinner
       try {
         // Simulate async operation (e.g., saving to server)
@@ -429,9 +429,9 @@ editor.ui.registerHeaderAction({
 
         const page = editor.engine.getPage();
         console.log('Page saved:', page);
-        editor.ui.toast({ description: 'Page saved successfully!', type: 'success' });
+        editor.ui.toast({ title: 'Page saved successfully!', type: 'success' });
       } catch (error) {
-        editor.ui.toast({ description: 'Failed to save page', type: 'error' });
+        editor.ui.toast({ title: 'Failed to save page', type: 'error' });
       } finally {
         toggleLoading(); // Hide loading spinner
       }
