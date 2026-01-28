@@ -136,7 +136,7 @@ const toolbarStyle = computed(() => {
     </div>
 
     <!-- Selection highlight box -->
-    <div class="absolute inset-0 border border-accent bg-accent/0.5" />
+    <div class="absolute inset-0 border border-accent bg-accent/5" />
 
     <!-- Selection toolbar positioned within highlight box boundaries -->
     <div

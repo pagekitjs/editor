@@ -34,14 +34,16 @@ const toastBaseClasses = computed(() => {
   const base = 'rounded-2xl border shadow-lg ring-1 transition-all duration-300 ease-in-out overflow-hidden relative';
   const sizing = expanded.value ? 'min-w-72 max-w-xl p-4' : 'min-w-72 max-w-lg p-3';
   const spacing = 'gap-3';
-  const mode = isDarkMode ? 'bg-gray-900 border-gray-700 ring-gray-800' : 'bg-white border-gray-200 ring-gray-100';
+  const mode = isDarkMode.value
+    ? 'bg-gray-900 border-gray-700 ring-gray-800'
+    : 'bg-white border-gray-200 ring-gray-100';
 
   return `${base} ${sizing} ${spacing} ${mode}`;
 });
 
 const toastTypeClasses = computed(() => {
   const type = props.type || 'info';
-  const modePrefix = isDarkMode ? 'dark:' : '';
+  const modePrefix = isDarkMode.value ? 'dark:' : '';
 
   const typeMap = {
     success: `${modePrefix}border-green-500/50 ${modePrefix}text-green-400`,
@@ -50,15 +52,15 @@ const toastTypeClasses = computed(() => {
     info: `${modePrefix}border-blue-500/50 ${modePrefix}text-blue-400`,
   };
 
-  return `${isDarkMode ? '' : 'border-l-4'} ${typeMap[type]}`;
+  return `${isDarkMode.value ? '' : 'border-l-4'} ${typeMap[type]}`;
 });
 
 const textColorClasses = computed(() => {
-  return isDarkMode ? 'text-white' : 'text-gray-900';
+  return isDarkMode.value ? 'text-white' : 'text-gray-900';
 });
 
 const descriptionTextClasses = computed(() => {
-  return isDarkMode ? 'text-gray-300' : 'text-gray-600';
+  return isDarkMode.value ? 'text-gray-300' : 'text-gray-600';
 });
 
 const progressBarColorClasses = computed(() => {
@@ -81,16 +83,16 @@ const actionButtonClasses = computed(() => {
 
   const type = props.type || 'info';
   const typeMap = {
-    success: isDarkMode
+    success: isDarkMode.value
       ? 'text-green-400 hover:bg-green-900/20 border border-green-500/30'
       : 'text-green-700 hover:bg-green-50 border border-green-300',
-    error: isDarkMode
+    error: isDarkMode.value
       ? 'text-red-400 hover:bg-red-900/20 border border-red-500/30'
       : 'text-red-700 hover:bg-red-50 border border-red-300',
-    warning: isDarkMode
+    warning: isDarkMode.value
       ? 'text-amber-400 hover:bg-amber-900/20 border border-amber-500/30'
       : 'text-amber-700 hover:bg-amber-50 border border-amber-300',
-    info: isDarkMode
+    info: isDarkMode.value
       ? 'text-blue-400 hover:bg-blue-900/20 border border-blue-500/30'
       : 'text-blue-700 hover:bg-blue-50 border border-blue-300',
   };
