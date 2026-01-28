@@ -103,7 +103,7 @@ onUnmounted(() => {
   <div ref="previewWrapper" class="h-full w-full relative preview-wrapper overflow-hidden">
     <div
       ref="canvasContainer"
-      class="bg-blue-600 mx-auto rounded-xs relative transition-transform duration-300 ease-out"
+      class="bg-white mx-auto rounded-xs relative transition-transform duration-300 ease-out"
       :style="canvasStyle"
     >
       <iframe

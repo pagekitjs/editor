@@ -60,12 +60,13 @@ export class UIManager {
       sidebarCollapsed: false,
       alignPropertiesPanel: 'right',
       toastSettings: {
-        colorScheme: 'light',
+        colorScheme: 'dark',
+        position: 'top',
       },
     });
 
     this.toaster = createToaster({
-      placement: 'top',
+      placement: this.state.toastSettings.position,
       overlap: true,
       gap: 16,
     });
@@ -231,5 +232,10 @@ export class UIManager {
   setAlignPropertiesPanel(align: 'left' | 'right'): void {
     this.state.alignPropertiesPanel = align;
     this.events.emit('ui:align-properties:toggle', { align });
+  }
+
+  setToastSettings(settings: ToastSettings): void {
+    this.state.toastSettings = settings;
+    this.events.emit('ui:toast-notify:settings', { settings });
   }
 }

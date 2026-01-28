@@ -115,10 +115,7 @@ export interface WindowMessages {
   'composely.preview.ready': {};
 
   'composely.preview.page-data': {
-    pageData: {
-      blocks: Record<string, Block>;
-      regions?: Region[];
-    };
+    pageData: Page;
   };
 
   'composely.editor.updates': UpdatesEvent;

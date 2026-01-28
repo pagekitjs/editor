@@ -52,25 +52,25 @@ const clearHover = () => {
             </Accordion.ItemIndicator>
           </Accordion.ItemTrigger>
           <Accordion.ItemContent class="overflow-hidden">
-            <div class="grid grid-cols-2 pb-1 gap-2 px-2">
+            <div class="grid grid-cols-3 pb-1 gap-2 px-2">
               <button
                 v-for="option in blocksByCategory[category]"
                 :key="option.blockType + '-' + (option.presetIndex ?? 'default')"
                 @click="emit('blockSelect', option)"
                 @mouseenter="handleHover(option)"
                 @mouseleave="clearHover"
-                class="flex flex-col items-center gap-1 px-3 py-2 w-full hover:bg-neutral-600 transition-colors text-left"
+                class="flex flex-col items-center rounded-sm gap-1 px-3 py-2 w-full hover:bg-neutral-600 transition-colors text-left"
                 :class="{ 'bg-neutral-600': hoveredOption === option }"
               >
                 <div
                   class="flex-none w-10 h-10 flex items-center justify-center text-gray-200 text-sm"
                   v-html="option.icon || ''"
                 ></div>
-                <div class="flex-1 min-w-0">
-                  <div class="text-xs text-gray-200 truncate">
-                    {{ option.name }}
-                  </div>
+                <!-- <div class="flex-1 min-w-0"> -->
+                <div class="text-center text-xs text-gray-200">
+                  {{ option.name }}
                 </div>
+                <!-- </div> -->
               </button>
             </div>
           </Accordion.ItemContent>

@@ -145,7 +145,7 @@ export const blockRenderers: Record<string, BlockRenderer> = {
 
   text: ({ props, editorAttributes }) => {
     const style = generateBlockStyle(props);
-    return `<div class="block" ${editorAttributes} style="${style}">
+    return `<div class="block" data-editable="text" data-property="text" ${editorAttributes} style="${style}">
       ${escapeHtml(props.content || '')}
     </div>`;
   },

@@ -71,4 +71,5 @@ export interface PropertyFieldConfig {
 
 export interface ToastSettings {
   colorScheme: 'light' | 'dark';
+  position: 'top-start' | 'top' | 'top-end' | 'bottom-start' | 'bottom' | 'bottom-end';
 }

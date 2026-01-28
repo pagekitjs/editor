@@ -19,7 +19,7 @@ const editor = inject<ComposeEditor>(COMPOSE_EDITOR_SYMBOL)!;
         @click="setActiveSidebarPanel('layers')"
         :class="[
           'aspect-square flex items-center justify-center rounded-none cursor-pointer transition-colors',
-          activeSidebarPanel === 'layers' ? 'bg-accent-foreground text-accent' : 'hover:bg-gray-800 text-gray-700',
+          activeSidebarPanel === 'layers' ? 'bg-accent-foreground text-accent' : 'hover:bg-gray-800 text-gray-200',
         ]"
         :title="t('layers.title')"
       >

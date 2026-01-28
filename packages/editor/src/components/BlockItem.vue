@@ -145,7 +145,7 @@ function remove() {
       <div
         :data-block-id="blockData.id"
         :data-selected="isSelected ? 'true' : undefined"
-        class="flex items-center pr-1 h-8 text-sm hover:bg-neutral-600 data-selected:bg-accent/10 data-selected:border data-selected:border-accent/20 data-selected:hover:bg-accent/10 cursor-pointer rounded-md group transition-all duration-200"
+        class="block-drag-handle flex items-center pr-1 h-8 text-sm hover:bg-neutral-600 data-selected:bg-accent/10 data-selected:border data-selected:border-accent/20 data-selected:hover:bg-accent/10 cursor-pointer rounded-md group transition-all duration-200"
         :class="{
           'text-gray-100': !blockData.disabled && !isGhost,
           'text-gray-400': isGhost && !blockData.disabled,
