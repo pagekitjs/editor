@@ -7,6 +7,7 @@ interface NumberField extends PropertyField {
   min?: number;
   max?: number;
   step?: number;
+  unit?: string;
 }
 
 interface Props {
@@ -17,7 +18,6 @@ defineProps<Props>();
 
 const numberValue = defineModel<number>();
 
-// Ark UI NumberInput expects string values, so we need to convert
 const stringValue = computed({
   get: () => numberValue.value?.toString() ?? '',
   set: (val: string) => {
@@ -28,23 +28,37 @@ const stringValue = computed({
 </script>
 
 <template>
-  <NumberInput.Root v-model="stringValue" :min="field.min" :max="field.max" :step="field.step">
-    <NumberInput.Label class="block text-sm font-medium text-gray-100 mb-1">
+  <NumberInput.Root
+    v-model="stringValue"
+    :min="field.min"
+    :max="field.max"
+    :step="field.step"
+    class="flex flex-col gap-1.5"
+  >
+    <NumberInput.Label v-if="field.label" class="block text-[12px] font-medium text-neutral-300 tracking-[0.01em]">
       {{ field.label }}
     </NumberInput.Label>
 
     <NumberInput.Control
-      class="flex items-center h-7 text-white border border-neutral-700 rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-accent focus-within:border-transparent"
+      class="flex items-center h-8 bg-[#262626] text-neutral-100 border border-white/[0.08] rounded-md overflow-hidden transition-colors hover:border-white/[0.15] focus-within:border-accent/80 focus-within:ring-1 focus-within:ring-accent/35"
     >
-      <NumberInput.Input class="flex-1 px-3 focus:outline-none" :placeholder="field.placeholder" />
-      <div class="flex flex-col border-l border-neutral-700">
-        <NumberInput.IncrementTrigger class="px-2 py-0.5 hover:bg-gray-100 cursor-pointer">
-          <icon-chevron-up class="w-3 h-3 text-gray-100" />
+      <NumberInput.Input
+        class="flex-1 w-0 h-full px-2.5 bg-transparent text-[12.5px] tabular-nums text-neutral-100 placeholder:text-neutral-500 focus:outline-none"
+        :placeholder="field.placeholder"
+      />
+      <span v-if="field.unit" class="pr-2 text-[11px] font-medium text-neutral-400 select-none">
+        {{ field.unit }}
+      </span>
+      <div class="flex flex-col h-full border-l border-white/[0.07]">
+        <NumberInput.IncrementTrigger
+          class="flex-1 flex items-center justify-center px-1.5 text-neutral-400 hover:bg-white/[0.08] hover:text-neutral-100 cursor-pointer transition-colors"
+        >
+          <icon-chevron-up class="w-3 h-3" />
         </NumberInput.IncrementTrigger>
         <NumberInput.DecrementTrigger
-          class="px-2 py-0.5 hover:bg-neutral-700 cursor-pointer border-t border-neutral-700"
+          class="flex-1 flex items-center justify-center px-1.5 text-neutral-400 hover:bg-white/[0.08] hover:text-neutral-100 cursor-pointer border-t border-white/[0.07] transition-colors"
         >
-          <icon-chevron-down class="w-3 h-3 text-gray-100" />
+          <icon-chevron-down class="w-3 h-3" />
         </NumberInput.DecrementTrigger>
       </div>
     </NumberInput.Control>

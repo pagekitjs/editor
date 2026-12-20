@@ -34,26 +34,27 @@ const selectItems = computed(() =>
   })
 );
 
-// Handle single value selection for Select component
 const selectedValues = computed({
-  get: () => (value.value ? [value.value] : []),
+  get: () => (value.value !== undefined && value.value !== null && value.value !== '' ? [value.value] : []),
   set: (newValues: any[]) => {
-    value.value = newValues[0] || null;
+    value.value = newValues[0] ?? null;
   },
 });
 </script>
 
 <template>
   <!-- Segment Group variant -->
-  <div v-if="variant === 'segment'">
-    <label class="block text-sm font-medium text-gray-100 mb-1">
+  <div v-if="variant === 'segment'" class="flex flex-col gap-1.5">
+    <label v-if="field.label" class="block text-[12px] font-medium text-neutral-300 tracking-[0.01em]">
       {{ field.label }}
     </label>
 
-    <div class="flex rounded-lg border border-neutral-600 bg-neutral-800">
+    <div class="flex items-center p-0.5 rounded-md bg-[#1f1f1f] border border-white/[0.07] gap-0.5">
       <button
         v-for="option in field.options"
-        class="flex-1 h-8 text-center cursor-pointer rounded text-sm data-[state=checked]:bg-neutral-600 data-[state=checked]:shadow"
+        :key="option.value"
+        type="button"
+        class="flex-1 h-7 px-2 text-center cursor-pointer rounded-[5px] text-[12px] font-medium text-neutral-400 hover:text-neutral-200 transition-all data-[state=checked]:bg-[#383838] data-[state=checked]:text-white data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.35)]"
         :data-state="value === option.value ? 'checked' : 'unchecked'"
         @click="value = option.value"
       >
@@ -63,32 +64,43 @@ const selectedValues = computed({
   </div>
 
   <!-- Select dropdown variant -->
-  <Select.Root v-else v-model="selectedValues" :collection="selectItems" :positioning="{ gutter: 2 }">
-    <Select.Label class="block text-sm font-medium text-gray-100 mb-1">
+  <Select.Root
+    v-else
+    v-model="selectedValues"
+    :collection="selectItems"
+    :positioning="{ gutter: 4 }"
+    class="flex flex-col gap-1.5"
+  >
+    <Select.Label v-if="field.label" class="block text-[12px] font-medium text-neutral-300 tracking-[0.01em]">
       {{ field.label }}
     </Select.Label>
     <Select.Control class="w-full">
       <Select.Trigger
-        class="flex items-center justify-between w-full px-3 py-1.5 border border-neutral-700 rounded-md bg-neutral-800 hover:bg-neutral-700 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+        class="flex items-center justify-between w-full h-8 px-2.5 bg-[#262626] border border-white/[0.08] rounded-md text-neutral-100 hover:bg-[#2c2c2c] hover:border-white/[0.15] focus:outline-none focus:border-accent/80 focus:ring-1 focus:ring-accent/35 transition-colors cursor-pointer"
       >
-        <Select.ValueText class="text-sm text-gray-100" :placeholder="field.placeholder || 'Select an option...'" />
-        <Select.Indicator class="ml-2">
-          <icon-chevron-down class="w-4 h-4 text-gray-200" />
+        <Select.ValueText
+          class="text-[12.5px] text-neutral-100 truncate"
+          :placeholder="field.placeholder || 'Select an option...'"
+        />
+        <Select.Indicator class="ml-2 shrink-0 text-neutral-400">
+          <icon-chevron-down class="w-3.5 h-3.5" />
         </Select.Indicator>
       </Select.Trigger>
     </Select.Control>
 
-    <Select.Positioner class="w-[var(--reference-width)]">
-      <Select.Content class="bg-neutral-800 border border-neutral-700 rounded-md shadow-lg max-h-60 overflow-auto z-50">
+    <Select.Positioner class="w-[var(--reference-width)] !z-50">
+      <Select.Content
+        class="p-1 bg-[#222222] border border-white/[0.1] rounded-md shadow-xl max-h-60 overflow-auto focus:outline-none"
+      >
         <Select.Item
           v-for="item in selectItems.items"
           :key="item.value"
           :item="item"
-          class="flex items-center px-3 py-1.5 text-sm text-gray-100 hover:bg-neutral-600 cursor-pointer data-[state=checked]:bg-neutral-600 data-[state=checked]:text-accent"
+          class="flex items-center px-2.5 py-1.5 rounded-[4px] text-[12.5px] text-neutral-200 hover:bg-white/[0.08] cursor-pointer transition-colors data-[state=checked]:bg-white/[0.1] data-[state=checked]:text-white"
         >
-          <Select.ItemText>{{ item.label }}</Select.ItemText>
-          <Select.ItemIndicator class="ml-auto">
-            <icon-check class="w-4 h-4 text-accent" />
+          <Select.ItemText class="truncate">{{ item.label }}</Select.ItemText>
+          <Select.ItemIndicator class="ml-auto pl-2 text-accent">
+            <icon-check class="w-3.5 h-3.5" />
           </Select.ItemIndicator>
         </Select.Item>
       </Select.Content>

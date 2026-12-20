@@ -18,22 +18,48 @@ function escapeHtml(text: string): string {
   );
 }
 
+function spacingToCss(spacing: any): string {
+  if (!spacing || typeof spacing !== 'object') return '';
+  const unit = spacing.unit || 'px';
+  const parts: string[] = [];
+  if (spacing.margin) {
+    const m = spacing.margin;
+    parts.push(`margin: ${m.top ?? 0}${unit} ${m.right ?? 0}${unit} ${m.bottom ?? 0}${unit} ${m.left ?? 0}${unit}`);
+  }
+  if (spacing.padding) {
+    const p = spacing.padding;
+    parts.push(`padding: ${p.top ?? 0}${unit} ${p.right ?? 0}${unit} ${p.bottom ?? 0}${unit} ${p.left ?? 0}${unit}`);
+  }
+  return parts.join('; ');
+}
+
 function generateContainerStyle(properties: Record<string, any>): string {
   const styles: string[] = [];
+  const layout = properties.layout;
+  const flex = properties.flex;
 
-  styles.push('display: flex');
+  const display = layout?.display || 'flex';
+  styles.push(`display: ${display}`);
 
-  if (properties.direction === 'horizontal') {
-    styles.push('flex-direction: row');
-  } else if (properties.direction === 'vertical') {
-    styles.push('flex-direction: column');
+  if (display === 'grid') {
+    styles.push(`grid-template-columns: repeat(${layout?.columns || 3}, minmax(0, 1fr))`);
+    styles.push(`gap: ${layout?.gap ?? 16}px`);
+  } else if (display === 'flex') {
+    const dir = flex?.direction || layout?.direction || (properties.direction === 'horizontal' ? 'row' : 'column');
+    styles.push(`flex-direction: ${dir}`);
+    if (flex?.wrap) styles.push(`flex-wrap: ${flex.wrap}`);
+    if (flex?.justify) styles.push(`justify-content: ${flex.justify}`);
+    if (flex?.align) styles.push(`align-items: ${flex.align}`);
+    const gap = flex?.gap ?? layout?.gap ?? properties.gap;
+    if (gap !== undefined && gap !== null) {
+      styles.push(`gap: ${gap}px`);
+    }
   }
 
-  if (properties.gap !== undefined && properties.gap !== null) {
-    styles.push(`gap: ${properties.gap}px`);
-  }
-
-  if (properties.padding !== undefined && properties.padding !== null) {
+  if (properties.spacing) {
+    const spacingCss = spacingToCss(properties.spacing);
+    if (spacingCss) styles.push(spacingCss);
+  } else if (properties.padding !== undefined && properties.padding !== null) {
     styles.push(`padding: ${properties.padding}px`);
   }
 
@@ -41,7 +67,6 @@ function generateContainerStyle(properties: Record<string, any>): string {
     styles.push(`background-color: ${escapeHtml(properties.backgroundColor)}`);
   }
 
-  // Handle other common properties
   const commonProps = ['margin', 'borderRadius', 'border', 'width', 'height'];
   for (const prop of commonProps) {
     if (properties[prop] !== undefined && properties[prop] !== null) {
@@ -90,17 +115,30 @@ function generateBlockStyle(properties: Record<string, any>): string {
 export const blockRenderers: Record<string, BlockRenderer> = {
   heading: ({ props, editorAttributes }) => {
     const level = props.level || 'h2';
-    const text = escapeHtml(props.text || 'Heading');
-    const color = props.color || '#1f2937';
-    const align = props.align || 'left';
+    const text = escapeHtml(props.text || 'Hero heading');
+    const color = props.color || '#2970FF';
+    const align = typeof props.align === 'string' ? props.align : 'left';
+    const spacingCss = spacingToCss(props.spacing);
+    const flexChild = props.flexChild;
+    const flexCss = flexChild
+      ? [
+          flexChild.grow !== undefined ? `flex-grow: ${flexChild.grow}` : '',
+          flexChild.shrink !== undefined ? `flex-shrink: ${flexChild.shrink}` : '',
+          flexChild.alignSelf ? `align-self: ${flexChild.alignSelf}` : '',
+        ]
+          .filter(Boolean)
+          .join('; ')
+      : '';
 
     const style = `
       color: ${escapeHtml(color)};
       text-align: ${align};
-      margin: 0;
+      font-weight: 700;
+      font-size: ${level === 'h1' ? '2.25rem' : level === 'h2' ? '1.75rem' : '1.35rem'};
+      ${spacingCss || 'margin: 0;'};
+      ${flexCss};
     `;
 
-    // The root tag changes based on the level property (h1, h2, h3, h4, h5, h6)
     return `<${level} class="block" ${editorAttributes} style="${style}">
       ${text}
     </${level}>`;
@@ -144,9 +182,12 @@ export const blockRenderers: Record<string, BlockRenderer> = {
   },
 
   text: ({ props, editorAttributes }) => {
-    const style = generateBlockStyle(props);
+    const baseStyle = generateBlockStyle(props);
+    const spacingCss = spacingToCss(props.spacing);
+    const alignCss = typeof props.align === 'string' ? `text-align: ${props.align}` : '';
+    const style = [baseStyle, spacingCss, alignCss].filter(Boolean).join('; ');
     return `<div class="block" data-editable="text" data-property="text" ${editorAttributes} style="${style}">
-      ${escapeHtml(props.content || '')}
+      ${props.content || ''}
     </div>`;
   },
 

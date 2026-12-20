@@ -16,13 +16,12 @@ interface Props {
 }
 
 const props = defineProps<Props>();
-const min = computed(() => props.field.min || 0);
-const max = computed(() => props.field.max || 100);
-const step = computed(() => props.field.step || 1);
+const min = computed(() => props.field.min ?? 0);
+const max = computed(() => props.field.max ?? 100);
+const step = computed(() => props.field.step ?? 1);
 
 const value = defineModel<number>();
 
-// Handle slider value as array
 const sliderValue = computed({
   get: () => [value.value ?? props.field.default ?? props.field.min ?? 0],
   set: (newValues: number[]) => {
@@ -30,7 +29,6 @@ const sliderValue = computed({
   },
 });
 
-// Ark UI NumberInput expects string values, so we need to convert
 const stringValue = computed({
   get: () => {
     const currentValue = value.value ?? props.field.default ?? props.field.min ?? 0;
@@ -44,29 +42,31 @@ const stringValue = computed({
 </script>
 
 <template>
-  <Slider.Root v-model="sliderValue" :min="min" :max="max" :step="step" class="relative w-full">
-    <Slider.Label class="block text-sm font-medium text-gray-100 mb-1">
+  <Slider.Root v-model="sliderValue" :min="min" :max="max" :step="step" class="flex flex-col gap-1.5 w-full">
+    <Slider.Label v-if="field.label" class="block text-[12px] font-medium text-neutral-300 tracking-[0.01em]">
       {{ field.label }}
     </Slider.Label>
 
-    <div class="flex items-center gap-4">
-      <Slider.Control class="flex-1 flex items-center h-2 select-none touch-none">
-        <Slider.Track class="flex-1 overflow-hidden h-2 rounded-full bg-neutral-500">
-          <Slider.Range class="h-2 bg-neutral-500" />
+    <div class="flex items-center gap-3">
+      <Slider.Control class="flex-1 flex items-center h-6 select-none touch-none cursor-pointer">
+        <Slider.Track class="flex-1 overflow-hidden h-1.5 rounded-full bg-[#333333]">
+          <Slider.Range class="h-full bg-accent rounded-full" />
         </Slider.Track>
         <Slider.Thumb
           :index="0"
           :key="0"
-          class="h-4 w-4 bg-accent rounded-full shadow outline-none border-2 border-accent"
+          class="h-3.5 w-3.5 bg-white rounded-full shadow-[0_1px_4px_rgba(0,0,0,0.6)] outline-none border-2 border-accent hover:scale-110 transition-transform cursor-grab active:cursor-grabbing"
         />
       </Slider.Control>
 
-      <NumberInput.Root v-model="stringValue" :min="min" :max="max" :step="step" class="flex-none w-16">
+      <NumberInput.Root v-model="stringValue" :min="min" :max="max" :step="step" class="flex-none w-[68px]">
         <NumberInput.Control
-          class="flex items-center h-8 border border-neutral-700 rounded overflow-hidden focus-within:outline-none focus-within:ring-2 focus-within:ring-accent focus-within:border-transparent"
+          class="flex items-center h-8 bg-[#262626] border border-white/[0.08] rounded-md overflow-hidden transition-colors hover:border-white/[0.15] focus-within:border-accent/80 focus-within:ring-1 focus-within:ring-accent/35"
         >
-          <NumberInput.Input class="w-full px-2 text-sm focus:outline-none appearance-none" />
-          <div v-if="field.unit" class="px-1 text-sm text-gray-500 border-gray-300">
+          <NumberInput.Input
+            class="w-full px-2 bg-transparent text-[12px] tabular-nums text-neutral-100 text-right focus:outline-none appearance-none"
+          />
+          <div v-if="field.unit" class="pr-2 text-[11px] font-medium text-neutral-400 select-none">
             {{ field.unit }}
           </div>
         </NumberInput.Control>

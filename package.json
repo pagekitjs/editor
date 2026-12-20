@@ -13,7 +13,7 @@
     "build": "bun run build:packages && bun run build:plugins",
     "changeset": "changeset",
     "changeset:version": "changeset version",
-    "release": "changeset publish",
+    "release": "bun publish --recursive --access public && changeset tag",
     "release-dev": "changeset version --snapshot dev && changeset publish --tag dev"
   },
   "license": "MIT",

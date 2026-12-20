@@ -160,7 +160,7 @@ const editor = createComposeEditor({
 
 ## 🔌 Official Plugins
 
-- **@pagekitjs/plugin-common-properties** - Common property field types (text, color, range, etc.)
+- **@pagekitjs/plugin-common-properties** - Visual inspector property fields (`text`, mini rich-text `textarea`, `number`, `range`, `boolean`, `select`, `radio`, `color`, `spacing`, `flex`, `align`, `layout`)
 - **@pagekitjs/plugin-static-blocks-renderer** - static html blocks renderer
 
 ## 📁 Directory Structure

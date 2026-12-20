@@ -12,14 +12,14 @@ const value = defineModel<string>();
 </script>
 
 <template>
-  <Field.Root>
-    <Field.Label class="block text-sm font-medium text-gray-100 mb-1">
+  <Field.Root class="flex flex-col gap-1.5">
+    <Field.Label v-if="field.label" class="block text-[12px] font-medium text-neutral-300 tracking-[0.01em]">
       {{ field.label }}
     </Field.Label>
 
     <Field.Input
       v-model="value"
-      class="w-full h-9 px-2 border text-gray-100 border-neutral-700 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+      class="w-full h-8 px-2.5 text-[12.5px] text-neutral-100 placeholder:text-neutral-500 bg-[#262626] border border-white/8 rounded-md transition-colors hover:border-white/15 focus:outline-none focus:border-accent/80 focus:ring-1 focus:ring-accent/35"
       :placeholder="field.placeholder"
     />
   </Field.Root>

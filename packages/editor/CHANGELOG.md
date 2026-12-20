@@ -1,5 +1,14 @@
 # @composely/editor
 
+## 1.2.0
+
+### Patch Changes
+
+- @pagekitjs/core@1.2.0
+- @pagekitjs/event-bus@1.2.0
+- @pagekitjs/messenger@1.2.0
+- @pagekitjs/types@1.2.0
+
 ## 1.1.0
 
 ### Minor Changes

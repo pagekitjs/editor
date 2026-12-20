@@ -378,6 +378,56 @@ When `updates.effects` includes `<script>` tags, `RawHtmlRenderer` clones them i
 
 ---
 
+## Common Properties Plugin Fields
+
+`@pagekitjs/plugin-common-properties` registers a complete suite of dark-mode visual inspector fields:
+
+| Type | Variants / Options | Value Shape |
+| --- | --- | --- |
+| `text` | `placeholder` | `string` |
+| `textarea` | `variant: 'richtext'` (default mini rich-text toolbar: bold, italic, underline, strike, lists, inline link, clear) or `'plain'`, `rows` | `string` (HTML or plain text) |
+| `number` | `min`, `max`, `step`, `unit` | `number` |
+| `range` | `min`, `max`, `step`, `unit` | `number` |
+| `boolean` | `variant: 'switch'` (default) or `'checkbox'` | `boolean` |
+| `select` | `variant: 'select'` (default dropdown) or `'segment'`, `options` | `any` |
+| `radio` | `options` | `any` |
+| `color` | Unified swatch + hex chip with floating RGBA picker & recent swatches | `string` (hex/hexa) |
+| `spacing` | Visual CSS box-model (beveled Margin + inner Padding), `px`/`rem`/`%` unit cycle, side-link toggle, arrow-key stepping (`Shift` ±10), reset | `{ margin: { top, right, bottom, left }, padding: { top, right, bottom, left }, unit }` |
+| `flex` | `variant: 'container'` (default: direction, wrap, justify, align, gap) or `'child'` (shrink, grow, stretch, auto + grow/shrink) | `FlexContainerValue` or `FlexChildValue` |
+| `align` | `variant: 'text'` (default: left, center, right, justify) or `'box'` (6-icon horizontal + vertical alignment) | `'left' \| 'center' \| 'right' \| 'justify'` or `{ horizontal, vertical }` |
+| `layout` | Display mode (`block`, `flex`, `grid`, `none`), 6-icon alignment bar, contextual Flex (`row`/`column` + `gap`) or Grid (`columns` + `gap`) | `{ display, direction, horizontal, vertical, columns, gap }` |
+
+### Example Schema Using Visual Inspector Fields
+
+```typescript
+import type { BlockSchema } from '@pagekitjs/types';
+
+const heroSchema: BlockSchema = {
+  type: 'hero',
+  properties: [
+    { id: 'title', type: 'text', label: 'Headline', default: 'Hero heading' },
+    { id: 'body', type: 'textarea', label: 'Description', rows: 4, placeholder: 'Write formatted copy...' },
+    { id: 'flexChild', type: 'flex', label: 'Flex child align', variant: 'child' },
+    { id: 'layout', type: 'layout', label: 'Layout' },
+    {
+      id: 'spacing',
+      type: 'spacing',
+      label: 'Spacing',
+      default: {
+        margin: { top: 20, right: 20, bottom: 20, left: 20 },
+        padding: { top: 0, right: 0, bottom: 0, left: 0 },
+        unit: 'px',
+      },
+    },
+    { id: 'color', type: 'color', label: 'Accent Color', default: '#2970FF' },
+    { id: 'align', type: 'align', label: 'Text Alignment', variant: 'text', default: 'left' },
+  ],
+  accepts: [],
+};
+```
+
+---
+
 ## See Also
 
 - [Laravel & SSR Integration Guide](./LARAVEL_INTEGRATION.md) — End-to-end guide for integrating Pagekit with Laravel, Blade, Livewire, and Alpine.js.

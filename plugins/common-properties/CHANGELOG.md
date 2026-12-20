@@ -1,5 +1,18 @@
 # @composely/plugin-common-properties
 
+## 1.2.0
+
+### Minor Changes
+
+- Redesign all common property fields with a cohesive dark visual-editor inspector UI and add new layout/spacing controls:
+
+  - Add `Spacing` visual CSS box-model control (beveled margin + inner padding, unit cycling, linked sides, arrow-key stepping, reset).
+  - Add `Flex` field with `container` (direction, wrap, justify, align, gap) and `child` (shrink, grow, stretch, auto) variants.
+  - Add `Align` field with `text` (4-icon) and `box` (6-icon horizontal + vertical) variants.
+  - Add `Layout` field with display mode (`block`, `flex`, `grid`, `none`), 6-icon alignment bar, and contextual Flex/Grid controls.
+  - Upgrade `Textarea` to a mini rich-text editor (bold, italic, underline, strikethrough, bullet/ordered lists, inline link bar, clear formatting) with `variant: 'plain'` fallback.
+  - Restyle `Text`, `Number`, `Range`, `Boolean`, `Select`, `Radio`, and `Color` to a unified dark inspector design system.
+
 ## 1.1.0
 
 ### Patch Changes

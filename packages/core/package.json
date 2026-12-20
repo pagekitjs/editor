@@ -1,6 +1,6 @@
 {
   "name": "@pagekitjs/core",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Framework-agnostic block editor engine for Compose",
   "keywords": [
     "compose",

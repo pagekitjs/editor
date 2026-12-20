@@ -4,7 +4,19 @@ export const blockSchemas: BlockSchema[] = [
   {
     type: 'heading',
     properties: [
-      { id: 'text', type: 'text', label: 'Heading Text', default: 'Heading' },
+      { id: 'text', type: 'text', label: 'Heading Text', default: 'Hero heading', placeholder: 'Enter heading...' },
+      { id: 'flexChild', type: 'flex', label: 'Flex child align', variant: 'child' },
+      { id: 'boxAlign', type: 'align', label: 'Layout', variant: 'box' },
+      {
+        id: 'spacing',
+        type: 'spacing',
+        label: 'Spacing',
+        default: {
+          margin: { top: 20, right: 20, bottom: 20, left: 20 },
+          padding: { top: 0, right: 0, bottom: 0, left: 0 },
+          unit: 'px',
+        },
+      },
       {
         id: 'level',
         type: 'select',
@@ -21,19 +33,8 @@ export const blockSchemas: BlockSchema[] = [
           { value: 'h6', label: 'H6' },
         ],
       },
-      { id: 'color', type: 'color', label: 'Color', default: '#1f2937' },
-      {
-        id: 'align',
-        type: 'select',
-        label: 'Alignment',
-        default: 'left',
-        variant: 'segment',
-        options: [
-          { value: 'left', label: 'Left' },
-          { value: 'center', label: 'Center' },
-          { value: 'right', label: 'Right' },
-        ],
-      },
+      { id: 'color', type: 'color', label: 'Color', default: '#2970FF' },
+      { id: 'align', type: 'align', label: 'Text Alignment', variant: 'text', default: 'left' },
     ],
     accepts: [],
     meta: {
@@ -47,8 +48,26 @@ export const blockSchemas: BlockSchema[] = [
   {
     type: 'text',
     properties: [
-      { id: 'content', type: 'text', label: 'Content', default: 'Enter text...' },
-      { id: 'booleanField', type: 'boolean', label: 'Boolean field', default: true, variant: 'switch' },
+      {
+        id: 'content',
+        type: 'textarea',
+        label: 'Content',
+        default: 'Welcome to <b>Pagekit</b> — try formatting text with the mini rich-text toolbar!',
+        placeholder: 'Write something...',
+        rows: 4,
+      },
+      { id: 'align', type: 'align', label: 'Alignment', variant: 'text', default: 'left' },
+      {
+        id: 'spacing',
+        type: 'spacing',
+        label: 'Spacing',
+        default: {
+          margin: { top: 0, right: 0, bottom: 12, left: 0 },
+          padding: { top: 8, right: 12, bottom: 8, left: 12 },
+          unit: 'px',
+        },
+      },
+      { id: 'booleanField', type: 'boolean', label: 'Highlight Block', default: true, variant: 'switch' },
       {
         id: 'fontSize',
         type: 'radio',
@@ -61,9 +80,8 @@ export const blockSchemas: BlockSchema[] = [
           { value: 'xl', label: 'Extra Large' },
         ],
       },
-      { id: 'rangeField', type: 'range', label: 'Range field', default: 50, unit: 'px' },
-
-      { id: 'color', type: 'color', label: 'Color', default: '#000000' },
+      { id: 'rangeField', type: 'range', label: 'Max Width', default: 50, min: 10, max: 100, unit: '%' },
+      { id: 'color', type: 'color', label: 'Color', default: '#1f2937' },
     ],
     accepts: [],
     meta: {
@@ -157,20 +175,20 @@ export const blockSchemas: BlockSchema[] = [
   {
     type: 'container',
     properties: [
+      { id: 'layout', type: 'layout', label: 'Layout', group: 'layout' },
+      { id: 'flex', type: 'flex', label: 'Flex Controls', variant: 'container', group: 'layout' },
       {
-        id: 'direction',
-        type: 'select',
-        label: 'Direction',
-        default: 'vertical',
-        options: [
-          { value: 'horizontal', label: 'Horizontal' },
-          { value: 'vertical', label: 'Vertical' },
-        ],
-        group: 'layout',
+        id: 'spacing',
+        type: 'spacing',
+        label: 'Spacing',
+        default: {
+          margin: { top: 0, right: 0, bottom: 0, left: 0 },
+          padding: { top: 20, right: 20, bottom: 20, left: 20 },
+          unit: 'px',
+        },
+        group: 'spacing',
       },
-      { id: 'gap', type: 'number', label: 'Gap', default: 16, group: 'layout' },
-      { id: 'padding', type: 'number', label: 'Padding', default: 16 },
-      { id: 'backgroundColor', type: 'color', label: 'Background', default: 'transparent' },
+      { id: 'backgroundColor', type: 'color', label: 'Background', default: '#ffffff', group: 'appearance' },
     ],
     accepts: ['*'], // Allow any child blocks
     presets: [
