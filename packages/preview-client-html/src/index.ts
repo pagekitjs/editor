@@ -1,5 +1,5 @@
-import { PreviewClient } from '@composely/preview-client';
-import type { Block, BlockPosition, MoveInstruction, UpdatesEvent, WindowMessages } from '@composely/types';
+import { PreviewClient } from '@pagekitjs/preview-client';
+import type { Block, BlockPosition, MoveInstruction, UpdatesEvent, WindowMessages } from '@pagekitjs/types';
 import morphdom from 'morphdom';
 
 type MorphdomFunction = typeof morphdom;
@@ -36,7 +36,7 @@ export default class RawHtmlRenderer {
     this.previewClient.on('updates.effects', this.handleEffects.bind(this));
 
     // Handle direct editor updates like move/disable/enable operations
-    this.previewClient.on('composely.editor.updates', this.handleDirectUpdates.bind(this));
+    this.previewClient.on('pagekit.editor.updates', this.handleDirectUpdates.bind(this));
 
     this.cacheRegionComments();
     this.cacheChildrenComments();
@@ -343,7 +343,7 @@ export default class RawHtmlRenderer {
     });
   }
 
-  private handleDirectUpdates(data: WindowMessages['composely.editor.updates']) {
+  private handleDirectUpdates(data: WindowMessages['pagekit.editor.updates']) {
     const { changes } = data;
 
     if (changes.moved) {

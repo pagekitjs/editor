@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { Engine } from '../../src/engine';
 import { ReplacePageCommand } from '../../src/commands/replace-page';
-import type { BlockSchema, Page } from '@composely/types';
+import type { BlockSchema, Page } from '@pagekitjs/types';
 
 const testPage: Page = {
   blocks: {

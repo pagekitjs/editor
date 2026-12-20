@@ -1,5 +1,5 @@
-import type { WindowMessenger } from '@composely/messenger';
-import type { DirectEditableProperty, WindowMessages } from '@composely/types';
+import type { WindowMessenger } from '@pagekitjs/messenger';
+import type { DirectEditableProperty, WindowMessages } from '@pagekitjs/types';
 
 interface ActiveEdit {
   blockId: string;
@@ -18,11 +18,11 @@ export class DirectEditHandler {
     this.messenger = messenger;
 
     // Listen for editor messages
-    this.messenger.listen('composely.editor.enable-direct-edit', (data) => {
+    this.messenger.listen('pagekit.editor.enable-direct-edit', (data) => {
       this.setEditables(data.editables);
     });
 
-    this.messenger.listen('composely.editor.cancel-direct-edit', () => {
+    this.messenger.listen('pagekit.editor.cancel-direct-edit', () => {
       this.cancelEdit();
     });
 
@@ -182,7 +182,7 @@ export class DirectEditHandler {
     };
 
     // Notify editor that editing has started
-    this.messenger.send('composely.direct-edit.start', {
+    this.messenger.send('pagekit.direct-edit.start', {
       blockId,
       propertyId: editable.propertyId,
       initialValue: originalValue,
@@ -205,7 +205,7 @@ export class DirectEditHandler {
 
     const value = target.textContent || '';
 
-    this.messenger.send('composely.direct-edit.change', {
+    this.messenger.send('pagekit.direct-edit.change', {
       blockId: this.activeEdit.blockId,
       propertyId: this.activeEdit.propertyId,
       value,
@@ -288,7 +288,7 @@ export class DirectEditHandler {
     }
 
     // Notify editor
-    this.messenger.send('composely.direct-edit.end', {
+    this.messenger.send('pagekit.direct-edit.end', {
       blockId,
       propertyId,
       value,

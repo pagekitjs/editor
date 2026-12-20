@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { BlocksManager } from '../../src/blocks-manager';
 import { Engine } from '../../src/engine';
 import { ReplaceRegionCommand } from '../../src/commands/replace-region';
-import type { BlockSchema, Page } from '@composely/types';
+import type { BlockSchema, Page } from '@pagekitjs/types';
 
 const testPage: Page = {
   blocks: {

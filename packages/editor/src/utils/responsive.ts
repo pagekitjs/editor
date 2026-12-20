@@ -1,4 +1,4 @@
-import type { ResponsiveValue } from '@composely/types';
+import type { ResponsiveValue } from '@pagekitjs/types';
 
 /**
  * Check if a value is a responsive value object

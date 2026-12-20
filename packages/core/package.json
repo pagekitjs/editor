@@ -1,5 +1,5 @@
 {
-  "name": "@composely/core",
+  "name": "@pagekitjs/core",
   "version": "1.1.0",
   "description": "Framework-agnostic block editor engine for Compose",
   "keywords": [
@@ -29,8 +29,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@composely/event-bus": "workspace:*",
-    "@composely/types": "workspace:*"
+    "@pagekitjs/event-bus": "workspace:*",
+    "@pagekitjs/types": "workspace:*"
   },
   "devDependencies": {
     "vitest": "^5.1.2",
@@ -44,6 +44,6 @@
     "url": "git+https://gitlab.com/composely/editor.git"
   },
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   }
 }

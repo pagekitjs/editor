@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { Engine } from '../../src/engine';
 import { BatchCommand } from '../../src/commands/batch';
-import type { BlockSchema, Page } from '@composely/types';
+import type { BlockSchema, Page } from '@pagekitjs/types';
 import type { Command } from '../../src/types';
 
 const testPage: Page = {

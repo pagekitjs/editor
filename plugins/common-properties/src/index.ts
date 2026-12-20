@@ -1,4 +1,4 @@
-import type { ComposeEditorPlugin } from '@composely/editor';
+import type { ComposeEditorPlugin } from '@pagekitjs/editor';
 import Text from './fields/Text.vue';
 import Textarea from './fields/Textarea.vue';
 import Boolean from './fields/Boolean.vue';

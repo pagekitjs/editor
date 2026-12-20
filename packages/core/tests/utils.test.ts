@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Block } from '@composely/types';
+import type { Block } from '@pagekitjs/types';
 import { canInsertDynamicChildAt } from '../src/utils';
 
 const makeBlock = (id: string, isStatic: boolean): Block => ({

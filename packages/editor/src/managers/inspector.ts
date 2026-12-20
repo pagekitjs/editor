@@ -1,5 +1,5 @@
-import type { EventBus } from '@composely/event-bus';
-import type { Engine } from '@composely/core';
+import type { EventBus } from '@pagekitjs/event-bus';
+import type { Engine } from '@pagekitjs/core';
 import type { PreviewManager } from './preview';
 import type { UIManager } from './ui';
 
@@ -58,11 +58,11 @@ export class InspectorManager {
         return;
       }
 
-      this.preview.sendMessage('composely.editor.select-block', { blockId: data.blockId });
+      this.preview.sendMessage('pagekit.editor.select-block', { blockId: data.blockId });
     });
 
     this.events.on('ui:block:clear-selection', () => {
-      this.preview.sendMessage('composely.editor.deselect-block');
+      this.preview.sendMessage('pagekit.editor.deselect-block');
       this.clearSelectedBlock();
     });
   }
@@ -70,13 +70,13 @@ export class InspectorManager {
   enable() {
     this.state.enabled = true;
     this.events.emit('inspector:enabled', {});
-    this.preview.sendMessage('composely.inspector.enable');
+    this.preview.sendMessage('pagekit.inspector.enable');
   }
 
   disable(): void {
     this.state.enabled = false;
     this.events.emit('inspector:disabled', {});
-    this.preview.sendMessage('composely.inspector.disable');
+    this.preview.sendMessage('pagekit.inspector.disable');
   }
 
   toggle(): void {
@@ -118,23 +118,23 @@ export class InspectorManager {
       return;
     }
 
-    this.preview.onMessage('composely.preview.block-hover', (data) => {
+    this.preview.onMessage('pagekit.preview.block-hover', (data) => {
       this.setHoveredBlock(data.blockId, data.blockRect, data.parentRect);
       this.state.parentFlexDirection = data.parentFlexDirection;
     });
 
-    this.preview.onMessage('composely.preview.block-select', (data) => {
+    this.preview.onMessage('pagekit.preview.block-select', (data) => {
       this.setSelectedBlock(data.blockId, data.blockRect);
       this.ui.setSelectedBlock(data.blockId);
     });
 
-    this.preview.onMessage('composely.preview.update-selected-block', (data) => {
+    this.preview.onMessage('pagekit.preview.update-selected-block', (data) => {
       if (this.state.selectedBlockId) {
         this.setSelectedBlock(data.blockId, data.blockRect);
       }
     });
 
-    this.preview.onMessage('composely.preview.block-leave', () => {
+    this.preview.onMessage('pagekit.preview.block-leave', () => {
       this.clearHoveredBlock();
     });
 
@@ -142,6 +142,6 @@ export class InspectorManager {
   }
 
   private syncInspectionModeToPreview(): void {
-    this.preview.sendMessage(this.state.enabled ? 'composely.inspector.enable' : 'composely.inspector.disable');
+    this.preview.sendMessage(this.state.enabled ? 'pagekit.inspector.enable' : 'pagekit.inspector.disable');
   }
 }

@@ -1,6 +1,6 @@
-import type { EventBus } from '@composely/event-bus';
-import type { Engine } from '@composely/core';
-import type { ContextMenuItem, ContextMenuProvider, ContextMenuContext } from '@composely/types';
+import type { EventBus } from '@pagekitjs/event-bus';
+import type { Engine } from '@pagekitjs/core';
+import type { ContextMenuItem, ContextMenuProvider, ContextMenuContext } from '@pagekitjs/types';
 import type { PreviewManager } from './preview';
 import type { UIManager } from './ui';
 
@@ -40,7 +40,7 @@ export class ContextMenuManager {
 
     this.preview.onReady(() => {
       // Listen for context menu requests from preview
-      this.preview.onMessage('composely.context-menu.request', (data) => {
+      this.preview.onMessage('pagekit.context-menu.request', (data) => {
         this.handleContextMenuRequest(data);
       });
     });
@@ -96,7 +96,7 @@ export class ContextMenuManager {
     this.state.blockId = null;
     this.state.blockType = null;
 
-    this.preview.sendMessage('composely.context-menu.close');
+    this.preview.sendMessage('pagekit.context-menu.close');
     this.events.emit('context-menu:close', {});
   }
 
@@ -186,7 +186,7 @@ export class ContextMenuManager {
    */
   private registerBuiltInProvider(): void {
     this.registerProvider({
-      id: 'composely:built-in',
+      id: 'pagekit:built-in',
       getItems: (context: ContextMenuContext): ContextMenuItem[] => {
         const page = this.engine.getPage();
         const block = page.blocks[context.blockId];

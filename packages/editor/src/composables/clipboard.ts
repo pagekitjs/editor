@@ -1,5 +1,5 @@
 import { computed, inject, toRaw } from 'vue';
-import { getRegionId } from '@composely/core';
+import { getRegionId } from '@pagekitjs/core';
 import { useComposeEngine } from './composely-engine';
 import type { ComposeEditor } from '../editor';
 import { COMPOSE_EDITOR_SYMBOL } from '../constants';

@@ -1,4 +1,4 @@
-import type { Page } from '@composely/types';
+import type { Page } from '@pagekitjs/types';
 import type { Command, EngineEmitFn } from '../types';
 
 export class ReplacePageCommand implements Command {

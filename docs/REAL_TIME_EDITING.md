@@ -338,7 +338,7 @@ For use within Vue components:
 ### useDirectEdit
 
 ```typescript
-import { useDirectEdit } from '@composely/editor';
+import { useDirectEdit } from '@pagekitjs/editor';
 
 // In a Vue component setup
 const {
@@ -366,7 +366,7 @@ const {
 ### useContextMenu
 
 ```typescript
-import { useContextMenu } from '@composely/editor';
+import { useContextMenu } from '@pagekitjs/editor';
 
 // In a Vue component setup
 const {
@@ -394,7 +394,7 @@ const {
 Here's a complete plugin demonstrating all features:
 
 ```typescript
-import type { ComposeEditorPlugin } from '@composely/editor';
+import type { ComposeEditorPlugin } from '@pagekitjs/editor';
 
 const RealTimeEditingPlugin: ComposeEditorPlugin = ({ editor }) => {
   // ================================

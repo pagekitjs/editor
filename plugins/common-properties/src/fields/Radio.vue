@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RadioGroup } from '@ark-ui/vue/radio-group';
-import type { PropertyField } from '@composely/types';
+import type { PropertyField } from '@pagekitjs/types';
 
 // interface PropertyFieldOption {
 //   value: any;

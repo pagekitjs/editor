@@ -1,6 +1,6 @@
 # Advanced Usage Guide
 
-This guide covers advanced capabilities across `@composely/core`, `@composely/editor`, `@composely/preview-client`, and `@composely/preview-client-html`—including schema constraints, atomic/bulk engine operations, custom editor plugins, and preview lifecycle integration.
+This guide covers advanced capabilities across `@pagekitjs/core`, `@pagekitjs/editor`, `@pagekitjs/preview-client`, and `@pagekitjs/preview-client-html`—including schema constraints, atomic/bulk engine operations, custom editor plugins, and preview lifecycle integration.
 
 ## Table of Contents
 
@@ -36,7 +36,7 @@ Parent-child nesting rules are defined on `BlockSchema` and enforced by `BlocksM
 - **`private`**: When `true`, the block cannot match wildcard patterns in `accepts`; it can only be inserted if explicitly listed by exact type name in the parent's `accepts` array (and not excluded by `rejects`).
 
 ```typescript
-import type { BlockSchema } from '@composely/types';
+import type { BlockSchema } from '@pagekitjs/types';
 
 const schemas: BlockSchema[] = [
   {
@@ -127,7 +127,7 @@ editor.replaceRegion('main', [
     type: 'section',
     properties: { background: '#0f172a' },
     children: [
-      { type: 'heading', properties: { text: 'Built with Composely' } },
+      { type: 'heading', properties: { text: 'Built with Pagekit' } },
       { type: 'button', properties: { text: 'Explore' } },
     ],
   },
@@ -168,10 +168,10 @@ Key semantics of `patchBlocks`:
 
 ## Vue Composable (`useBlocksEngine`)
 
-For custom Vue UIs built directly on `@composely/core/vue`:
+For custom Vue UIs built directly on `@pagekitjs/core/vue`:
 
 ```typescript
-import { useBlocksEngine } from '@composely/core/vue';
+import { useBlocksEngine } from '@pagekitjs/core/vue';
 
 const {
   page,
@@ -206,7 +206,7 @@ const {
 Pass `blockLabelFunction` and `blockFilterFunction` to `createComposeEditor` to customize how blocks appear in the layers tree and which schemas can be inserted in a given context:
 
 ```typescript
-import { createComposeEditor } from '@composely/editor';
+import { createComposeEditor } from '@pagekitjs/editor';
 
 const editor = createComposeEditor({
   el: '#editor',
@@ -233,13 +233,13 @@ const editor = createComposeEditor({
 Plugins receive `{ vueApp, editor }` and can register Vue components across every UI surface:
 
 ```typescript
-import type { ComposeEditorPlugin } from '@composely/editor';
+import type { ComposeEditorPlugin } from '@pagekitjs/editor';
 import PublishAction from './components/PublishAction.vue';
 import MediaPanel from './components/MediaPanel.vue';
 import ConfirmPublishModal from './components/ConfirmPublishModal.vue';
 import ImagePicker from './components/ImagePicker.vue';
 
-export const EDITOR_SYMBOL = Symbol('COMPOSELY_EDITOR');
+export const EDITOR_SYMBOL = Symbol('PAGEKIT_EDITOR');
 
 export function createHostPlugin(): ComposeEditorPlugin {
   return ({ vueApp, editor }) => {
@@ -301,10 +301,10 @@ editor.ui.toast({
 
 ### Block Cache & Selection Events
 
-`@composely/preview-client` runs inside the preview iframe, maintains an in-memory block cache seeded from `<script id="page-data" type="application/json">` and kept in sync via `composely.editor.updates`, and exposes inspector events:
+`@pagekitjs/preview-client` runs inside the preview iframe, maintains an in-memory block cache seeded from `<script id="page-data" type="application/json">` and kept in sync via `pagekit.editor.updates`, and exposes inspector events:
 
 ```typescript
-import { PreviewClient } from '@composely/preview-client';
+import { PreviewClient } from '@pagekitjs/preview-client';
 
 const previewClient = new PreviewClient();
 
@@ -344,11 +344,11 @@ Preview renderers can use `positions` to place newly rendered or moved DOM nodes
 
 ### HTML Preview Client (`RawHtmlRenderer`)
 
-`@composely/preview-client-html` listens for `composely.editor.updates` and `updates.effects` to apply DOM updates incrementally using `morphdom`:
+`@pagekitjs/preview-client-html` listens for `pagekit.editor.updates` and `updates.effects` to apply DOM updates incrementally using `morphdom`:
 
 ```typescript
-import { PreviewClient } from '@composely/preview-client';
-import RawHtmlRenderer from '@composely/preview-client-html';
+import { PreviewClient } from '@pagekitjs/preview-client';
+import RawHtmlRenderer from '@pagekitjs/preview-client-html';
 
 const previewClient = new PreviewClient();
 
@@ -380,5 +380,5 @@ When `updates.effects` includes `<script>` tags, `RawHtmlRenderer` clones them i
 
 ## See Also
 
-- [Laravel & SSR Integration Guide](./LARAVEL_INTEGRATION.md) — End-to-end guide for integrating Composely with Laravel, Blade, Livewire, and Alpine.js.
+- [Laravel & SSR Integration Guide](./LARAVEL_INTEGRATION.md) — End-to-end guide for integrating Pagekit with Laravel, Blade, Livewire, and Alpine.js.
 - [Real-Time Preview Editing](./REAL_TIME_EDITING.md) — Direct inline editing and context menus.

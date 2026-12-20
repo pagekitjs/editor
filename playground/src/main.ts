@@ -1,6 +1,6 @@
-import { createComposeEditor, type UiRenderFunctionContext } from '@composely/editor';
-import CommonPropertiesPlugin from '@composely/plugin-common-properties';
-import StaticBlocksRenderer from '@composely/plugin-static-blocks-renderer';
+import { createComposeEditor, type UiRenderFunctionContext } from '@pagekitjs/editor';
+import CommonPropertiesPlugin from '@pagekitjs/plugin-common-properties';
+import StaticBlocksRenderer from '@pagekitjs/plugin-static-blocks-renderer';
 import CustomPanelPlugin from './custom-panel-plugin';
 import DirectEditPlugin from './direct-edit-plugin';
 import { blockSchemas } from './blockSchemas';
@@ -61,7 +61,7 @@ const editor = createComposeEditor({
         id: 'site-title',
         type: 'text',
         properties: {
-          content: 'Composely',
+          content: 'Pagekit',
           fontSize: 'xl',
           color: '#1f2937',
         },
@@ -117,7 +117,7 @@ const editor = createComposeEditor({
         id: 'welcome-text',
         type: 'text',
         properties: {
-          content: 'Welcome to Composely!',
+          content: 'Welcome to Pagekit!',
           fontSize: 'lg',
           color: '#1f2937',
           booleanField: true,
@@ -234,7 +234,7 @@ const editor = createComposeEditor({
         id: 'copyright-text',
         type: 'text',
         properties: {
-          content: '© 2024 Composely. All rights reserved.',
+          content: '© 2024 Pagekit. All rights reserved.',
           fontSize: 'sm',
           color: '#9ca3af',
         },

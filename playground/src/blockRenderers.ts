@@ -1,4 +1,4 @@
-import type { BlockRenderer } from '@composely/plugin-static-blocks-renderer';
+import type { BlockRenderer } from '@pagekitjs/plugin-static-blocks-renderer';
 
 function escapeHtml(text: string): string {
   const div = { innerHTML: '' } as any;

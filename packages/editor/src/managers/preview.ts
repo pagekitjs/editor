@@ -1,5 +1,5 @@
-import { createIframeMessenger, type TypedMessage, type WindowMessenger } from '@composely/messenger';
-import type { WindowMessages } from '@composely/types';
+import { createIframeMessenger, type TypedMessage, type WindowMessenger } from '@pagekitjs/messenger';
+import type { WindowMessages } from '@pagekitjs/types';
 
 export interface PreviewState {
   previewUrl: string;
@@ -52,7 +52,7 @@ export class PreviewManager {
     this.messenger = createIframeMessenger(frame);
 
     if (!this.readyListenerInitialized) {
-      this.messenger.listen('composely.preview.ready', () => {
+      this.messenger.listen('pagekit.preview.ready', () => {
         this.state.isIframeReady = true;
         this.runReadyCallbacks();
         this.runDocumentReadyCallbacks();

@@ -1,6 +1,6 @@
-import type { EventBus } from '@composely/event-bus';
-import type { Engine } from '@composely/core';
-import type { DirectEditableProperty, DirectEditConfig } from '@composely/types';
+import type { EventBus } from '@pagekitjs/event-bus';
+import type { Engine } from '@pagekitjs/core';
+import type { DirectEditableProperty, DirectEditConfig } from '@pagekitjs/types';
 import type { PreviewManager } from './preview';
 
 export interface DirectEditState {
@@ -33,15 +33,15 @@ export class DirectEditManager {
 
     this.preview.onReady(() => {
       // Listen for direct edit messages from preview
-      this.preview.onMessage('composely.direct-edit.start', (data) => {
+      this.preview.onMessage('pagekit.direct-edit.start', (data) => {
         this.handleEditStart(data);
       });
 
-      this.preview.onMessage('composely.direct-edit.change', (data) => {
+      this.preview.onMessage('pagekit.direct-edit.change', (data) => {
         this.handleEditChange(data);
       });
 
-      this.preview.onMessage('composely.direct-edit.end', (data) => {
+      this.preview.onMessage('pagekit.direct-edit.end', (data) => {
         this.handleEditEnd(data);
       });
 
@@ -137,7 +137,7 @@ export class DirectEditManager {
    */
   cancelEdit(): void {
     if (this.state.activeEdit) {
-      this.preview.sendMessage('composely.editor.cancel-direct-edit');
+      this.preview.sendMessage('pagekit.editor.cancel-direct-edit');
       this.state.activeEdit = null;
       this.state.immediateMode = false;
       this.events.emit('direct-edit:cancel', {});
@@ -231,6 +231,6 @@ export class DirectEditManager {
       editables.push(...props);
     });
 
-    this.preview.sendMessage('composely.editor.enable-direct-edit', { editables });
+    this.preview.sendMessage('pagekit.editor.enable-direct-edit', { editables });
   }
 }

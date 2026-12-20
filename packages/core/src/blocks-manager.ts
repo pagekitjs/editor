@@ -1,4 +1,4 @@
-import type { BlockSchema } from '@composely/types';
+import type { BlockSchema } from '@pagekitjs/types';
 
 export class BlocksManager {
   protected schemas: Map<string, BlockSchema> = new Map();

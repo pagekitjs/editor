@@ -1,4 +1,4 @@
-import type { Block, BlockSchema } from '@composely/types';
+import type { Block, BlockSchema } from '@pagekitjs/types';
 import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 import type { ComposeEditor } from '../editor';
 

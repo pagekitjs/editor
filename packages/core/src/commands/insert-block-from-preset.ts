@@ -1,4 +1,4 @@
-import type { Block, BlockProperties, BlockSchema, BlockStructure, Page } from '@composely/types';
+import type { Block, BlockProperties, BlockSchema, BlockStructure, Page } from '@pagekitjs/types';
 import { generateId, getRegionId, resolveInsertTarget } from '../utils';
 import type { Command, EngineEmitFn } from '../types';
 import type { BlocksManager } from '../blocks-manager';

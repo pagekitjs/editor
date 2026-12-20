@@ -1,4 +1,4 @@
-import type { Block, BlockSchema, Page } from '@composely/types';
+import type { Block, BlockSchema, Page } from '@pagekitjs/types';
 import { generateId, getRegionId, resolveInsertTarget } from '../utils';
 import type { Command, EngineEmitFn } from '../types';
 

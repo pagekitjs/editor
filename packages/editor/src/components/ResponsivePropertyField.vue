@@ -3,7 +3,7 @@ import { Select, createListCollection } from '@ark-ui/vue/select';
 import ComputerDesktopIcon from '~icons/heroicons/computer-desktop';
 import DeviceTabletIcon from '~icons/heroicons/device-tablet';
 import DevicePhoneMobileIcon from '~icons/heroicons/device-phone-mobile';
-import type { PropertyField } from '@composely/types';
+import type { PropertyField } from '@pagekitjs/types';
 import type { DevicePreset } from '../managers/devices';
 import {
   isResponsiveValue,

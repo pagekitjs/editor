@@ -2,7 +2,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import RawHtmlRenderer from '../src/index';
-import type { Block, UpdatesEvent, WindowMessages } from '@composely/types';
+import type { Block, UpdatesEvent, WindowMessages } from '@pagekitjs/types';
 
 class FakePreviewClient {
   public inspector = {
@@ -55,7 +55,7 @@ function makeUpdates(
 function makeDirectUpdates(
   blocks: Record<string, Block>,
   changes: Partial<UpdatesEvent['changes']>
-): WindowMessages['composely.editor.updates'] {
+): WindowMessages['pagekit.editor.updates'] {
   return {
     blocks,
     regions: [{ id: 'main', name: 'main', blocks: [] }],

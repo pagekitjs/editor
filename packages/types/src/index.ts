@@ -149,13 +149,13 @@ export interface ContextMenuProvider {
 }
 
 export interface WindowMessages {
-  'composely.preview.ready': {};
+  'pagekit.preview.ready': {};
 
-  'composely.preview.page-data': {
+  'pagekit.preview.page-data': {
     pageData: Page;
   };
 
-  'composely.editor.updates': UpdatesEvent;
+  'pagekit.editor.updates': UpdatesEvent;
   'updates.effects': UpdatesEvent & {
     effects?: {
       html?: Record<string, string>;
@@ -165,13 +165,13 @@ export interface WindowMessages {
     };
   };
 
-  'composely.inspector.enable': void;
-  'composely.inspector.disable': void;
-  'composely.editor.select-block': { blockId: string };
-  'composely.editor.deselect-block': void;
-  'composely.preview.click': void;
-  'composely.preview.block-leave': void;
-  'composely.preview.block-hover': {
+  'pagekit.inspector.enable': void;
+  'pagekit.inspector.disable': void;
+  'pagekit.editor.select-block': { blockId: string };
+  'pagekit.editor.deselect-block': void;
+  'pagekit.preview.click': void;
+  'pagekit.preview.block-leave': void;
+  'pagekit.preview.block-hover': {
     blockId: string;
     blockRect: DOMRect;
     parentRect?: DOMRect;
@@ -179,34 +179,34 @@ export interface WindowMessages {
     scrollLeft: number;
     parentFlexDirection: 'row' | 'column';
   };
-  'composely.preview.block-select': {
+  'pagekit.preview.block-select': {
     blockId: string;
     blockRect: DOMRect;
     scrollTop: number;
     scrollLeft: number;
   };
-  'composely.preview.update-selected-block': {
+  'pagekit.preview.update-selected-block': {
     blockId: string;
     blockRect: DOMRect;
     scrollTop: number;
     scrollLeft: number;
   };
-  'composely.inspector.overlay-button-enter': { blockId: string };
-  'composely.inspector.overlay-button-leave': { blockId: string };
+  'pagekit.inspector.overlay-button-enter': { blockId: string };
+  'pagekit.inspector.overlay-button-leave': { blockId: string };
 
   // Direct Edit Messages (Preview → Editor)
-  'composely.direct-edit.start': {
+  'pagekit.direct-edit.start': {
     blockId: string;
     propertyId: string;
     initialValue: string;
     rect: DOMRect;
   };
-  'composely.direct-edit.change': {
+  'pagekit.direct-edit.change': {
     blockId: string;
     propertyId: string;
     value: string;
   };
-  'composely.direct-edit.end': {
+  'pagekit.direct-edit.end': {
     blockId: string;
     propertyId: string;
     value: string;
@@ -214,18 +214,18 @@ export interface WindowMessages {
   };
 
   // Direct Edit Messages (Editor → Preview)
-  'composely.editor.enable-direct-edit': {
+  'pagekit.editor.enable-direct-edit': {
     editables: DirectEditableProperty[];
   };
-  'composely.editor.cancel-direct-edit': void;
+  'pagekit.editor.cancel-direct-edit': void;
 
   // Context Menu Messages (Preview → Editor)
-  'composely.context-menu.request': {
+  'pagekit.context-menu.request': {
     blockId: string;
     blockType: string;
     position: { x: number; y: number };
   };
 
   // Context Menu Messages (Editor → Preview)
-  'composely.context-menu.close': void;
+  'pagekit.context-menu.close': void;
 }

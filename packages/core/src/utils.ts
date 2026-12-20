@@ -1,4 +1,4 @@
-import type { Block, Page, Region } from '@composely/types';
+import type { Block, Page, Region } from '@pagekitjs/types';
 
 export type ResolvedTarget =
   { kind: 'parent'; parent: Block; index: number } | { kind: 'region'; regionId: string; index: number };

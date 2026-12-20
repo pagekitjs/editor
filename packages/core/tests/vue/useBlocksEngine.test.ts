@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { useBlocksEngine } from '../../src/vue';
-import type { BlockSchema, Page } from '@composely/types';
+import type { BlockSchema, Page } from '@pagekitjs/types';
 
 const testPage: Page = {
   blocks: {

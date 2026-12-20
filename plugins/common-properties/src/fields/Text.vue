@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PropertyField } from '@composely/types';
+import type { PropertyField } from '@pagekitjs/types';
 import { Field } from '@ark-ui/vue/field';
 
 interface Props {

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Engine } from '../src/engine';
 import { collectVanishedDescendants } from '../src/utils';
-import type { Block, BlockSchema, Page } from '@composely/types';
+import type { Block, BlockSchema, Page } from '@pagekitjs/types';
 
 const testPage: Page = {
   blocks: {

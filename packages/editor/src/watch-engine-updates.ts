@@ -1,5 +1,5 @@
-import type { Engine } from '@composely/core';
-import type { Block, BlockPosition, MoveInstruction, Page, UpdatesEvent } from '@composely/types';
+import type { Engine } from '@pagekitjs/core';
+import type { Block, BlockPosition, MoveInstruction, Page, UpdatesEvent } from '@pagekitjs/types';
 
 function resolveBlockPosition(blockId: string, page: Page): BlockPosition | undefined {
   const block = page.blocks[blockId];

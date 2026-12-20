@@ -5,7 +5,7 @@ import { Field } from '@ark-ui/vue/field';
 import { Tabs } from '@ark-ui/vue/tabs';
 
 import type { InsertBlockContext } from '../composables/blocks-popover';
-import type { BlockSchema } from '@composely/types';
+import type { BlockSchema } from '@pagekitjs/types';
 
 const { t } = useI18n();
 const eventBus = useEventBus();

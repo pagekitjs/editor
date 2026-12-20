@@ -1,6 +1,6 @@
 import type { Command, EngineEmitFn } from '../types';
 import { getRegionId } from '../utils';
-import type { Block, Page } from '@composely/types';
+import type { Block, Page } from '@pagekitjs/types';
 import { generateId } from '../utils';
 
 export interface DuplicateBlockOptions {

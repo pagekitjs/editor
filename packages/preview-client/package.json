@@ -1,5 +1,5 @@
 {
-  "name": "@composely/preview-client",
+  "name": "@pagekitjs/preview-client",
   "version": "1.1.0",
   "description": "Browser client for Compose editor preview iframe functionality",
   "keywords": [
@@ -38,9 +38,9 @@
     "test": "vitest run"
   },
   "devDependencies": {
-    "@composely/event-bus": "workspace:*",
-    "@composely/messenger": "workspace:*",
-    "@composely/types": "workspace:*",
+    "@pagekitjs/event-bus": "workspace:*",
+    "@pagekitjs/messenger": "workspace:*",
+    "@pagekitjs/types": "workspace:*",
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "vite-plugin-dts": "^5.1.2",
@@ -51,6 +51,6 @@
     "url": "git+https://gitlab.com/composely/editor.git"
   },
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   }
 }

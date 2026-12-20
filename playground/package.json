@@ -9,10 +9,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@composely/editor": "workspace:*",
-    "@composely/plugin-common-properties": "workspace:*",
-    "@composely/plugin-static-blocks-renderer": "workspace:*",
-    "@composely/types": "workspace:*",
+    "@pagekitjs/editor": "workspace:*",
+    "@pagekitjs/plugin-common-properties": "workspace:*",
+    "@pagekitjs/plugin-static-blocks-renderer": "workspace:*",
+    "@pagekitjs/types": "workspace:*",
     "vue": "^3.5.26"
   },
   "devDependencies": {

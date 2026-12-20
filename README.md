@@ -4,8 +4,8 @@
 
 **A modern, extensible block-based page editor for the web**
 
-[![NPM Version](https://img.shields.io/npm/v/@composely/editor)](https://www.npmjs.com/package/@composely/editor)
-[![License](https://img.shields.io/github/license/composely/editor)](https://github.com/composely/editor/blob/main/LICENSE)
+[![NPM Version](https://img.shields.io/npm/v/@pagekitjs/editor)](https://www.npmjs.com/package/@pagekitjs/editor)
+[![License](https://img.shields.io/github/license/pagekit/editor)](https://github.com/pagekit/editor/blob/main/LICENSE)
 
 </div>
 
@@ -21,13 +21,13 @@
 ### Installation
 
 ```bash
-npm install @composely/editor
+npm install @pagekitjs/editor
 ```
 
 ### Basic Usage
 
 ```typescript
-import { createComposeEditor } from '@composely/editor';
+import { createComposeEditor } from '@pagekitjs/editor';
 
 const editor = createComposeEditor({
   el: '#app',
@@ -102,9 +102,9 @@ const editor = createComposeEditor({
 ### With Plugins
 
 ```typescript
-import { createComposeEditor } from '@composely/editor';
-import CommonPropertiesPlugin from '@composely/plugin-common-properties';
-import StaticBlocksRenderer from '@composely/plugin-static-blocks-renderer';
+import { createComposeEditor } from '@pagekitjs/editor';
+import CommonPropertiesPlugin from '@pagekitjs/plugin-common-properties';
+import StaticBlocksRenderer from '@pagekitjs/plugin-static-blocks-renderer';
 
 const editor = createComposeEditor({
   el: '#app',
@@ -135,7 +135,7 @@ const editor = createComposeEditor({
         id: 'welcome-text',
         type: 'text',
         properties: {
-          content: 'Welcome to Composely!',
+          content: 'Welcome to Pagekit!',
           fontSize: 'lg',
           color: '#1f2937',
         },
@@ -160,13 +160,13 @@ const editor = createComposeEditor({
 
 ## 🔌 Official Plugins
 
-- **@composely/plugin-common-properties** - Common property field types (text, color, range, etc.)
-- **@composely/plugin-static-blocks-renderer** - static html blocks renderer
+- **@pagekitjs/plugin-common-properties** - Common property field types (text, color, range, etc.)
+- **@pagekitjs/plugin-static-blocks-renderer** - static html blocks renderer
 
 ## 📁 Directory Structure
 
 ```
-composely-editor/
+pagekit-editor/
 ├── packages/                      # Core packages
 │   ├── core/                     # Framework-agnostic editor engine
 │   ├── editor/                   # Vue.js-based editor UI
@@ -192,7 +192,7 @@ We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) f
 
 ## 📄 License
 
-MIT © [Craftile Team](https://github.com/composely)
+MIT © [Craftile Team](https://github.com/pagekit)
 
 ---
 

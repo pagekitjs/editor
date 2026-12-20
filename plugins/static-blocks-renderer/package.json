@@ -1,5 +1,5 @@
 {
-  "name": "@composely/plugin-static-blocks-renderer",
+  "name": "@pagekitjs/plugin-static-blocks-renderer",
   "version": "1.1.0",
   "description": "Compose plugin for static HTML block rendering",
   "keywords": [
@@ -36,10 +36,10 @@
     "build": "tsc && vite build"
   },
   "devDependencies": {
-    "@composely/core": "workspace:*",
-    "@composely/editor": "workspace:*",
-    "@composely/preview-client-html": "workspace:*",
-    "@composely/types": "workspace:*",
+    "@pagekitjs/core": "workspace:*",
+    "@pagekitjs/editor": "workspace:*",
+    "@pagekitjs/preview-client-html": "workspace:*",
+    "@pagekitjs/types": "workspace:*",
     "typescript": "~5.8.3",
     "vite": "^7.0.0",
     "vite-plugin-dts": "^4.5.4"
@@ -49,6 +49,6 @@
     "url": "git+https://gitlab.com/composely/editor.git"
   },
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   }
 }

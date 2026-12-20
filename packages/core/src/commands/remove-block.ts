@@ -1,4 +1,4 @@
-import type { Block, Page } from '@composely/types';
+import type { Block, Page } from '@pagekitjs/types';
 import { getRegionId } from '../utils';
 import type { Command, EngineEmitFn } from '../types';
 

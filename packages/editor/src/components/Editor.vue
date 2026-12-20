@@ -33,7 +33,7 @@ const handleKeyDown = (event: KeyboardEvent) => {
 </script>
 
 <template>
-  <div class="__compose" style="height: 100%; width: 100%" tabindex="0" @keydown="handleKeyDown">
+  <div class="__pagekit" style="height: 100%; width: 100%" tabindex="0" @keydown="handleKeyDown">
     <div class="h-full w-full flex flex-col overflow-hidden">
       <Header />
       <main class="flex-1 flex overflow-hidden relative">
@@ -43,7 +43,7 @@ const handleKeyDown = (event: KeyboardEvent) => {
           <!-- Toggle Button -->
           <button
             @click="toggleSidebar"
-            class="absolute -right-5 top-1/2 transform -translate-y-1/5 z-[1200] bg-panel h-12 rounded-r-lg p-[0.120rem] shadow-lg hover:bg-neutral-700 transition-all"
+            class="absolute -right-5 top-1/2 transform -translate-y-1/5 z-1200 bg-panel h-12 rounded-r-lg p-[0.120rem] shadow-lg hover:bg-neutral-700 transition-all"
           >
             <icon-chevron-right v-if="sidebarCollapsed" class="w-4 h-4 text-gray-100" />
             <icon-chevron-left v-else class="w-4 h-4 text-gray-100" />

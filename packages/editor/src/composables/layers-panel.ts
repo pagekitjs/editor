@@ -1,4 +1,4 @@
-import { getRegionId } from '@composely/core';
+import { getRegionId } from '@pagekitjs/core';
 import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 import type { ComposeEditor } from '../editor';
 

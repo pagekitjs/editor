@@ -1,6 +1,6 @@
-import type { Block, WindowMessages } from '@composely/types';
-import { createParentMessenger, WindowMessenger } from '@composely/messenger';
-import { EventBus } from '@composely/event-bus';
+import type { Block, WindowMessages } from '@pagekitjs/types';
+import { createParentMessenger, WindowMessenger } from '@pagekitjs/messenger';
+import { EventBus } from '@pagekitjs/event-bus';
 import { Inspector } from './inspector';
 
 export interface PreviewClientEvents extends WindowMessages {
@@ -37,15 +37,15 @@ export class PreviewClient extends EventBus<PreviewClientEvents> {
 
   private initialize() {
     window.addEventListener('load', () => {
-      this.messenger.send('composely.preview.ready', {});
+      this.messenger.send('pagekit.preview.ready', {});
       setTimeout(() => {
         this.sendPageData();
       }, 0);
     });
 
-    this.messenger.listen('composely.editor.updates', (payload) => {
+    this.messenger.listen('pagekit.editor.updates', (payload) => {
       this.updateBlocks(payload);
-      this.emit('composely.editor.updates', payload);
+      this.emit('pagekit.editor.updates', payload);
     });
 
     this.messenger.registerFallbackHandler((data: any) => {
@@ -58,7 +58,7 @@ export class PreviewClient extends EventBus<PreviewClientEvents> {
     return this.blocks.get(blockId);
   }
 
-  private updateBlocks(updates: WindowMessages['composely.editor.updates']): void {
+  private updateBlocks(updates: WindowMessages['pagekit.editor.updates']): void {
     for (const [blockId, block] of Object.entries(updates.blocks)) {
       this.blocks.set(blockId, block);
     }
@@ -83,7 +83,7 @@ export class PreviewClient extends EventBus<PreviewClientEvents> {
         this.blocks.set(blockId, block);
       }
 
-      this.messenger.send('composely.preview.page-data', { pageData });
+      this.messenger.send('pagekit.preview.page-data', { pageData });
     } catch (error) {
       console.error('Failed to parse page data:', error);
     }

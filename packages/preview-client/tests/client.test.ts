@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Block, WindowMessages } from '@composely/types';
+import type { Block, WindowMessages } from '@pagekitjs/types';
 
 const messenger = {
   listen: vi.fn(() => () => {}),
@@ -9,7 +9,7 @@ const messenger = {
   registerFallbackHandler: vi.fn(),
 };
 
-vi.mock('@composely/messenger', () => ({
+vi.mock('@pagekitjs/messenger', () => ({
   WindowMessenger: vi.fn(),
   createParentMessenger: vi.fn(() => messenger),
 }));
@@ -25,8 +25,8 @@ function makeBlock(id: string, type = 'test'): Block {
 
 function makeUpdates(
   blocks: Record<string, Block>,
-  changes: Partial<WindowMessages['composely.editor.updates']['changes']> = {}
-): WindowMessages['composely.editor.updates'] {
+  changes: Partial<WindowMessages['pagekit.editor.updates']['changes']> = {}
+): WindowMessages['pagekit.editor.updates'] {
   return {
     blocks,
     regions: [{ id: 'main', name: 'main', blocks: [] }],
@@ -70,7 +70,7 @@ describe('PreviewClient block cache', () => {
     (client as any).sendPageData();
 
     expect(client.getBlock('initial')).toEqual(initialBlock);
-    expect(messenger.send).toHaveBeenCalledWith('composely.preview.page-data', {
+    expect(messenger.send).toHaveBeenCalledWith('pagekit.preview.page-data', {
       pageData: {
         content: { blocks: { initial: initialBlock } },
         regions: [],
@@ -78,7 +78,7 @@ describe('PreviewClient block cache', () => {
     });
   });
 
-  it('updates getBlock only from composely.editor.updates', async () => {
+  it('updates getBlock only from pagekit.editor.updates', async () => {
     const initialBlock = makeBlock('initial', 'hero');
     const updatedBlock = makeBlock('initial', 'updated-hero');
     const effectsBlock = makeBlock('from-effects', 'effects');
@@ -89,11 +89,11 @@ describe('PreviewClient block cache', () => {
 
     const { PreviewClient } = await importPreviewClient();
     const client = new PreviewClient();
-    let emittedUpdates: WindowMessages['composely.editor.updates'] | undefined;
+    let emittedUpdates: WindowMessages['pagekit.editor.updates'] | undefined;
     let blockDuringEmit: Block | undefined;
     let removedDuringEmit: Block | undefined;
 
-    client.on('composely.editor.updates', (payload) => {
+    client.on('pagekit.editor.updates', (payload) => {
       emittedUpdates = payload;
       blockDuringEmit = client.getBlock('initial');
       removedDuringEmit = client.getBlock('removed');
@@ -113,7 +113,7 @@ describe('PreviewClient block cache', () => {
     expect(client.getBlock('from-effects')).toBeUndefined();
 
     const updates = makeUpdates({ initial: updatedBlock, removed: makeBlock('removed') }, { removed: ['removed'] });
-    const updatesHandler = messenger.listen.mock.calls.find(([type]) => type === 'composely.editor.updates')![1];
+    const updatesHandler = messenger.listen.mock.calls.find(([type]) => type === 'pagekit.editor.updates')![1];
     updatesHandler(updates);
 
     expect(client.getBlock('initial')).toEqual(updatedBlock);
@@ -179,10 +179,8 @@ describe('PreviewClient inspector block events', () => {
 
     (client as any).sendPageData();
 
-    const selectHandler = messenger.listen.mock.calls.find(([type]) => type === 'composely.editor.select-block')![1];
-    const deselectHandler = messenger.listen.mock.calls.find(
-      ([type]) => type === 'composely.editor.deselect-block'
-    )![1];
+    const selectHandler = messenger.listen.mock.calls.find(([type]) => type === 'pagekit.editor.select-block')![1];
+    const deselectHandler = messenger.listen.mock.calls.find(([type]) => type === 'pagekit.editor.deselect-block')![1];
     const element = document.querySelector('[data-block="known"]') as HTMLElement;
 
     selectHandler({ blockId: 'known' });
@@ -206,7 +204,7 @@ describe('PreviewClient inspector block events', () => {
     const { PreviewClient } = await importPreviewClient();
     const client = new PreviewClient();
     const emit = vi.spyOn(client, 'emit');
-    const selectHandler = messenger.listen.mock.calls.find(([type]) => type === 'composely.editor.select-block')![1];
+    const selectHandler = messenger.listen.mock.calls.find(([type]) => type === 'pagekit.editor.select-block')![1];
     const element = document.querySelector('[data-block="unknown"]') as HTMLElement;
 
     selectHandler({ blockId: 'unknown' });
@@ -223,7 +221,7 @@ describe('PreviewClient inspector block events', () => {
     const { PreviewClient } = await importPreviewClient();
     new PreviewClient();
 
-    const selectHandler = messenger.listen.mock.calls.find(([type]) => type === 'composely.editor.select-block')![1];
+    const selectHandler = messenger.listen.mock.calls.find(([type]) => type === 'pagekit.editor.select-block')![1];
     const parent = document.getElementById('parent')!;
 
     selectHandler({ blockId: 'known' });
@@ -231,7 +229,7 @@ describe('PreviewClient inspector block events', () => {
 
     parent.dispatchEvent(new Event('transitionend'));
 
-    expect(messenger.send).toHaveBeenCalledWith('composely.preview.update-selected-block', {
+    expect(messenger.send).toHaveBeenCalledWith('pagekit.preview.update-selected-block', {
       blockId: 'known',
       blockRect: expect.objectContaining({
         top: expect.any(Number),
@@ -248,14 +246,14 @@ describe('PreviewClient inspector block events', () => {
     const { PreviewClient } = await importPreviewClient();
     new PreviewClient();
 
-    const selectHandler = messenger.listen.mock.calls.find(([type]) => type === 'composely.editor.select-block')![1];
+    const selectHandler = messenger.listen.mock.calls.find(([type]) => type === 'pagekit.editor.select-block')![1];
 
     selectHandler({ blockId: 'known' });
     messenger.send.mockClear();
 
     window.dispatchEvent(new Event('resize'));
 
-    expect(messenger.send).toHaveBeenCalledWith('composely.preview.block-select', {
+    expect(messenger.send).toHaveBeenCalledWith('pagekit.preview.block-select', {
       blockId: 'known',
       blockRect: expect.objectContaining({
         top: expect.any(Number),
@@ -281,7 +279,7 @@ describe('PreviewClient inspector block events', () => {
     const { PreviewClient } = await importPreviewClient();
     new PreviewClient();
 
-    const selectHandler = messenger.listen.mock.calls.find(([type]) => type === 'composely.editor.select-block')![1];
+    const selectHandler = messenger.listen.mock.calls.find(([type]) => type === 'pagekit.editor.select-block')![1];
 
     selectHandler({ blockId: 'known' });
     messenger.send.mockClear();
@@ -301,7 +299,7 @@ describe('PreviewClient inspector block events', () => {
     frameCallbacks.forEach((callback) => callback(0));
 
     expect(messenger.send).toHaveBeenCalledWith(
-      'composely.preview.block-select',
+      'pagekit.preview.block-select',
       expect.objectContaining({ blockId: 'known' })
     );
 

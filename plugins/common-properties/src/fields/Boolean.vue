@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { PropertyField } from '@composely/types';
+import type { PropertyField } from '@pagekitjs/types';
 import { Switch } from '@ark-ui/vue/switch';
 
 interface Props {

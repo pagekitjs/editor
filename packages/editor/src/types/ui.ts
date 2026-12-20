@@ -1,5 +1,5 @@
 import { ComposeEditor } from './../editor';
-import type { PropertyField } from '@composely/types';
+import type { PropertyField } from '@pagekitjs/types';
 import type { Component } from 'vue';
 
 export interface UiRenderFunctionContext {

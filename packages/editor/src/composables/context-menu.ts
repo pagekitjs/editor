@@ -1,4 +1,4 @@
-import type { ContextMenuProvider, ContextMenuContext } from '@composely/types';
+import type { ContextMenuProvider, ContextMenuContext } from '@pagekitjs/types';
 import type { ComposeEditor } from '../editor';
 import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 

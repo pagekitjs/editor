@@ -1,4 +1,4 @@
-import type { Block, BlockSchema, Page, Region } from '@composely/types';
+import type { Block, BlockSchema, Page, Region } from '@pagekitjs/types';
 import type { BlocksManager } from './blocks-manager';
 
 export interface EngineConfig {

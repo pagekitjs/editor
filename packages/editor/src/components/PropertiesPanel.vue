@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Accordion } from '@ark-ui/vue';
 import { evaluateVisibilityRule } from '../utils';
-import type { PropertyField } from '@composely/types';
+import type { PropertyField } from '@pagekitjs/types';
 
 const { t } = useI18n();
 const { selectedBlock } = useSelectedBlock();

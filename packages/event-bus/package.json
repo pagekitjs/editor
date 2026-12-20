@@ -1,5 +1,5 @@
 {
-  "name": "@composely/event-bus",
+  "name": "@pagekitjs/event-bus",
   "version": "1.1.0",
   "description": "Generic event bus utility for Compose packages",
   "keywords": [
@@ -27,6 +27,6 @@
     "url": "git+https://gitlab.com/composely/editor.git"
   },
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   }
 }

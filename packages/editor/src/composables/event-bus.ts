@@ -1,4 +1,4 @@
-import type { EventBus } from '@composely/event-bus';
+import type { EventBus } from '@pagekitjs/event-bus';
 import type { ComposeEditor } from '../editor';
 import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 

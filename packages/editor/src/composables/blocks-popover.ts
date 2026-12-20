@@ -1,5 +1,5 @@
-import type { BlockSchema } from '@composely/types';
-import { getRegionId } from '@composely/core';
+import type { BlockSchema } from '@pagekitjs/types';
+import { getRegionId } from '@pagekitjs/core';
 import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 import type { ComposeEditor } from '../editor';
 

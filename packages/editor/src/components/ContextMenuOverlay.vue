@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ContextMenuItem } from '@composely/types';
+import type { ContextMenuItem } from '@pagekitjs/types';
 
 const { state, close, selectItem } = useContextMenu();
 const { iframeRect } = useInspector();

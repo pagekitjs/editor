@@ -1,4 +1,4 @@
-import { useBlocksEngine, type UseBlocksEngineReturn } from '@composely/core/vue';
+import { useBlocksEngine, type UseBlocksEngineReturn } from '@pagekitjs/core/vue';
 import type { ComposeEditor } from '../editor';
 import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 

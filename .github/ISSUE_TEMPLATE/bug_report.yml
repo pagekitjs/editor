@@ -44,7 +44,7 @@ body:
     id: "composely-version"
     attributes:
       label: "Composely Version"
-      description: "The version of @composely/editor you're using"
+      description: "The version of @pagekitjs/editor you're using"
       placeholder: "0.1.0"
     validations:
       required: true

@@ -1,8 +1,8 @@
-import type { ComposeEditorPlugin } from '@composely/editor';
-import type { Block, Region, UpdatesEvent } from '@composely/types';
+import type { ComposeEditorPlugin } from '@pagekitjs/editor';
+import type { Block, Region, UpdatesEvent } from '@pagekitjs/types';
 
 // Import the HTML preview client CDN code
-import previewClientCode from '@composely/preview-client-html/html.cdn.js?raw';
+import previewClientCode from '@pagekitjs/preview-client-html/html.cdn.js?raw';
 
 export interface BlockRenderer {
   (props: { id: string; props: Record<string, any>; block: Block; editorAttributes: string; children: string }): string;

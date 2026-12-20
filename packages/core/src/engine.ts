@@ -1,6 +1,6 @@
-import { EventBus } from '@composely/event-bus';
+import { EventBus } from '@pagekitjs/event-bus';
 import type { Command, EngineConfig, EngineEvents } from './types';
-import type { Block, BlockSchema, BlockStructure, Page } from '@composely/types';
+import type { Block, BlockSchema, BlockStructure, Page } from '@pagekitjs/types';
 import { BlocksManager } from './blocks-manager';
 import { HistoryManager } from './history-manager';
 import { collectVanishedDescendants } from './utils';

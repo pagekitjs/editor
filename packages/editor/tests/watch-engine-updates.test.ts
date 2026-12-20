@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { Block, Page } from '@composely/types';
+import type { Block, Page } from '@pagekitjs/types';
 import { watchEngineUpdates } from '../src/watch-engine-updates';
 
 type Listener = (event: any) => void;

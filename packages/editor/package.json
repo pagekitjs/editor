@@ -1,5 +1,5 @@
 {
-  "name": "@composely/editor",
+  "name": "@pagekitjs/editor",
   "version": "1.1.0",
   "description": "Vue.js-based editor UI components for compose blocks engine",
   "keywords": [
@@ -41,10 +41,10 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@composely/core": "workspace:*",
-    "@composely/event-bus": "workspace:*",
-    "@composely/messenger": "workspace:*",
-    "@composely/types": "workspace:*",
+    "@pagekitjs/core": "workspace:*",
+    "@pagekitjs/event-bus": "workspace:*",
+    "@pagekitjs/messenger": "workspace:*",
+    "@pagekitjs/types": "workspace:*",
     "vue": "^3.5.17",
     "vue-draggable-plus": "^0.6.0"
   },
@@ -69,6 +69,6 @@
     "url": "git+https://gitlab.com/composely/editor.git"
   },
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   }
 }

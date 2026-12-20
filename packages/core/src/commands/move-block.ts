@@ -1,4 +1,4 @@
-import type { Page } from '@composely/types';
+import type { Page } from '@pagekitjs/types';
 import type { Command, EngineEmitFn } from '../types';
 import type { ResolvedTarget } from '../utils';
 import { canInsertDynamicChildAt, clampIndex, getRegionId, resolveRegionId } from '../utils';

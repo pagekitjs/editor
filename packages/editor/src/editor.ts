@@ -1,7 +1,7 @@
 import { createApp, h, provide, type App } from 'vue';
-import { Engine } from '@composely/core';
-import { EventBus } from '@composely/event-bus';
-import type { Block, BlockSchema, BlockStructure, Page } from '@composely/types';
+import { Engine } from '@pagekitjs/core';
+import { EventBus } from '@pagekitjs/event-bus';
+import type { Block, BlockSchema, BlockStructure, Page } from '@pagekitjs/types';
 
 import Editor from './components/Editor.vue';
 import { COMPOSE_EDITOR_SYMBOL } from './constants';
@@ -148,7 +148,7 @@ export class ComposeEditor {
       debounceMs,
       onUpdates: (updates) => {
         // Send updates to preview iframe
-        this.preview.sendMessage('composely.editor.updates', updates);
+        this.preview.sendMessage('pagekit.editor.updates', updates);
 
         // Emit event for plugins
         this.events.emit('updates', updates);

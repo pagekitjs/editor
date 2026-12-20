@@ -39,7 +39,7 @@ export default defineConfig({
 
   css: {
     postcss: {
-      plugins: [PrefixWrap('.__compose')],
+      plugins: [PrefixWrap('.__pagekit')],
     },
   },
 

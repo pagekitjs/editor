@@ -1,5 +1,5 @@
-import type { WindowMessenger } from '@composely/messenger';
-import type { WindowMessages } from '@composely/types';
+import type { WindowMessenger } from '@pagekitjs/messenger';
+import type { WindowMessages } from '@pagekitjs/types';
 
 export class ContextMenuHandler {
   private messenger: WindowMessenger<WindowMessages>;
@@ -9,7 +9,7 @@ export class ContextMenuHandler {
     this.messenger = messenger;
 
     // Listen for editor messages
-    this.messenger.listen('composely.context-menu.close', () => {
+    this.messenger.listen('pagekit.context-menu.close', () => {
       // Context menu is managed by the editor, nothing to do here
     });
 
@@ -64,7 +64,7 @@ export class ContextMenuHandler {
     e.stopPropagation();
 
     // Send context menu request to editor
-    this.messenger.send('composely.context-menu.request', {
+    this.messenger.send('pagekit.context-menu.request', {
       blockId,
       blockType: blockType || 'unknown',
       position: {

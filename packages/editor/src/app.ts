@@ -1,12 +1,15 @@
 import { ComposeEditor, type ComposeEditorOptions } from './editor';
 
-export { ComposeEditor };
+export { ComposeEditor, ComposeEditor as PagekitEditor };
+export type { ComposeEditorOptions, ComposeEditorOptions as PagekitEditorOptions };
 
-export interface CreateComposeEditorOptions extends ComposeEditorOptions {
+export interface CreatePagekitEditorOptions extends ComposeEditorOptions {
   el?: string | HTMLElement;
 }
 
-export function createComposeEditor(options: CreateComposeEditorOptions = {}): ComposeEditor {
+export type CreateComposeEditorOptions = CreatePagekitEditorOptions;
+
+export function createPagekitEditor(options: CreatePagekitEditorOptions = {}): ComposeEditor {
   const { el, ...editorOptions } = options;
 
   const editor = new ComposeEditor(editorOptions);
@@ -17,3 +20,5 @@ export function createComposeEditor(options: CreateComposeEditorOptions = {}): C
 
   return editor;
 }
+
+export const createComposeEditor = createPagekitEditor;

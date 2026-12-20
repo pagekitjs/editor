@@ -6,4 +6,5 @@ export interface PluginContext {
   editor: ComposeEditor;
 }
 
-export type ComposeEditorPlugin = (context: PluginContext) => void;
+export type PagekitEditorPlugin = (context: PluginContext) => void;
+export type ComposeEditorPlugin = PagekitEditorPlugin;

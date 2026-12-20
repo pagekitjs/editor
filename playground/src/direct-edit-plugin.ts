@@ -1,4 +1,4 @@
-import type { ComposeEditorPlugin } from '@composely/editor';
+import type { ComposeEditorPlugin } from '@pagekitjs/editor';
 
 /**
  * Example plugin demonstrating the Direct Edit and Context Menu features.

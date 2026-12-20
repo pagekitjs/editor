@@ -1,5 +1,5 @@
-import type { WindowMessenger } from '@composely/messenger';
-import type { Block, WindowMessages } from '@composely/types';
+import type { WindowMessenger } from '@pagekitjs/messenger';
+import type { Block, WindowMessages } from '@pagekitjs/types';
 import type { PreviewClientEvents } from './client';
 
 interface PreviewClientEventsEmitter {
@@ -30,12 +30,12 @@ export class Inspector {
     this.messenger = messenger;
     this.events = events;
 
-    this.messenger.listen('composely.inspector.enable', () => this.enable());
-    this.messenger.listen('composely.inspector.disable', () => this.disable());
-    this.messenger.listen('composely.inspector.overlay-button-enter', this.handleOverlayButtonEnter.bind(this));
-    this.messenger.listen('composely.inspector.overlay-button-leave', this.handleOverlayButtonLeave.bind(this));
-    this.messenger.listen('composely.editor.select-block', this.handleEditorSelectBlock.bind(this));
-    this.messenger.listen('composely.editor.deselect-block', this.handleEditorDeselectBlock.bind(this));
+    this.messenger.listen('pagekit.inspector.enable', () => this.enable());
+    this.messenger.listen('pagekit.inspector.disable', () => this.disable());
+    this.messenger.listen('pagekit.inspector.overlay-button-enter', this.handleOverlayButtonEnter.bind(this));
+    this.messenger.listen('pagekit.inspector.overlay-button-leave', this.handleOverlayButtonLeave.bind(this));
+    this.messenger.listen('pagekit.editor.select-block', this.handleEditorSelectBlock.bind(this));
+    this.messenger.listen('pagekit.editor.deselect-block', this.handleEditorDeselectBlock.bind(this));
 
     window.addEventListener('scroll', this.handleScroll.bind(this), { passive: true });
     window.addEventListener('resize', this.handleViewportResize.bind(this), { passive: true });
@@ -65,7 +65,7 @@ export class Inspector {
 
   enable() {
     this.active = true;
-    document.body.classList.add('composely-inspector-active');
+    document.body.classList.add('pagekit-inspector-active');
 
     // Re-track selected block if it exists
     if (this.currentSelectedBlock) {
@@ -75,7 +75,7 @@ export class Inspector {
 
   disable() {
     this.active = false;
-    document.body.classList.remove('composely-inspector-active');
+    document.body.classList.remove('pagekit-inspector-active');
     this.currentHoveredBlock = null;
     this.overlayButtonHovered = false;
 
@@ -100,7 +100,7 @@ export class Inspector {
     this.overlayButtonHovered = false;
 
     if (!this.currentHoveredBlock) {
-      this.messenger.send('composely.preview.block-leave');
+      this.messenger.send('pagekit.preview.block-leave');
     }
   }
 
@@ -207,12 +207,12 @@ export class Inspector {
     // Only clear overlay if button is not being hovered
     if (!this.overlayButtonHovered) {
       this.currentHoveredBlock = null;
-      this.messenger.send('composely.preview.block-leave');
+      this.messenger.send('pagekit.preview.block-leave');
     }
   }
 
   private handleGlobalClick(e: Event) {
-    this.messenger.send('composely.preview.click');
+    this.messenger.send('pagekit.preview.click');
 
     if (!this.active) {
       return;
@@ -284,7 +284,7 @@ export class Inspector {
   private sendHoveredBlockPosition() {
     const position = this.computeElementPositioning(this.currentHoveredBlock!);
 
-    this.messenger.send('composely.preview.block-hover', {
+    this.messenger.send('pagekit.preview.block-hover', {
       blockRect: position.rect,
       parentRect: position.parentRect,
       scrollTop: position.scrollTop,
@@ -300,7 +300,7 @@ export class Inspector {
     }
 
     const position = this.computeElementPositioning(this.currentSelectedBlock!);
-    this.messenger.send(updates ? 'composely.preview.update-selected-block' : 'composely.preview.block-select', {
+    this.messenger.send(updates ? 'pagekit.preview.update-selected-block' : 'pagekit.preview.block-select', {
       blockRect: position.rect,
       scrollTop: position.scrollTop,
       scrollLeft: position.scrollLeft,

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { Page } from '@composely/types';
+import type { Page } from '@pagekitjs/types';
 import { SetBlockPropertyCommand } from './../../src/commands/set-block-property';
 
 const testPage: Page = {

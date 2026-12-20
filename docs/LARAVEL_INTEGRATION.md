@@ -1,20 +1,20 @@
 # Laravel & SSR Integration Guide
 
-This guide walks through a production-grade pattern for integrating Composely Editor into a server-rendered backend such as **Laravel** (with **Blade**, **Livewire**, and **Alpine.js**).
+This guide walks through a production-grade pattern for integrating Pagekit Editor into a server-rendered backend such as **Laravel** (with **Blade**, **Livewire**, and **Alpine.js**).
 
 ## Architecture Overview
 
-In an SSR integration, Composely runs across two browser contexts that communicate over `window.postMessage`:
+In an SSR integration, Pagekit runs across two browser contexts that communicate over `window.postMessage`:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
 │  Admin / Editor Page (e.g. /admin/theme-editor)                        │
 │                                                                        │
 │  createComposeEditor()                                                 │
-│   ├── @composely/plugin-common-properties                              │
+│   ├── @pagekitjs/plugin-common-properties                              │
 │   └── Host Plugin                                                      │
 │        ├── UI Config (header actions, panels, modals, custom fields)   │
-│        ├── Page Data Handler  ◀── composely.preview.page-data          │
+│        ├── Page Data Handler  ◀── pagekit.preview.page-data          │
 │        ├── Update Persistence ──▶ POST /api/editor/updates (Laravel)   │
 │        │                      ◀── Rendered HTML response               │
 │        │                      ──▶ updates.effects (HTML/CSS/JS diff)   │
@@ -26,8 +26,8 @@ In an SSR integration, Composely runs across two browser contexts that communica
 │                                                                        │
 │  injected.ts                                                           │
 │   ├── <script id="page-data" type="application/json"> (from Blade)     │
-│   ├── PreviewClient (@composely/preview-client)                        │
-│   ├── RawHtmlRenderer (@composely/preview-client-html) + morphdom      │
+│   ├── PreviewClient (@pagekitjs/preview-client)                        │
+│   ├── RawHtmlRenderer (@pagekitjs/preview-client-html) + morphdom      │
 │   │    ├── Livewire snapshot merging (wire:id)                         │
 │   │    └── Alpine.js morphing (_x_dataStack)                           │
 │   ├── Instant Live-Update handler (data-live-update-*)                 │
@@ -63,10 +63,10 @@ Pass schemas, templates, translations, and initial state from Laravel into the e
 Then initialize the editor in your entry point (`resources/assets/compose/index.ts`):
 
 ```typescript
-import { createComposeEditor } from '@composely/editor';
-import CommonPropertiesPlugin from '@composely/plugin-common-properties';
-import type { Block, BlockSchema } from '@composely/types';
-import HostPlugin from './composely/plugin';
+import { createComposeEditor } from '@pagekitjs/editor';
+import CommonPropertiesPlugin from '@pagekitjs/plugin-common-properties';
+import type { Block, BlockSchema } from '@pagekitjs/types';
+import HostPlugin from './pagekit/plugin';
 import { createState } from './state';
 
 const { blockSchemas } = window.editorConfig;
@@ -87,7 +87,7 @@ const editor = createComposeEditor({
       { id: 'desktop', label: 'Desktop', width: 1280, icon: 'desktop' },
     ],
   },
-  i18n: window.editorConfig.messages?.composely,
+  i18n: window.editorConfig.messages?.pagekit,
   plugins: [CommonPropertiesPlugin, HostPlugin(window.editorConfig)],
   blockLabelFunction(block: Block, schema?: BlockSchema) {
     const textProp = schema?.properties.find((s) => s.type === 'text');
@@ -106,7 +106,7 @@ const editor = createComposeEditor({
 });
 
 // Optionally expose globally for theme/plugin extensions
-window.composelyEditor = editor;
+window.pagekitEditor = editor;
 ```
 
 ---
@@ -116,19 +116,19 @@ window.composelyEditor = editor;
 Keep your integration modular by splitting your plugin into focused modules:
 
 ```typescript
-// resources/assets/compose/composely/plugin.ts
-import type { ComposeEditorPlugin } from '@composely/editor';
+// resources/assets/compose/pagekit/plugin.ts
+import type { ComposeEditorPlugin } from '@pagekitjs/editor';
 import { useState } from '../state';
 import { configureUI } from './config/ui';
 import { setupPageDataHandler } from './handlers/pageData';
 import { setupUpdatePersistence } from './features/updatePersistence';
 import { setupUrlState } from './features/urlState';
 
-export const COMPOSELY_EDITOR = Symbol('COMPOSELY_EDITOR');
+export const PAGEKIT_EDITOR = Symbol('PAGEKIT_EDITOR');
 
 export default function createHostPlugin(editorConfig: ThemeEditorConfig): ComposeEditorPlugin {
   return ({ vueApp, editor }) => {
-    vueApp.provide(COMPOSELY_EDITOR, editor);
+    vueApp.provide(PAGEKIT_EDITOR, editor);
 
     const { state } = useState();
 
@@ -145,11 +145,11 @@ Custom Vue components inside your panels or property fields can then access the 
 ```typescript
 // resources/assets/compose/composables/useComposeEditor.ts
 import { inject } from 'vue';
-import type { PluginContext } from '@composely/editor';
-import { COMPOSELY_EDITOR } from '../composely/plugin';
+import type { PluginContext } from '@pagekitjs/editor';
+import { PAGEKIT_EDITOR } from '../pagekit/plugin';
 
 export function useComposeEditor() {
-  return inject<PluginContext['editor']>(COMPOSELY_EDITOR)!;
+  return inject<PluginContext['editor']>(PAGEKIT_EDITOR)!;
 }
 ```
 
@@ -173,15 +173,15 @@ When your Laravel preview route renders in design mode (e.g., `?_designMode=my-t
 @endif
 ```
 
-`PreviewClient` automatically parses `#page-data` on `window.load`, seeds its local block cache, and sends `composely.preview.page-data` to the parent editor. Handle it in the host plugin:
+`PreviewClient` automatically parses `#page-data` on `window.load`, seeds its local block cache, and sends `pagekit.preview.page-data` to the parent editor. Handle it in the host plugin:
 
 ```typescript
-// resources/assets/compose/composely/handlers/pageData.ts
-import type { ComposeEditor } from '@composely/editor';
+// resources/assets/compose/pagekit/handlers/pageData.ts
+import type { ComposeEditor } from '@pagekitjs/editor';
 
 export function setupPageDataHandler(editor: ComposeEditor, state: State) {
   editor.preview.onReady(() => {
-    editor.preview.onMessage('composely.preview.page-data', ({ pageData }: any) => {
+    editor.preview.onMessage('pagekit.preview.page-data', ({ pageData }: any) => {
       // Hydrate the engine (clears history when navigating to a new page)
       editor.engine.setPage(pageData.content);
 
@@ -217,10 +217,10 @@ When the user edits blocks, `ComposeEditor` emits `updates` (`UpdatesEvent`). In
 5. Send `updates.effects` to the preview iframe so `RawHtmlRenderer` morphs only the changed blocks.
 
 ```typescript
-// resources/assets/compose/composely/features/updatePersistence.ts
-import type { ComposeEditor } from '@composely/editor';
-import type { EngineEvents } from '@composely/core';
-import type { UpdatesEvent } from '@composely/types';
+// resources/assets/compose/pagekit/features/updatePersistence.ts
+import type { ComposeEditor } from '@pagekitjs/editor';
+import type { EngineEvents } from '@pagekitjs/core';
+import type { UpdatesEvent } from '@pagekitjs/types';
 
 export function mergeUpdates(updates: UpdatesEvent[]): UpdatesEvent {
   const merged: UpdatesEvent = {
@@ -402,9 +402,9 @@ Inside the preview iframe, combine `PreviewClient`, `RawHtmlRenderer`, and a cus
 
 ```typescript
 // resources/assets/compose/injected.ts
-import { PreviewClient } from '@composely/preview-client';
-import RawHtmlRenderer from '@composely/preview-client-html';
-import type { Block } from '@composely/types';
+import { PreviewClient } from '@pagekitjs/preview-client';
+import RawHtmlRenderer from '@pagekitjs/preview-client-html';
+import type { Block } from '@pagekitjs/types';
 import morphdom from 'morphdom';
 
 const previewClient = new PreviewClient();
@@ -573,8 +573,8 @@ previewClient.on('block.remove.after', (data) => {
 Keep the browser URL in sync with the active template and selected block so refreshing the editor restores the user's exact context:
 
 ```typescript
-// resources/assets/compose/composely/features/urlState.ts
-import type { ComposeEditor } from '@composely/editor';
+// resources/assets/compose/pagekit/features/urlState.ts
+import type { ComposeEditor } from '@pagekitjs/editor';
 
 export function setupUrlState(editor: ComposeEditor, state: State, editorConfig: ThemeEditorConfig) {
   editor.events.on('ui:block:select', ({ blockId }: { blockId: string }) => {

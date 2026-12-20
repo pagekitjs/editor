@@ -1,4 +1,4 @@
-import type { DirectEditableProperty, DirectEditConfig } from '@composely/types';
+import type { DirectEditableProperty, DirectEditConfig } from '@pagekitjs/types';
 import type { ComposeEditor } from '../editor';
 import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 

@@ -43,7 +43,7 @@ export default defineConfig({
 
   css: {
     postcss: {
-      plugins: [PrefixWrap('.__compose')],
+      plugins: [PrefixWrap('.__pagekit')],
     },
   },
 
@@ -53,7 +53,7 @@ export default defineConfig({
         index: 'src/index.ts',
         ui: 'src/ui.ts',
       },
-      name: 'ComposeEditor',
+      name: 'PagekitEditor',
       formats: ['es'],
     },
     rollupOptions: {

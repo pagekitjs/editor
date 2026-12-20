@@ -1,6 +1,6 @@
 import { beforeEach, describe, it, expect } from 'vitest';
 import { Engine } from '../src/engine';
-import type { BlockSchema } from '@composely/types';
+import type { BlockSchema } from '@pagekitjs/types';
 
 // Test block schemas
 const testSchemas: BlockSchema[] = [

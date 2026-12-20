@@ -25,7 +25,7 @@ export default defineConfig(({ mode }) => {
         fileName: () => (isCdnBuild ? 'html.cdn.js' : 'index.js'),
       },
       rollupOptions: {
-        external: isCdnBuild ? [] : ['@composely/preview-client', 'morphdom'],
+        external: isCdnBuild ? [] : ['@pagekitjs/preview-client', 'morphdom'],
         output: {
           inlineDynamicImports: isCdnBuild,
         },
