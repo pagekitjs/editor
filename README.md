@@ -152,6 +152,12 @@ const editor = createComposeEditor({
 });
 ```
 
+## 📚 Documentation
+
+- [Advanced Usage Guide](docs/ADVANCED_USAGE.md) — Schema rules (`accepts`/`rejects`/`private`), atomic/bulk operations (`batch`, `replacePage`, `replaceRegion`, `patchBlocks`), plugin extension points, and preview rendering.
+- [Laravel & SSR Integration Guide](docs/LARAVEL_INTEGRATION.md) — End-to-end integration with Laravel, Blade, Livewire, Alpine.js, debounced HTML effects, and live property updates.
+- [Real-Time Preview Editing](docs/REAL_TIME_EDITING.md) — Direct inline editing and context menus.
+
 ## 🔌 Official Plugins
 
 - **@composely/plugin-common-properties** - Common property field types (text, color, range, etc.)
