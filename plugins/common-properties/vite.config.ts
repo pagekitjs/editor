@@ -12,10 +12,11 @@ import PrefixWrap from 'postcss-prefixwrap';
 export default defineConfig({
   plugins: [
     dts({
-      outDir: 'dist',
+      processor: 'ts',
+      outDirs: 'dist',
       entryRoot: 'src',
       include: ['src/**/*'],
-      rollupTypes: false,
+      bundleTypes: false,
       insertTypesEntry: true,
     }),
     vue(),

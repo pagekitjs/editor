@@ -19,7 +19,7 @@ const value = defineModel<string>();
 
     <Field.Textarea
       v-model="value"
-      class="w-full px-3 py-2 border border-neutral-700 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent resize-vertical"
+      class="w-full px-3 py-2 border text-gray-100 border-neutral-700 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent resize-vertical"
       :rows="field.rows || 3"
       :placeholder="field.placeholder"
     />

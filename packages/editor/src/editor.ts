@@ -1,7 +1,7 @@
 import { createApp, h, provide, type App } from 'vue';
 import { Engine } from '@composely/core';
 import { EventBus } from '@composely/event-bus';
-import type { Block, BlockSchema, Page } from '@composely/types';
+import type { Block, BlockSchema, BlockStructure, Page } from '@composely/types';
 
 import Editor from './components/Editor.vue';
 import { COMPOSE_EDITOR_SYMBOL } from './constants';
@@ -95,6 +95,18 @@ export class ComposeEditor {
     return this.engine.setBlockProperty(blockId, propertyKey, propertyValue);
   }
 
+  replacePage(newPage: Page): void {
+    return this.engine.replacePage(newPage);
+  }
+
+  replaceRegion(regionId: string, structures: BlockStructure[]): void {
+    return this.engine.replaceRegion(regionId, structures);
+  }
+
+  batch<T>(callback: () => T): T {
+    return this.engine.batch(callback);
+  }
+
   private setup() {
     registerDefaultHeaderActions(this.ui);
     registerDefaultKeyboardShortcuts(this.ui);
@@ -105,7 +117,24 @@ export class ComposeEditor {
         provide(COMPOSE_EDITOR_SYMBOL, this);
 
         const stopWatching = this.setupEngineWatcher(this.previewUpdateDelay ?? 150);
-        onBeforeUnmount(stopWatching);
+        const stopRemoveListener = this.engine.on('block:remove', ({ blockId }) => {
+          if (this.ui.state.selectedBlockId === blockId) {
+            this.ui.clearSelectedBlock();
+          }
+        });
+
+        const stopPatchListener = this.engine.on('blocks:patch', ({ removed }) => {
+          const selectedBlockId = this.ui.state.selectedBlockId;
+          if (selectedBlockId && removed.includes(selectedBlockId)) {
+            this.ui.clearSelectedBlock();
+          }
+        });
+
+        onBeforeUnmount(() => {
+          stopWatching();
+          stopRemoveListener();
+          stopPatchListener();
+        });
 
         return () => h(Editor);
       },
@@ -117,8 +146,6 @@ export class ComposeEditor {
   private setupEngineWatcher(debounceMs: number) {
     return watchEngineUpdates(this.engine, {
       debounceMs,
-      // Enable immediate mode when direct editing is active for real-time updates
-      isImmediateMode: () => this.directEdit.isImmediateMode(),
       onUpdates: (updates) => {
         // Send updates to preview iframe
         this.preview.sendMessage('composely.editor.updates', updates);

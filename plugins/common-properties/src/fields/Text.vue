@@ -19,7 +19,7 @@ const value = defineModel<string>();
 
     <Field.Input
       v-model="value"
-      class="w-full h-9 px-2 border border-neutral-700 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+      class="w-full h-9 px-2 border text-gray-100 border-neutral-700 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
       :placeholder="field.placeholder"
     />
   </Field.Root>

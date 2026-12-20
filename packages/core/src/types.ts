@@ -1,4 +1,4 @@
-import type { Block, BlockSchema, Page } from '@composely/types';
+import type { Block, BlockSchema, Page, Region } from '@composely/types';
 import type { BlocksManager } from './blocks-manager';
 
 export interface EngineConfig {
@@ -15,6 +15,14 @@ export interface Command {
 // Event system types
 export interface EngineEvents {
   'page:set': { previousPage?: Page; newPage: Page };
+  'page:replace': { previousPage: Page; newPage: Page };
+  'region:replace': {
+    regionId: string;
+    previousRegion: Region;
+    newRegion: Region;
+    removedBlocks: Record<string, Block>;
+    newBlocks: Record<string, Block>;
+  };
   'block:insert': { blockId: string; block: Block; parentId?: string; index?: number; regionId?: string };
   'block:remove': { blockId: string; block: Block; parentId?: string; regionId?: string };
   'block:toggle': { blockId: string; disabled: boolean; oldValue?: boolean };
@@ -37,6 +45,7 @@ export interface EngineEvents {
     index?: number;
     regionId?: string;
   };
+  'blocks:patch': { blocks: Record<string, Block>; removed: string[]; previousPage: Page; newPage: Page };
   undo: { command: any };
   redo: { command: any };
 }

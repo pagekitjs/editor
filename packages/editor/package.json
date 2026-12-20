@@ -1,6 +1,6 @@
 {
   "name": "@composely/editor",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "Vue.js-based editor UI components for compose blocks engine",
   "keywords": [
     "compose",
@@ -37,7 +37,8 @@
   ],
   "scripts": {
     "dev": "tsc && vite build --watch",
-    "build": "tsc && vite build"
+    "build": "tsc && vite build",
+    "test": "vitest run"
   },
   "dependencies": {
     "@composely/core": "workspace:*",
@@ -54,13 +55,14 @@
     "@vitejs/plugin-vue": "^6.0.0",
     "postcss-prefixwrap": "^1.56.2",
     "tailwindcss": "^4.1.11",
-    "typescript": "~5.8.3",
-    "unplugin-auto-import": "^19.3.0",
-    "unplugin-icons": "^22.1.0",
-    "unplugin-vue-components": "^28.8.0",
-    "vite": "^7.0.0",
-    "vite-plugin-css-injected-by-js": "^3.5.2",
-    "vite-plugin-dts": "^4.5.4"
+    "typescript": "~7.1.2",
+    "unplugin-auto-import": "^21.1.0",
+    "unplugin-icons": "^24.0.1",
+    "unplugin-vue-components": "^32.1.0",
+    "vite": "^8.4.4",
+    "vite-plugin-css-injected-by-js": "^5.0.3",
+    "vite-plugin-dts": "^5.0.0",
+    "vitest": "^5.1.2"
   },
   "repository": {
     "type": "git",

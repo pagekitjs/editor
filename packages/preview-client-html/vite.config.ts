@@ -8,10 +8,11 @@ export default defineConfig(({ mode }) => {
     plugins: [
       !isCdnBuild &&
         dts({
-          outDir: 'dist',
+          processor: 'ts',
+          outDirs: 'dist',
           entryRoot: 'src',
           include: ['src/**/*'],
-          rollupTypes: false,
+          bundleTypes: false,
           insertTypesEntry: true,
         }),
     ].filter(Boolean),

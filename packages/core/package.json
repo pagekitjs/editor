@@ -1,6 +1,6 @@
 {
   "name": "@composely/core",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Framework-agnostic block editor engine for Compose",
   "keywords": [
     "compose",
@@ -26,14 +26,14 @@
     "src"
   ],
   "scripts": {
-    "test": "vitest"
+    "test": "vitest run"
   },
   "dependencies": {
     "@composely/event-bus": "workspace:*",
     "@composely/types": "workspace:*"
   },
   "devDependencies": {
-    "vitest": "^3.2.4",
+    "vitest": "^5.1.2",
     "vue": "^3.0.0"
   },
   "peerDependencies": {

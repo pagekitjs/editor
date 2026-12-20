@@ -6,7 +6,7 @@ export default defineConfig({
     dts({
       include: ['src/**/*.ts'],
       insertTypesEntry: true,
-      rollupTypes: true,
+      bundleTypes: true,
     }),
   ],
   build: {

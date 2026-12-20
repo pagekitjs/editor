@@ -166,5 +166,21 @@ describe('Engine', () => {
       engine.redo();
       expect(engine.getPage().blocks['block-1'].properties.text).toBe('Changed');
     });
+
+    it('should keep setPage non-undoable', () => {
+      engine.setBlockProperty('block-1', 'text', 'Changed');
+      expect(engine.canUndo()).toBe(true);
+
+      engine.setPage({
+        blocks: {
+          'new-block': { id: 'new-block', type: 'text', properties: { value: 'New' }, children: [] },
+        },
+        regions: [{ name: 'main', blocks: ['new-block'] }],
+      });
+
+      expect(engine.canUndo()).toBe(false);
+      expect(engine.undo()).toBe(false);
+      expect(engine.getPage().blocks['new-block']).toBeDefined();
+    });
   });
 });

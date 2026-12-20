@@ -1,7 +1,6 @@
 import type { Block, BlockSchema, Page } from '@composely/types';
-import { getRegionId } from '../utils';
+import { generateId, getRegionId, resolveInsertTarget } from '../utils';
 import type { Command, EngineEmitFn } from '../types';
-import { generateId } from '../utils';
 
 export interface InsertBlockOptions {
   blockType: string;
@@ -14,7 +13,7 @@ export interface InsertBlockOptions {
 }
 
 export class InsertBlockCommand implements Command {
-  private page: Page;
+  private getPage: () => Page;
   private blockType: string;
   private parentId?: string;
   private regionId?: string;
@@ -24,10 +23,11 @@ export class InsertBlockCommand implements Command {
   private blockSchema?: BlockSchema;
   private insertedBlock?: Block;
   private actualIndex?: number;
+  private resolvedRegionId?: string;
   private emit: EngineEmitFn;
 
-  constructor(page: Page, options: InsertBlockOptions) {
-    this.page = page;
+  constructor(getPage: () => Page, options: InsertBlockOptions) {
+    this.getPage = getPage;
     this.blockType = options.blockType;
     this.parentId = options.parentId;
     this.regionId = options.regionId;
@@ -40,6 +40,10 @@ export class InsertBlockCommand implements Command {
   }
 
   apply(): void {
+    const page = this.getPage();
+    const target = resolveInsertTarget(page, this.parentId, this.regionId, this.index);
+    this.resolvedRegionId = target.kind === 'region' ? target.regionId : undefined;
+
     const blockName = this.blockSchema?.meta?.name || this.blockType;
 
     this.insertedBlock = {
@@ -48,44 +52,18 @@ export class InsertBlockCommand implements Command {
       name: blockName,
       properties: this.properties,
       children: [],
-      parentId: undefined, // Will be set if inserting as child
+      parentId: undefined,
     };
 
-    this.page.blocks[this.blockId] = this.insertedBlock;
+    page.blocks[this.blockId] = this.insertedBlock;
+    this.actualIndex = target.index;
 
-    if (this.parentId) {
-      const parent = this.page.blocks[this.parentId];
-
-      if (!parent) {
-        throw new Error(`Parent block not found: ${this.parentId}`);
-      }
-
-      this.insertedBlock.parentId = parent.id;
-
-      if (this.index !== undefined && this.index >= 0 && this.index <= parent.children.length) {
-        parent.children.splice(this.index, 0, this.blockId);
-        this.actualIndex = this.index;
-      } else {
-        parent.children.push(this.blockId);
-        this.actualIndex = parent.children.length - 1;
-      }
+    if (target.kind === 'parent') {
+      this.insertedBlock.parentId = target.parent.id;
+      target.parent.children.splice(target.index, 0, this.blockId);
     } else {
-      // Insert as top-level block (to the specified region)
-      const targetRegionId = this.regionId || getRegionId(this.page.regions[0]);
-      let targetRegion = this.page.regions.find((r) => getRegionId(r) === targetRegionId);
-
-      if (!targetRegion) {
-        targetRegion = { id: targetRegionId, name: targetRegionId, blocks: [] };
-        this.page.regions.push(targetRegion);
-      }
-
-      if (this.index !== undefined && this.index >= 0 && this.index <= targetRegion.blocks.length) {
-        targetRegion.blocks.splice(this.index, 0, this.blockId);
-        this.actualIndex = this.index;
-      } else {
-        targetRegion.blocks.push(this.blockId);
-        this.actualIndex = targetRegion.blocks.length - 1;
-      }
+      const region = page.regions.find((r) => getRegionId(r) === target.regionId)!;
+      region.blocks.splice(target.index, 0, this.blockId);
     }
 
     this.emit('block:insert', {
@@ -93,7 +71,7 @@ export class InsertBlockCommand implements Command {
       block: this.insertedBlock,
       parentId: this.parentId,
       index: this.actualIndex,
-      regionId: this.regionId || getRegionId(this.page.regions[0]),
+      regionId: this.regionId || getRegionId(page.regions[0]),
     });
   }
 
@@ -102,19 +80,21 @@ export class InsertBlockCommand implements Command {
       return;
     }
 
-    delete this.page.blocks[this.blockId];
+    const page = this.getPage();
+
+    delete page.blocks[this.blockId];
 
     if (this.parentId) {
-      const parent = this.page.blocks[this.parentId];
-      if (parent && this.actualIndex !== undefined) {
-        parent.children.splice(this.actualIndex, 1);
+      const parent = page.blocks[this.parentId];
+      const index = parent ? parent.children.indexOf(this.blockId) : -1;
+      if (parent && index !== -1) {
+        parent.children.splice(index, 1);
       }
-    } else {
-      const targetRegionId = this.regionId || getRegionId(this.page.regions[0]);
-      const targetRegion = this.page.regions.find((r) => getRegionId(r) === targetRegionId);
-
-      if (targetRegion && this.actualIndex !== undefined) {
-        targetRegion.blocks.splice(this.actualIndex, 1);
+    } else if (this.resolvedRegionId) {
+      const targetRegion = page.regions.find((r) => getRegionId(r) === this.resolvedRegionId);
+      const index = targetRegion ? targetRegion.blocks.indexOf(this.blockId) : -1;
+      if (targetRegion && index !== -1) {
+        targetRegion.blocks.splice(index, 1);
       }
     }
 
@@ -122,6 +102,7 @@ export class InsertBlockCommand implements Command {
       blockId: this.blockId,
       block: this.insertedBlock,
       parentId: this.parentId,
+      regionId: this.resolvedRegionId,
     });
   }
 

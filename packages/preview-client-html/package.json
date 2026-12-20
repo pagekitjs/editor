@@ -1,6 +1,6 @@
 {
   "name": "@composely/preview-client-html",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "HTML preview client for static block rendering in Compose",
   "keywords": [
     "compose",
@@ -33,7 +33,8 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc && vite build && vite build --mode cdn"
+    "build": "tsc && vite build && vite build --mode cdn",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@composely/preview-client": "workspace:*",
@@ -41,9 +42,9 @@
     "morphdom": "^2.7.5",
     "jsdom": "^25.0.1",
     "typescript": "~5.8.3",
-    "vite": "^7.0.0",
-    "vite-plugin-dts": "^4.5.4",
-    "vitest": "^3.2.4"
+    "vite": "^8.4.4",
+    "vite-plugin-dts": "^5.1.2",
+    "vitest": "^5.1.2"
   },
   "repository": {
     "type": "git",

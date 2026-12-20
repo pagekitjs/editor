@@ -4,15 +4,7 @@ export interface BlockProperties {
 }
 
 export type VisibilityOperator =
-  | 'equals'
-  | 'not_equals'
-  | 'in'
-  | 'not_in'
-  | 'contains'
-  | 'greater_than'
-  | 'less_than'
-  | 'truthy'
-  | 'falsy';
+  'equals' | 'not_equals' | 'in' | 'not_in' | 'contains' | 'greater_than' | 'less_than' | 'truthy' | 'falsy';
 
 export interface VisibilityCondition {
   field: string;
@@ -45,6 +37,7 @@ export interface Block {
   ghost?: boolean; // Block exists in data but is not rendered in preview (data holder only)
   parentId?: string; // ID of parent block (undefined for top-level blocks)
   children: string[]; // Ordered array of child block IDs
+  [key: string]: any; // Additional host-defined data, preserved through copy, paste and presets
 }
 
 export interface PropertyField {
@@ -78,6 +71,7 @@ export interface BlockSchema {
   type: string;
   properties: PropertyField[];
   accepts?: string[];
+  rejects?: string[]; // Patterns removed from what accepts allows. Has no effect without accepts. Applies to private blocks too.
   presets?: BlockPreset[];
   private?: boolean; // Private blocks can only be children if explicitly listed in parent's accepts array
   meta?: Record<string, any>; // UI-specific metadata for editors
@@ -100,6 +94,13 @@ export interface MoveInstruction {
   toIndex: number;
 }
 
+export interface BlockPosition {
+  parentId?: string;
+  regionId?: string;
+  afterId?: string;
+  beforeId?: string;
+}
+
 export interface UpdatesEvent {
   blocks: Record<string, Block>;
   regions: Region[];
@@ -108,9 +109,9 @@ export interface UpdatesEvent {
     updated: string[];
     removed: string[];
     moved: Record<string, MoveInstruction>;
+    positions?: Record<string, BlockPosition>;
   };
 }
-
 // Direct Edit Types
 export interface DirectEditConfig {
   selector?: string; // CSS selector within block (default: element itself)

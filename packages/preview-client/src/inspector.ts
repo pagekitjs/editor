@@ -1,28 +1,34 @@
 import type { WindowMessenger } from '@composely/messenger';
-import type { WindowMessages } from '@composely/types';
-import { DirectEditHandler } from './direct-edit-handler';
-import { ContextMenuHandler } from './context-menu-handler';
+import type { Block, WindowMessages } from '@composely/types';
+import type { PreviewClientEvents } from './client';
+
+interface PreviewClientEventsEmitter {
+  emit<K extends keyof PreviewClientEvents>(
+    event: K,
+    ...args: PreviewClientEvents[K] extends void ? [] : [PreviewClientEvents[K]]
+  ): void;
+  getBlock(blockId: string): Block | undefined;
+}
 
 export class Inspector {
   private active = true;
   private messenger: WindowMessenger<WindowMessages>;
+  private events: PreviewClientEventsEmitter;
   private currentHoveredBlock: HTMLElement | null = null;
   private currentSelectedBlock: HTMLElement | null = null;
   private overlayButtonHovered = false;
 
   private resizeObserver: ResizeObserver | null = null;
   private mutationObserver: MutationObserver | null = null;
+  private transitionCleanupFunctions: (() => void)[] = [];
+  private pendingViewportResizeFrame: number | null = null;
 
-  // Sub-handlers for direct edit and context menu
-  public readonly directEditHandler: DirectEditHandler;
-  public readonly contextMenuHandler: ContextMenuHandler;
-
-  constructor(messenger: WindowMessenger<WindowMessages>) {
+  constructor(
+    messenger: WindowMessenger<WindowMessages>,
+    events: PreviewClientEventsEmitter = { emit: () => {}, getBlock: () => undefined }
+  ) {
     this.messenger = messenger;
-
-    // Initialize sub-handlers
-    this.directEditHandler = new DirectEditHandler(messenger);
-    this.contextMenuHandler = new ContextMenuHandler(messenger);
+    this.events = events;
 
     this.messenger.listen('composely.inspector.enable', () => this.enable());
     this.messenger.listen('composely.inspector.disable', () => this.disable());
@@ -32,6 +38,7 @@ export class Inspector {
     this.messenger.listen('composely.editor.deselect-block', this.handleEditorDeselectBlock.bind(this));
 
     window.addEventListener('scroll', this.handleScroll.bind(this), { passive: true });
+    window.addEventListener('resize', this.handleViewportResize.bind(this), { passive: true });
     this.setupGlobalEventListeners();
   }
 
@@ -60,10 +67,6 @@ export class Inspector {
     this.active = true;
     document.body.classList.add('composely-inspector-active');
 
-    // Enable sub-handlers
-    this.directEditHandler.enable();
-    this.contextMenuHandler.enable();
-
     // Re-track selected block if it exists
     if (this.currentSelectedBlock) {
       this.trackSelectedBlock();
@@ -76,10 +79,6 @@ export class Inspector {
     this.currentHoveredBlock = null;
     this.overlayButtonHovered = false;
 
-    // Disable sub-handlers
-    this.directEditHandler.disable();
-    this.contextMenuHandler.disable();
-
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
       this.resizeObserver = null;
@@ -89,6 +88,8 @@ export class Inspector {
       this.mutationObserver.disconnect();
       this.mutationObserver = null;
     }
+
+    this.clearTransitionListeners();
   }
 
   private handleOverlayButtonEnter() {
@@ -107,7 +108,7 @@ export class Inspector {
     const element = document.querySelector(`[data-block="${data.blockId}"]`) as HTMLElement;
 
     if (element) {
-      this.currentSelectedBlock = element;
+      this.setSelectedBlock(element);
       this.sendSelectedBlockPosition();
       this.trackSelectedBlock();
       element.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
@@ -115,6 +116,7 @@ export class Inspector {
   }
 
   private handleEditorDeselectBlock() {
+    const selectedBlock = this.currentSelectedBlock;
     this.currentSelectedBlock = null;
 
     if (this.resizeObserver) {
@@ -126,9 +128,37 @@ export class Inspector {
       this.mutationObserver.disconnect();
       this.mutationObserver = null;
     }
+
+    this.clearTransitionListeners();
+
+    if (selectedBlock?.dataset.block) {
+      this.emitBlockDeselect(selectedBlock.dataset.block, selectedBlock);
+    }
   }
 
   private handleScroll() {
+    this.refreshTrackedBlockPositions();
+  }
+
+  /**
+   * The iframe viewport resizes whenever the editor layout changes around it
+   * (e.g. the configuration panel opening). A block can move without its own
+   * box changing size, which the ResizeObserver would not catch, so re-measure
+   * on the next frame. Resize events arrive once per frame during layout
+   * transitions, so coalesce them into a single pending frame.
+   */
+  private handleViewportResize() {
+    if (!this.active || this.pendingViewportResizeFrame !== null) {
+      return;
+    }
+
+    this.pendingViewportResizeFrame = requestAnimationFrame(() => {
+      this.pendingViewportResizeFrame = null;
+      this.refreshTrackedBlockPositions();
+    });
+  }
+
+  private refreshTrackedBlockPositions() {
     if (!this.active) {
       return;
     }
@@ -188,11 +218,6 @@ export class Inspector {
       return;
     }
 
-    // Don't intercept clicks if direct editing is active
-    if (this.directEditHandler.isEditing()) {
-      return;
-    }
-
     const blockElement = (e.target as Element).closest('[data-block]') as HTMLElement;
     if (!blockElement) {
       return;
@@ -209,10 +234,51 @@ export class Inspector {
       e.preventDefault();
       e.stopImmediatePropagation();
 
-      this.currentSelectedBlock = blockElement;
+      this.setSelectedBlock(blockElement);
       this.sendSelectedBlockPosition();
       this.trackSelectedBlock();
     }
+  }
+
+  private setSelectedBlock(element: HTMLElement): void {
+    const previousBlock = this.currentSelectedBlock;
+
+    if (previousBlock === element) {
+      return;
+    }
+
+    if (previousBlock?.dataset.block) {
+      this.emitBlockDeselect(previousBlock.dataset.block, previousBlock);
+    }
+
+    this.currentSelectedBlock = element;
+
+    if (element.dataset.block) {
+      this.emitBlockSelect(element.dataset.block, element);
+    }
+  }
+
+  private createBlockEventPayload(blockId: string, element: HTMLElement) {
+    const block = this.events.getBlock(blockId);
+
+    return {
+      blockId,
+      ...(block
+        ? {
+            block,
+            blockType: block.type,
+          }
+        : {}),
+      element,
+    };
+  }
+
+  private emitBlockSelect(blockId: string, element: HTMLElement): void {
+    this.events.emit('block.select', this.createBlockEventPayload(blockId, element));
+  }
+
+  private emitBlockDeselect(blockId: string, element: HTMLElement): void {
+    this.events.emit('block.deselect', this.createBlockEventPayload(blockId, element));
   }
 
   private sendHoveredBlockPosition() {
@@ -257,6 +323,8 @@ export class Inspector {
       this.mutationObserver = null;
     }
 
+    this.clearTransitionListeners();
+
     this.resizeObserver = new ResizeObserver(() => {
       if (this.active && this.currentSelectedBlock) {
         this.sendSelectedBlockPosition(true);
@@ -288,6 +356,57 @@ export class Inspector {
       }
 
       parent = parent.parentElement;
+    }
+
+    this.trackSelectedBlockTransitions();
+  }
+
+  private clearTransitionListeners(): void {
+    this.transitionCleanupFunctions.forEach((cleanup) => cleanup());
+    this.transitionCleanupFunctions = [];
+  }
+
+  private trackSelectedBlockTransitions(): void {
+    if (!this.currentSelectedBlock) {
+      return;
+    }
+
+    const updatePosition = () => {
+      if (!this.active || !this.currentSelectedBlock?.isConnected) {
+        return;
+      }
+
+      requestAnimationFrame(() => {
+        if (this.active && this.currentSelectedBlock?.isConnected) {
+          this.sendSelectedBlockPosition(true);
+        }
+      });
+    };
+
+    let element: HTMLElement | null = this.currentSelectedBlock;
+    while (element) {
+      const trackedElement: HTMLElement = element;
+      const handleTransitionComplete = (event: Event) => {
+        if (event.target !== trackedElement) {
+          return;
+        }
+
+        updatePosition();
+      };
+
+      trackedElement.addEventListener('transitionend', handleTransitionComplete);
+      trackedElement.addEventListener('transitioncancel', handleTransitionComplete);
+
+      this.transitionCleanupFunctions.push(() => {
+        trackedElement.removeEventListener('transitionend', handleTransitionComplete);
+        trackedElement.removeEventListener('transitioncancel', handleTransitionComplete);
+      });
+
+      if (trackedElement === document.body) {
+        break;
+      }
+
+      element = trackedElement.parentElement;
     }
   }
 

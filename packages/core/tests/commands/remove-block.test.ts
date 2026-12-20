@@ -41,7 +41,13 @@ describe('RemoveBlockCommand', () => {
 
   describe('Basic Removal', () => {
     it('should remove top-level block from region', () => {
-      const command = new RemoveBlockCommand(page, {
+      page.regions[0] = {
+        id: 'main',
+        name: 'Main Content',
+        blocks: ['block-1', 'block-2'],
+      };
+
+      const command = new RemoveBlockCommand(() => page, {
         blockId: 'block-1',
         emit: mockEmit,
       });
@@ -58,10 +64,12 @@ describe('RemoveBlockCommand', () => {
       expect(emittedEvents).toHaveLength(1);
       expect(emittedEvents[0].event).toBe('block:remove');
       expect(emittedEvents[0].data.blockId).toBe('block-1');
+      expect(emittedEvents[0].data.parentId).toBeUndefined();
+      expect(emittedEvents[0].data.regionId).toBe('main');
     });
 
     it('should remove child block from parent', () => {
-      const command = new RemoveBlockCommand(page, {
+      const command = new RemoveBlockCommand(() => page, {
         blockId: 'block-2-1',
         emit: mockEmit,
       });
@@ -74,12 +82,36 @@ describe('RemoveBlockCommand', () => {
       expect(parentBlock.children).toHaveLength(initialChildCount - 1);
       expect(parentBlock.children).not.toContain('block-2-1');
       expect(page.blocks['block-2-1']).toBeUndefined();
+      expect(emittedEvents[0].data.parentId).toBe('block-2');
+      expect(emittedEvents[0].data.regionId).toBeUndefined();
+    });
+
+    it('should remove descendants of the removed block', () => {
+      page.blocks['block-2-1-1'] = {
+        id: 'block-2-1-1',
+        type: 'text',
+        properties: { value: 'Deeply nested text' },
+        parentId: 'block-2-1',
+        children: [],
+      };
+      page.blocks['block-2-1'].children = ['block-2-1-1'];
+
+      const command = new RemoveBlockCommand(() => page, {
+        blockId: 'block-2',
+        emit: mockEmit,
+      });
+
+      command.apply();
+
+      expect(Object.keys(page.blocks)).toEqual(['block-1']);
+      expect(emittedEvents).toHaveLength(1);
+      expect(emittedEvents[0].data.blockId).toBe('block-2');
     });
   });
 
   describe('Validation', () => {
     it('should throw error for non-existent block', () => {
-      const command = new RemoveBlockCommand(page, {
+      const command = new RemoveBlockCommand(() => page, {
         blockId: 'non-existent-block',
         emit: mockEmit,
       });
@@ -92,7 +124,7 @@ describe('RemoveBlockCommand', () => {
 
   describe('Command Revert', () => {
     it('should revert block removal', () => {
-      const command = new RemoveBlockCommand(page, {
+      const command = new RemoveBlockCommand(() => page, {
         blockId: 'block-1',
         emit: mockEmit,
       });
@@ -109,6 +141,28 @@ describe('RemoveBlockCommand', () => {
       expect(page.blocks['block-1']).toBeDefined();
       expect(page.blocks['block-1']).toEqual(originalBlock);
       expect(page.regions[0].blocks).toEqual(originalRegionBlocks);
+    });
+
+    it('should restore descendants on revert', () => {
+      page.blocks['block-2-1-1'] = {
+        id: 'block-2-1-1',
+        type: 'text',
+        properties: { value: 'Deeply nested text' },
+        parentId: 'block-2-1',
+        children: [],
+      };
+      page.blocks['block-2-1'].children = ['block-2-1-1'];
+      const pageBefore = structuredClone(page);
+
+      const command = new RemoveBlockCommand(() => page, {
+        blockId: 'block-2',
+        emit: mockEmit,
+      });
+
+      command.apply();
+      command.revert();
+
+      expect(page).toEqual(pageBefore);
     });
   });
 });

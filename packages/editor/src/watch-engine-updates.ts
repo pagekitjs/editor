@@ -1,14 +1,61 @@
 import type { Engine } from '@composely/core';
-import type { Block, MoveInstruction, UpdatesEvent } from '@composely/types';
+import type { Block, BlockPosition, MoveInstruction, Page, UpdatesEvent } from '@composely/types';
+
+function resolveBlockPosition(blockId: string, page: Page): BlockPosition | undefined {
+  const block = page.blocks[blockId];
+  if (!block) {
+    return;
+  }
+
+  let siblings: string[];
+  let parentId: string | undefined;
+  let regionId: string | undefined;
+
+  if (block.parentId) {
+    const parent = page.blocks[block.parentId];
+    if (!parent) {
+      return;
+    }
+    parentId = block.parentId;
+    siblings = parent.children;
+  } else {
+    const region = page.regions.find((r) => r.blocks.includes(blockId));
+    if (!region) {
+      return;
+    }
+    regionId = region.id || region.name;
+    siblings = region.blocks;
+  }
+
+  const index = siblings.indexOf(blockId);
+  if (index === -1) {
+    return;
+  }
+
+  let afterId: string | undefined;
+  let beforeId: string | undefined;
+
+  for (let i = index - 1; i >= 0; i--) {
+    const sibling = page.blocks[siblings[i]];
+    if (sibling && !sibling.disabled) {
+      afterId = siblings[i];
+      break;
+    }
+  }
+
+  for (let i = index + 1; i < siblings.length; i++) {
+    const sibling = page.blocks[siblings[i]];
+    if (sibling && !sibling.disabled) {
+      beforeId = siblings[i];
+      break;
+    }
+  }
+
+  return { parentId, regionId, afterId, beforeId };
+}
 
 export interface WatchEngineUpdatesOptions {
   debounceMs?: number;
-  /**
-   * Callback to check if immediate mode is active.
-   * When true, updates are emitted synchronously without debouncing.
-   * This is useful for real-time editing scenarios like direct text editing.
-   */
-  isImmediateMode?: () => boolean;
   onUpdates: (updates: UpdatesEvent) => void;
 }
 
@@ -26,11 +73,23 @@ export function watchEngineUpdates(engine: Engine, options?: WatchEngineUpdatesO
     updated: new Set<string>(),
     removed: new Set<string>(),
     moved: new Map<string, MoveInstruction>(),
+    positions: new Set<string>(),
     blocksToInclude: new Set<string>(), // All blocks that need to be in the blocks object
+    removedBlocks: new Map<string, Block>(),
   };
 
   let debounceTimeout: ReturnType<typeof setTimeout> | null = null;
   const cleanupFunctions: (() => void)[] = [];
+
+  const clearPendingChanges = () => {
+    pendingChanges.added.clear();
+    pendingChanges.updated.clear();
+    pendingChanges.removed.clear();
+    pendingChanges.moved.clear();
+    pendingChanges.positions.clear();
+    pendingChanges.blocksToInclude.clear();
+    pendingChanges.removedBlocks.clear();
+  };
 
   const emitUpdates = () => {
     if (
@@ -46,11 +105,10 @@ export function watchEngineUpdates(engine: Engine, options?: WatchEngineUpdatesO
       const blocksToCheck = Array.from(pendingChanges.blocksToInclude);
       blocksToCheck.forEach((blockId) => {
         const block = page.blocks[blockId];
-        // Walk up parent chain to find first repeated block
         let currentBlock: Block | undefined = block;
+
         while (currentBlock) {
           if (currentBlock.repeated && currentBlock.parentId) {
-            // Found a repeated block - include its parent
             pendingChanges.blocksToInclude.add(currentBlock.parentId);
             break;
           }
@@ -62,9 +120,21 @@ export function watchEngineUpdates(engine: Engine, options?: WatchEngineUpdatesO
 
       const dirtyBlocks: Record<string, Block> = {};
 
+      pendingChanges.removedBlocks.forEach((block, id) => {
+        dirtyBlocks[id] = structuredClone(block);
+      });
+
       pendingChanges.blocksToInclude.forEach((id) => {
         if (page.blocks[id]) {
           dirtyBlocks[id] = structuredClone(page.blocks[id]);
+        }
+      });
+
+      const positions: Record<string, BlockPosition> = {};
+      pendingChanges.positions.forEach((id) => {
+        const position = resolveBlockPosition(id, page);
+        if (position) {
+          positions[id] = position;
         }
       });
 
@@ -76,28 +146,15 @@ export function watchEngineUpdates(engine: Engine, options?: WatchEngineUpdatesO
           updated: Array.from(pendingChanges.updated),
           removed: Array.from(pendingChanges.removed),
           moved: Object.fromEntries(pendingChanges.moved),
+          positions,
         },
       });
 
-      pendingChanges.added.clear();
-      pendingChanges.updated.clear();
-      pendingChanges.removed.clear();
-      pendingChanges.moved.clear();
-      pendingChanges.blocksToInclude.clear();
+      clearPendingChanges();
     }
   };
 
   const scheduleEmit = () => {
-    // If immediate mode is active, emit synchronously without debouncing
-    if (options?.isImmediateMode?.()) {
-      if (debounceTimeout) {
-        clearTimeout(debounceTimeout);
-        debounceTimeout = null;
-      }
-      emitUpdates();
-      return;
-    }
-
     if (debounceTimeout) {
       clearTimeout(debounceTimeout);
     }
@@ -118,9 +175,110 @@ export function watchEngineUpdates(engine: Engine, options?: WatchEngineUpdatesO
     }
   };
 
+  const getRootBlockIds = (page: Page): string[] => {
+    return page.regions.flatMap((region) => region.blocks);
+  };
+
+  const emitPageReplaceUpdate = (previousPage: Page, newPage: Page) => {
+    if (debounceTimeout) {
+      clearTimeout(debounceTimeout);
+      debounceTimeout = null;
+    }
+
+    clearPendingChanges();
+
+    const previousRootIds = getRootBlockIds(previousPage);
+    const newRootIds = getRootBlockIds(newPage);
+    const blocks: Record<string, Block> = structuredClone(newPage.blocks);
+
+    previousRootIds.forEach((blockId) => {
+      const block = previousPage.blocks[blockId];
+      if (block && !blocks[blockId]) {
+        blocks[blockId] = structuredClone(block);
+      }
+    });
+
+    const positions: Record<string, BlockPosition> = {};
+    newRootIds.forEach((blockId) => {
+      const position = resolveBlockPosition(blockId, newPage);
+      if (position) {
+        positions[blockId] = position;
+      }
+    });
+
+    options?.onUpdates({
+      blocks,
+      regions: structuredClone(newPage.regions),
+      changes: {
+        added: newRootIds,
+        updated: [],
+        removed: previousRootIds,
+        moved: {},
+        positions,
+      },
+    });
+  };
+
+  const emitRegionReplaceUpdate = (
+    previousRegion: Page['regions'][number],
+    newRegion: Page['regions'][number],
+    removedBlocks: Record<string, Block>,
+    newBlocks: Record<string, Block>
+  ) => {
+    if (debounceTimeout) {
+      clearTimeout(debounceTimeout);
+      debounceTimeout = null;
+    }
+
+    clearPendingChanges();
+
+    const page = engine.getPage();
+    const blocks: Record<string, Block> = structuredClone(newBlocks);
+
+    previousRegion.blocks.forEach((blockId) => {
+      const block = removedBlocks[blockId];
+      if (block && !blocks[blockId]) {
+        blocks[blockId] = structuredClone(block);
+      }
+    });
+
+    const positions: Record<string, BlockPosition> = {};
+    newRegion.blocks.forEach((blockId) => {
+      const position = resolveBlockPosition(blockId, page);
+      if (position) {
+        positions[blockId] = position;
+      }
+    });
+
+    options?.onUpdates({
+      blocks,
+      regions: structuredClone(page.regions),
+      changes: {
+        added: newRegion.blocks,
+        updated: [],
+        removed: previousRegion.blocks,
+        moved: {},
+        positions,
+      },
+    });
+  };
+
+  cleanupFunctions.push(
+    engine.on('page:replace', ({ previousPage, newPage }) => {
+      emitPageReplaceUpdate(previousPage, newPage);
+    })
+  );
+
+  cleanupFunctions.push(
+    engine.on('region:replace', ({ previousRegion, newRegion, removedBlocks, newBlocks }) => {
+      emitRegionReplaceUpdate(previousRegion, newRegion, removedBlocks, newBlocks);
+    })
+  );
+
   cleanupFunctions.push(
     engine.on('block:insert', ({ blockId, parentId }) => {
       pendingChanges.added.add(blockId);
+      pendingChanges.positions.add(blockId);
 
       // Include block and all its descendants in the update (for presets with nested children)
       addBlockWithDescendants(blockId, pendingChanges.blocksToInclude);
@@ -134,11 +292,13 @@ export function watchEngineUpdates(engine: Engine, options?: WatchEngineUpdatesO
   );
 
   cleanupFunctions.push(
-    engine.on('block:remove', ({ blockId, parentId }) => {
+    engine.on('block:remove', ({ blockId, block, parentId }) => {
       pendingChanges.added.delete(blockId);
       pendingChanges.updated.delete(blockId);
+      pendingChanges.positions.delete(blockId);
       pendingChanges.removed.add(blockId);
       pendingChanges.blocksToInclude.delete(blockId);
+      pendingChanges.removedBlocks.set(blockId, block);
 
       if (parentId) {
         pendingChanges.blocksToInclude.add(parentId);
@@ -166,6 +326,7 @@ export function watchEngineUpdates(engine: Engine, options?: WatchEngineUpdatesO
         toParent: targetParentId,
         toIndex: targetIndex ?? 0,
       });
+      pendingChanges.positions.add(blockId);
 
       pendingChanges.blocksToInclude.add(blockId);
 
@@ -175,6 +336,29 @@ export function watchEngineUpdates(engine: Engine, options?: WatchEngineUpdatesO
 
       if (targetParentId) {
         pendingChanges.blocksToInclude.add(targetParentId);
+      }
+
+      // When the moved block lives in (or used to live in) a repeated context,
+      // a preview client doing an optimistic single-element DOM move would corrupt
+      // sibling rendered instances. Mark parents as updated so consumers skip the
+      // optimistic move and rely on the html-effects refresh.
+      const page = engine.getPage();
+      const inRepeatedContext = (startId: string | null | undefined): boolean => {
+        let current: Block | undefined = startId ? page.blocks[startId] : undefined;
+        while (current) {
+          if (current.repeated) return true;
+          current = current.parentId ? page.blocks[current.parentId] : undefined;
+        }
+        return false;
+      };
+
+      if (inRepeatedContext(blockId) || inRepeatedContext(sourceParentId)) {
+        if (sourceParentId && !pendingChanges.added.has(sourceParentId)) {
+          pendingChanges.updated.add(sourceParentId);
+        }
+        if (targetParentId && !pendingChanges.added.has(targetParentId)) {
+          pendingChanges.updated.add(targetParentId);
+        }
       }
 
       scheduleEmit();
@@ -187,6 +371,7 @@ export function watchEngineUpdates(engine: Engine, options?: WatchEngineUpdatesO
         pendingChanges.updated.add(blockId);
       }
 
+      pendingChanges.positions.add(blockId);
       pendingChanges.blocksToInclude.add(blockId);
 
       // Include parent block for positioning context when re-enabling
@@ -203,6 +388,7 @@ export function watchEngineUpdates(engine: Engine, options?: WatchEngineUpdatesO
   cleanupFunctions.push(
     engine.on('block:duplicate', ({ newBlockId, parentId }) => {
       pendingChanges.added.add(newBlockId);
+      pendingChanges.positions.add(newBlockId);
 
       addBlockWithDescendants(newBlockId, pendingChanges.blocksToInclude);
 

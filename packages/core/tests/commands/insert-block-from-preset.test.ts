@@ -96,7 +96,7 @@ describe('InsertBlockFromPresetCommand', () => {
 
   describe('Basic Preset Insertion', () => {
     it('should insert block with preset properties', () => {
-      const command = new InsertBlockFromPresetCommand(page, {
+      const command = new InsertBlockFromPresetCommand(() => page, {
         blockType: 'container',
         presetIndex: 0, // Empty Container preset
         blocksManager,
@@ -123,7 +123,7 @@ describe('InsertBlockFromPresetCommand', () => {
     });
 
     it('should insert block with preset children', () => {
-      const command = new InsertBlockFromPresetCommand(page, {
+      const command = new InsertBlockFromPresetCommand(() => page, {
         blockType: 'container',
         presetIndex: 1, // Heading and Text preset
         blocksManager,
@@ -165,7 +165,7 @@ describe('InsertBlockFromPresetCommand', () => {
     });
 
     it('should handle nested children', () => {
-      const command = new InsertBlockFromPresetCommand(page, {
+      const command = new InsertBlockFromPresetCommand(() => page, {
         blockType: 'container',
         presetIndex: 2, // Nested Layout preset
         blocksManager,
@@ -213,7 +213,7 @@ describe('InsertBlockFromPresetCommand', () => {
 
   describe('Insertion Location', () => {
     it('should insert in specified region', () => {
-      const command = new InsertBlockFromPresetCommand(page, {
+      const command = new InsertBlockFromPresetCommand(() => page, {
         blockType: 'container',
         presetIndex: 0,
         regionId: 'main',
@@ -228,7 +228,7 @@ describe('InsertBlockFromPresetCommand', () => {
     });
 
     it('should insert as child at specific index', () => {
-      const command = new InsertBlockFromPresetCommand(page, {
+      const command = new InsertBlockFromPresetCommand(() => page, {
         blockType: 'container',
         presetIndex: 0,
         parentId: 'parent-block',
@@ -249,9 +249,24 @@ describe('InsertBlockFromPresetCommand', () => {
   });
 
   describe('Validation', () => {
+    it('should reject insertion into a non-existent region without mutating the page', () => {
+      const pageBefore = structuredClone(page);
+      const command = new InsertBlockFromPresetCommand(() => page, {
+        blockType: 'container',
+        presetIndex: 0,
+        regionId: 'missing',
+        blocksManager,
+        emit: mockEmit,
+      });
+
+      expect(() => command.apply()).toThrow('Region not found: missing');
+      expect(page).toEqual(pageBefore);
+      expect(emittedEvents).toHaveLength(0);
+    });
+
     it('should throw error for invalid block type', () => {
       expect(() => {
-        new InsertBlockFromPresetCommand(page, {
+        new InsertBlockFromPresetCommand(() => page, {
           blockType: 'invalid-type',
           presetIndex: 0,
           blocksManager,
@@ -262,7 +277,7 @@ describe('InsertBlockFromPresetCommand', () => {
 
     it('should throw error for invalid preset index', () => {
       expect(() => {
-        new InsertBlockFromPresetCommand(page, {
+        new InsertBlockFromPresetCommand(() => page, {
           blockType: 'container',
           presetIndex: 999,
           blocksManager,
@@ -272,7 +287,7 @@ describe('InsertBlockFromPresetCommand', () => {
     });
 
     it('should throw error for non-existent parent', () => {
-      const command = new InsertBlockFromPresetCommand(page, {
+      const command = new InsertBlockFromPresetCommand(() => page, {
         blockType: 'container',
         presetIndex: 0,
         parentId: 'non-existent-parent',
@@ -284,11 +299,113 @@ describe('InsertBlockFromPresetCommand', () => {
         command.apply();
       }).toThrow('Parent block not found: non-existent-parent');
     });
+
+    it('rejects preset insertion that would split an existing dynamic group', () => {
+      page.blocks['parent-block'].children = ['dynamic-1', 'static-1'];
+      page.blocks['dynamic-1'] = {
+        id: 'dynamic-1',
+        type: 'text',
+        properties: {},
+        parentId: 'parent-block',
+        children: [],
+      };
+      page.blocks['static-1'] = {
+        id: 'static-1',
+        type: 'text',
+        properties: {},
+        parentId: 'parent-block',
+        children: [],
+        static: true,
+      };
+
+      const command = new InsertBlockFromPresetCommand(() => page, {
+        blockType: 'container',
+        presetIndex: 1, // "Heading and Text" — creates 1 root + 2 children
+        parentId: 'parent-block',
+        index: 2, // splits the dynamic group
+        blocksManager,
+        emit: mockEmit,
+      });
+
+      const blocksBefore = Object.keys(page.blocks).length;
+
+      expect(() => command.apply()).toThrow(/not a valid slot/);
+
+      // No leak: neither the root nor the recursive subtree got created
+      expect(Object.keys(page.blocks)).toHaveLength(blocksBefore);
+      expect(emittedEvents).toHaveLength(0);
+    });
+
+    it('rejects preset insertion wedged between two adjacent statics', () => {
+      page.blocks['parent-block'].children = ['static-a', 'static-b'];
+      page.blocks['static-a'] = {
+        id: 'static-a',
+        type: 'text',
+        properties: {},
+        parentId: 'parent-block',
+        children: [],
+        static: true,
+      };
+      page.blocks['static-b'] = {
+        id: 'static-b',
+        type: 'text',
+        properties: {},
+        parentId: 'parent-block',
+        children: [],
+        static: true,
+      };
+
+      const command = new InsertBlockFromPresetCommand(() => page, {
+        blockType: 'container',
+        presetIndex: 2, // "Nested Layout" — creates a recursive subtree
+        parentId: 'parent-block',
+        index: 1,
+        blocksManager,
+        emit: mockEmit,
+      });
+
+      const blocksBefore = Object.keys(page.blocks).length;
+
+      expect(() => command.apply()).toThrow(/not a valid slot/);
+
+      expect(Object.keys(page.blocks)).toHaveLength(blocksBefore);
+      expect(emittedEvents).toHaveLength(0);
+    });
+
+    it('allows preset insertion at a valid slot', () => {
+      page.blocks['parent-block'].children = ['static-1'];
+      page.blocks['static-1'] = {
+        id: 'static-1',
+        type: 'text',
+        properties: {},
+        parentId: 'parent-block',
+        children: [],
+        static: true,
+      };
+
+      const command = new InsertBlockFromPresetCommand(() => page, {
+        blockType: 'container',
+        presetIndex: 1,
+        parentId: 'parent-block',
+        index: 0, // before the static — first dynamic, contiguous
+        blocksManager,
+        emit: mockEmit,
+      });
+
+      expect(() => command.apply()).not.toThrow();
+      expect(page.blocks['parent-block'].children[0]).toBe(command.getBlockId());
+    });
   });
 
   describe('Command Revert', () => {
     it('should revert preset insertion with children', () => {
-      const command = new InsertBlockFromPresetCommand(page, {
+      page.regions[0] = {
+        id: 'main',
+        name: 'Main Content',
+        blocks: ['existing-block', 'parent-block'],
+      };
+
+      const command = new InsertBlockFromPresetCommand(() => page, {
         blockType: 'container',
         presetIndex: 1, // Has 2 children
         blocksManager,
@@ -313,10 +430,12 @@ describe('InsertBlockFromPresetCommand', () => {
 
       expect(emittedEvents).toHaveLength(2);
       expect(emittedEvents[1].event).toBe('block:remove');
+      expect(emittedEvents[1].data.parentId).toBeUndefined();
+      expect(emittedEvents[1].data.regionId).toBe('main');
     });
 
     it('should revert nested preset insertion', () => {
-      const command = new InsertBlockFromPresetCommand(page, {
+      const command = new InsertBlockFromPresetCommand(() => page, {
         blockType: 'container',
         presetIndex: 2, // Nested layout
         blocksManager,
@@ -331,11 +450,28 @@ describe('InsertBlockFromPresetCommand', () => {
       command.revert();
       expect(Object.keys(page.blocks)).toHaveLength(initialBlockCount);
     });
+
+    it('should restore the same ids on redo', () => {
+      const command = new InsertBlockFromPresetCommand(() => page, {
+        blockType: 'container',
+        presetIndex: 2, // Nested layout
+        blocksManager,
+        emit: mockEmit,
+      });
+
+      command.apply();
+      const pageAfterApply = structuredClone(page);
+
+      command.revert();
+      command.apply();
+
+      expect(page).toEqual(pageAfterApply);
+    });
   });
 
   describe('Semantic IDs', () => {
     it('should preserve semantic IDs from preset', () => {
-      const command = new InsertBlockFromPresetCommand(page, {
+      const command = new InsertBlockFromPresetCommand(() => page, {
         blockType: 'container',
         presetIndex: 1,
         blocksManager,
@@ -358,7 +494,7 @@ describe('InsertBlockFromPresetCommand', () => {
     });
 
     it('should handle missing semantic IDs', () => {
-      const command = new InsertBlockFromPresetCommand(page, {
+      const command = new InsertBlockFromPresetCommand(() => page, {
         blockType: 'container',
         presetIndex: 2, // Has some children without semantic IDs
         blocksManager,
@@ -423,7 +559,7 @@ describe('InsertBlockFromPresetCommand', () => {
     });
 
     it('should preserve custom name from preset child', () => {
-      const command = new InsertBlockFromPresetCommand(page, {
+      const command = new InsertBlockFromPresetCommand(() => page, {
         blockType: 'container-metadata',
         presetIndex: 0,
         blocksManager,
@@ -440,7 +576,7 @@ describe('InsertBlockFromPresetCommand', () => {
     });
 
     it('should preserve static flag from preset child', () => {
-      const command = new InsertBlockFromPresetCommand(page, {
+      const command = new InsertBlockFromPresetCommand(() => page, {
         blockType: 'container-metadata',
         presetIndex: 0,
         blocksManager,
@@ -458,7 +594,7 @@ describe('InsertBlockFromPresetCommand', () => {
     });
 
     it('should preserve static flag in nested children', () => {
-      const command = new InsertBlockFromPresetCommand(page, {
+      const command = new InsertBlockFromPresetCommand(() => page, {
         blockType: 'container-metadata',
         presetIndex: 0,
         blocksManager,
@@ -483,7 +619,7 @@ describe('InsertBlockFromPresetCommand', () => {
     });
 
     it('should handle children without custom name or static flag', () => {
-      const command = new InsertBlockFromPresetCommand(page, {
+      const command = new InsertBlockFromPresetCommand(() => page, {
         blockType: 'container-metadata',
         presetIndex: 0,
         blocksManager,
@@ -503,7 +639,7 @@ describe('InsertBlockFromPresetCommand', () => {
     });
 
     it('should combine custom name and static flag', () => {
-      const command = new InsertBlockFromPresetCommand(page, {
+      const command = new InsertBlockFromPresetCommand(() => page, {
         blockType: 'container-metadata',
         presetIndex: 0,
         blocksManager,
@@ -519,6 +655,66 @@ describe('InsertBlockFromPresetCommand', () => {
       expect(secondChild.name).toBe('Static Text');
       expect(secondChild.static).toBe(true);
       expect(secondChild.semanticId).toBe('static-text');
+    });
+  });
+
+  describe('Additional Block Data', () => {
+    it('should preserve additional data from preset structure and its children', () => {
+      const command = new InsertBlockFromPresetCommand(() => page, {
+        blockType: 'container',
+        presetData: {
+          type: 'container',
+          properties: { gap: 8 },
+          keep: true,
+          meta: { source: 'cms' },
+          children: [{ type: 'text', properties: { content: 'Child' }, keep: false, meta: { role: 'body' } }],
+        },
+        blocksManager,
+        emit: mockEmit,
+      });
+
+      command.apply();
+
+      const insertedBlock = page.blocks[command.getBlockId()];
+      expect(insertedBlock.keep).toBe(true);
+      expect(insertedBlock.meta).toEqual({ source: 'cms' });
+      expect(insertedBlock.properties).toEqual({ direction: 'vertical', gap: 8 });
+
+      const child = page.blocks[insertedBlock.children[0]];
+      expect(child.keep).toBe(false);
+      expect(child.meta).toEqual({ role: 'body' });
+      expect(child.parentId).toBe(insertedBlock.id);
+    });
+
+    it('should preserve additional data on schema preset children', () => {
+      const manager = new BlocksManager();
+      manager.register('container', containerSchema);
+      manager.register('text', textSchema);
+      manager.register('container-extra', {
+        type: 'container-extra',
+        properties: [],
+        accepts: ['*'],
+        presets: [
+          {
+            name: 'With extra child data',
+            children: [{ type: 'text', properties: { content: 'Hi' }, keep: true, meta: { role: 'body' } }],
+          },
+        ],
+      });
+
+      const command = new InsertBlockFromPresetCommand(() => page, {
+        blockType: 'container-extra',
+        presetIndex: 0,
+        blocksManager: manager,
+        emit: mockEmit,
+      });
+
+      command.apply();
+
+      const insertedBlock = page.blocks[command.getBlockId()];
+      const child = page.blocks[insertedBlock.children[0]];
+      expect(child.keep).toBe(true);
+      expect(child.meta).toEqual({ role: 'body' });
     });
   });
 });

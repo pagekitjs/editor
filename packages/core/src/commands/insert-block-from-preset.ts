@@ -1,7 +1,6 @@
 import type { Block, BlockProperties, BlockSchema, BlockStructure, Page } from '@composely/types';
-import { getRegionId } from '../utils';
+import { generateId, getRegionId, resolveInsertTarget } from '../utils';
 import type { Command, EngineEmitFn } from '../types';
-import { generateId } from '../utils';
 import type { BlocksManager } from '../blocks-manager';
 
 export interface InsertBlockFromPresetOptions {
@@ -16,7 +15,7 @@ export interface InsertBlockFromPresetOptions {
 }
 
 export class InsertBlockFromPresetCommand implements Command {
-  private page: Page;
+  private getPage: () => Page;
   private blockType: string;
   private presetIndex?: number;
   private presetData?: BlockStructure;
@@ -27,12 +26,17 @@ export class InsertBlockFromPresetCommand implements Command {
   private properties: Record<string, any>;
   private insertedBlock?: Block;
   private actualIndex?: number;
+  private resolvedRegionId?: string;
   private blocksManager: BlocksManager;
   private emit: EngineEmitFn;
   private createdBlockIds: string[] = [];
 
-  constructor(page: Page, options: InsertBlockFromPresetOptions) {
-    this.page = page;
+  // Child IDs in creation order, reused on redo so children keep their IDs
+  private childIds: string[] = [];
+  private childIdIndex = 0;
+
+  constructor(getPage: () => Page, options: InsertBlockFromPresetOptions) {
+    this.getPage = getPage;
     this.blockType = options.blockType;
     this.presetIndex = options.presetIndex;
     this.presetData = options.presetData;
@@ -69,11 +73,18 @@ export class InsertBlockFromPresetCommand implements Command {
   }
 
   apply(): void {
+    const page = this.getPage();
+    const target = resolveInsertTarget(page, this.parentId, this.regionId, this.index);
+    this.resolvedRegionId = target.kind === 'region' ? target.regionId : undefined;
+
     const blockSchema = this.blocksManager.get(this.blockType);
 
+    this.createdBlockIds = [];
+    this.childIdIndex = 0;
+
     if (this.presetData) {
-      // Handle BlockStructure (paste operation)
       this.insertedBlock = {
+        ...structuredClone(this.presetData),
         type: this.blockType,
         id: this.blockId,
         name: this.presetData.name || blockSchema?.meta?.name || this.blockType,
@@ -81,20 +92,15 @@ export class InsertBlockFromPresetCommand implements Command {
         properties: this.properties,
         children: [],
         parentId: undefined,
-        static: this.presetData.static,
-        disabled: this.presetData.disabled,
-        repeated: this.presetData.repeated,
-        ghost: this.presetData.ghost,
       };
 
-      this.page.blocks[this.blockId] = this.insertedBlock;
+      page.blocks[this.blockId] = this.insertedBlock;
       this.createdBlockIds.push(this.blockId);
 
       if (this.presetData.children && this.presetData.children.length > 0) {
-        this.insertedBlock.children = this.createChildrenFromPreset(this.presetData.children, this.blockId);
+        this.insertedBlock.children = this.createChildrenFromPreset(page, this.presetData.children, this.blockId);
       }
     } else if (this.presetIndex !== undefined) {
-      // Handle BlockPreset from schema (preset insertion)
       const preset = blockSchema?.presets?.[this.presetIndex];
       if (!preset) {
         throw new Error(`Preset at index ${this.presetIndex} not found`);
@@ -109,11 +115,11 @@ export class InsertBlockFromPresetCommand implements Command {
         parentId: undefined,
       };
 
-      this.page.blocks[this.blockId] = this.insertedBlock;
+      page.blocks[this.blockId] = this.insertedBlock;
       this.createdBlockIds.push(this.blockId);
 
       if (preset.children && preset.children.length > 0) {
-        this.insertedBlock.children = this.createChildrenFromPreset(preset.children, this.blockId);
+        this.insertedBlock.children = this.createChildrenFromPreset(page, preset.children, this.blockId);
       }
     }
 
@@ -121,40 +127,14 @@ export class InsertBlockFromPresetCommand implements Command {
       throw new Error('Failed to create block');
     }
 
-    // Insert the root block in the appropriate location
-    if (this.parentId) {
-      const parent = this.page.blocks[this.parentId];
+    this.actualIndex = target.index;
 
-      if (!parent) {
-        throw new Error(`Parent block not found: ${this.parentId}`);
-      }
-
-      this.insertedBlock.parentId = parent.id;
-
-      if (this.index !== undefined && this.index >= 0 && this.index <= parent.children.length) {
-        parent.children.splice(this.index, 0, this.blockId);
-        this.actualIndex = this.index;
-      } else {
-        parent.children.push(this.blockId);
-        this.actualIndex = parent.children.length - 1;
-      }
+    if (target.kind === 'parent') {
+      this.insertedBlock.parentId = target.parent.id;
+      target.parent.children.splice(target.index, 0, this.blockId);
     } else {
-      // Insert as top-level block
-      const targetRegionId = this.regionId || getRegionId(this.page.regions[0]);
-      let targetRegion = this.page.regions.find((r) => getRegionId(r) === targetRegionId);
-
-      if (!targetRegion) {
-        targetRegion = { id: targetRegionId, name: targetRegionId, blocks: [] };
-        this.page.regions.push(targetRegion);
-      }
-
-      if (this.index !== undefined && this.index >= 0 && this.index <= targetRegion.blocks.length) {
-        targetRegion.blocks.splice(this.index, 0, this.blockId);
-        this.actualIndex = this.index;
-      } else {
-        targetRegion.blocks.push(this.blockId);
-        this.actualIndex = targetRegion.blocks.length - 1;
-      }
+      const region = page.regions.find((r) => getRegionId(r) === target.regionId)!;
+      region.blocks.splice(target.index, 0, this.blockId);
     }
 
     this.emit('block:insert', {
@@ -162,7 +142,7 @@ export class InsertBlockFromPresetCommand implements Command {
       block: this.insertedBlock,
       parentId: this.parentId,
       index: this.actualIndex,
-      regionId: this.regionId || getRegionId(this.page.regions[0]),
+      regionId: this.regionId || getRegionId(page.regions[0]),
     });
   }
 
@@ -171,22 +151,24 @@ export class InsertBlockFromPresetCommand implements Command {
       return;
     }
 
+    const page = this.getPage();
+
     // Remove all created blocks
     for (const blockId of this.createdBlockIds) {
-      delete this.page.blocks[blockId];
+      delete page.blocks[blockId];
     }
 
     if (this.parentId) {
-      const parent = this.page.blocks[this.parentId];
-      if (parent && this.actualIndex !== undefined) {
-        parent.children.splice(this.actualIndex, 1);
+      const parent = page.blocks[this.parentId];
+      const index = parent ? parent.children.indexOf(this.blockId) : -1;
+      if (parent && index !== -1) {
+        parent.children.splice(index, 1);
       }
-    } else {
-      const targetRegionId = this.regionId || getRegionId(this.page.regions[0]);
-      const targetRegion = this.page.regions.find((r) => getRegionId(r) === targetRegionId);
-
-      if (targetRegion && this.actualIndex !== undefined) {
-        targetRegion.blocks.splice(this.actualIndex, 1);
+    } else if (this.resolvedRegionId) {
+      const targetRegion = page.regions.find((r) => getRegionId(r) === this.resolvedRegionId);
+      const index = targetRegion ? targetRegion.blocks.indexOf(this.blockId) : -1;
+      if (targetRegion && index !== -1) {
+        targetRegion.blocks.splice(index, 1);
       }
     }
 
@@ -194,6 +176,7 @@ export class InsertBlockFromPresetCommand implements Command {
       blockId: this.blockId,
       block: this.insertedBlock,
       parentId: this.parentId,
+      regionId: this.resolvedRegionId,
     });
   }
 
@@ -205,11 +188,11 @@ export class InsertBlockFromPresetCommand implements Command {
     return this.insertedBlock;
   }
 
-  private createChildrenFromPreset(structures: BlockStructure[], parentId: string): string[] {
+  private createChildrenFromPreset(page: Page, structures: BlockStructure[], parentId: string): string[] {
     const childIds: string[] = [];
 
     for (const structure of structures) {
-      const childId = generateId();
+      const childId = this.nextChildId();
       const childSchema = this.blocksManager.get(structure.type);
 
       if (!childSchema) {
@@ -220,6 +203,7 @@ export class InsertBlockFromPresetCommand implements Command {
       const childProperties = this.buildProperties(childSchema, structure.properties);
 
       const childBlock: Block = {
+        ...structuredClone(structure),
         type: structure.type,
         id: childId,
         name: structure.name || childSchema.meta?.name || structure.type,
@@ -227,24 +211,28 @@ export class InsertBlockFromPresetCommand implements Command {
         properties: childProperties,
         children: [],
         parentId,
-        static: structure.static,
-        disabled: structure.disabled,
-        repeated: structure.repeated,
-        ghost: structure.ghost,
       };
 
-      this.page.blocks[childId] = childBlock;
+      page.blocks[childId] = childBlock;
       this.createdBlockIds.push(childId);
 
       // Recursively create nested children
       if (structure.children && structure.children.length > 0) {
-        childBlock.children = this.createChildrenFromPreset(structure.children, childId);
+        childBlock.children = this.createChildrenFromPreset(page, structure.children, childId);
       }
 
       childIds.push(childId);
     }
 
     return childIds;
+  }
+
+  private nextChildId(): string {
+    if (this.childIdIndex === this.childIds.length) {
+      this.childIds.push(generateId());
+    }
+
+    return this.childIds[this.childIdIndex++];
   }
 
   private buildProperties(blockSchema?: BlockSchema, presetProperties?: Record<string, any>): Record<string, any> {

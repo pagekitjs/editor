@@ -1,4 +1,4 @@
-import { ref, onUnmounted, computed, toRaw, nextTick, type Ref } from 'vue';
+import { ref, onUnmounted, computed, toRaw, nextTick, getCurrentInstance, type Ref } from 'vue';
 import type { Block, BlockStructure, Page, Region } from '@composely/types';
 import type { EngineConfig } from '../types';
 import { Engine } from '../engine';
@@ -62,9 +62,13 @@ export interface UseBlocksEngineReturn {
       index?: number;
     }
   ) => string;
+  replacePage: (newPage: Page) => void;
+  replaceRegion: (regionId: string, structures: BlockStructure[]) => void;
+  patchBlocks: (blocks: Record<string, Block>) => void;
 
   undo: () => boolean;
   redo: () => boolean;
+  batch: <T>(callback: () => T) => T;
   canUndo: Ref<boolean>;
   canRedo: Ref<boolean>;
 
@@ -171,6 +175,8 @@ export function useBlocksEngine(
   if (autoSync) {
     const eventTypes = [
       'page:set',
+      'page:replace',
+      'region:replace',
       'block:insert',
       'block:remove',
       'block:move',
@@ -178,6 +184,7 @@ export function useBlocksEngine(
       'block:duplicate',
       'block:property:set',
       'block:update',
+      'blocks:patch',
       'undo',
       'redo',
     ] as const;
@@ -300,6 +307,30 @@ export function useBlocksEngine(
     return blockId;
   };
 
+  const replacePage = (newPage: Page): void => {
+    engine.replacePage(newPage);
+
+    if (!autoSync) {
+      syncStateFromEngine();
+    }
+  };
+
+  const replaceRegion = (regionId: string, structures: BlockStructure[]): void => {
+    engine.replaceRegion(regionId, structures);
+
+    if (!autoSync) {
+      syncStateFromEngine();
+    }
+  };
+
+  const patchBlocks = (blocks: Record<string, Block>): void => {
+    engine.patchBlocks(blocks);
+
+    if (!autoSync) {
+      syncStateFromEngine();
+    }
+  };
+
   const undo = (): boolean => {
     const result = engine.undo();
 
@@ -320,6 +351,16 @@ export function useBlocksEngine(
     return result;
   };
 
+  const batch = <T>(callback: () => T): T => {
+    const result = engine.batch(callback);
+
+    if (!autoSync) {
+      syncStateFromEngine();
+    }
+
+    return result;
+  };
+
   const refresh = () => {
     syncStateFromEngine();
   };
@@ -329,9 +370,11 @@ export function useBlocksEngine(
     eventCleanups.length = 0;
   };
 
-  onUnmounted(() => {
-    destroy();
-  });
+  if (getCurrentInstance()) {
+    onUnmounted(() => {
+      destroy();
+    });
+  }
 
   return {
     // Reactive state
@@ -358,10 +401,14 @@ export function useBlocksEngine(
     toggleBlock,
     duplicateBlock,
     pasteBlock,
+    replacePage,
+    replaceRegion,
+    patchBlocks,
 
     // History methods
     undo,
     redo,
+    batch,
     canUndo,
     canRedo,
 

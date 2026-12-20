@@ -34,7 +34,7 @@ const stringValue = computed({
     </NumberInput.Label>
 
     <NumberInput.Control
-      class="flex items-center h-7 border border-neutral-700 rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-accent focus-within:border-transparent"
+      class="flex items-center h-7 text-white border border-neutral-700 rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-accent focus-within:border-transparent"
     >
       <NumberInput.Input class="flex-1 px-3 focus:outline-none" :placeholder="field.placeholder" />
       <div class="flex flex-col border-l border-neutral-700">

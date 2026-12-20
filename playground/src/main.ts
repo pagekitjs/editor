@@ -444,4 +444,5 @@ editor.ui.registerHeaderAction({
 
 editor.engine.on('block:property:set', console.log);
 
-editor.ui.setAlignPropertiesPanel('left');
+editor.ui.setAlignPropertiesPanel('right');
+editor.ui.setBlocksDisplayMode('panel');

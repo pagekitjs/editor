@@ -1,8 +1,10 @@
 import { EventBus } from '@composely/event-bus';
-import type { EngineConfig, EngineEvents } from './types';
+import type { Command, EngineConfig, EngineEvents } from './types';
 import type { Block, BlockSchema, BlockStructure, Page } from '@composely/types';
 import { BlocksManager } from './blocks-manager';
 import { HistoryManager } from './history-manager';
+import { collectVanishedDescendants } from './utils';
+import { BatchCommand } from './commands/batch';
 import { InsertBlockCommand } from './commands/insert-block';
 import { InsertBlockFromPresetCommand } from './commands/insert-block-from-preset';
 import { RemoveBlockCommand } from './commands/remove-block';
@@ -11,11 +13,14 @@ import { ToggleBlockCommand } from './commands/toggle-block';
 import { SetBlockPropertyCommand } from './commands/set-block-property';
 import { DuplicateBlockCommand } from './commands/duplicate-block';
 import { SetBlockNameCommand } from './commands/set-block-name';
+import { ReplacePageCommand } from './commands/replace-page';
+import { ReplaceRegionCommand } from './commands/replace-region';
 
 export class Engine extends EventBus<EngineEvents> {
   protected page!: Page;
   protected blocksManager: BlocksManager;
   protected historyManager: HistoryManager;
+  private activeBatch: Command[] | null = null;
 
   constructor(config: EngineConfig = {}) {
     super();
@@ -67,7 +72,7 @@ export class Engine extends EventBus<EngineEvents> {
       }
     }
 
-    const command = new InsertBlockCommand(this.page, {
+    const command = new InsertBlockCommand(this.getLivePage, {
       blockType,
       parentId: options?.parentId,
       regionId: options?.regionId,
@@ -76,8 +81,7 @@ export class Engine extends EventBus<EngineEvents> {
       emit: this.emit.bind(this),
     });
 
-    command.apply();
-    this.historyManager.addCommand(command);
+    this.applyCommand(command);
 
     return command.getBlockId();
   }
@@ -124,7 +128,7 @@ export class Engine extends EventBus<EngineEvents> {
       }
     }
 
-    const command = new InsertBlockFromPresetCommand(this.page, {
+    const command = new InsertBlockFromPresetCommand(this.getLivePage, {
       blockType,
       presetIndex,
       parentId: options?.parentId,
@@ -134,8 +138,7 @@ export class Engine extends EventBus<EngineEvents> {
       emit: this.emit.bind(this),
     });
 
-    command.apply();
-    this.historyManager.addCommand(command);
+    this.applyCommand(command);
 
     return command.getBlockId();
   }
@@ -148,13 +151,12 @@ export class Engine extends EventBus<EngineEvents> {
    * @emits block:remove - When the block is successfully removed
    */
   removeBlock(blockId: string): void {
-    const command = new RemoveBlockCommand(this.page, {
+    const command = new RemoveBlockCommand(this.getLivePage, {
       blockId,
       emit: this.emit.bind(this),
     });
 
-    command.apply();
-    this.historyManager.addCommand(command);
+    this.applyCommand(command);
   }
 
   /**
@@ -187,7 +189,7 @@ export class Engine extends EventBus<EngineEvents> {
       }
     }
 
-    const command = new MoveBlockCommand(this.page, {
+    const command = new MoveBlockCommand(this.getLivePage, {
       blockId,
       targetParentId: options?.targetParentId,
       targetIndex: options?.targetIndex,
@@ -195,22 +197,20 @@ export class Engine extends EventBus<EngineEvents> {
       emit: this.emit.bind(this),
     });
 
-    command.apply();
-    this.historyManager.addCommand(command);
+    this.applyCommand(command);
   }
 
   /**
    * Toggle a block's disabled state (enable/disable)
    */
   toggleBlock(blockId: string, disabled?: boolean): void {
-    const command = new ToggleBlockCommand(this.page, {
+    const command = new ToggleBlockCommand(this.getLivePage, {
       blockId,
       disabled,
       emit: this.emit.bind(this),
     });
 
-    command.apply();
-    this.historyManager.addCommand(command);
+    this.applyCommand(command);
   }
 
   /**
@@ -223,15 +223,14 @@ export class Engine extends EventBus<EngineEvents> {
    * @emits block:property:set - When the property is successfully set
    */
   setBlockProperty(blockId: string, propertyKey: string, propertyValue: any): void {
-    const command = new SetBlockPropertyCommand(this.page, {
+    const command = new SetBlockPropertyCommand(this.getLivePage, {
       blockId,
       propertyKey,
       propertyValue,
       emit: this.emit.bind(this),
     });
 
-    command.apply();
-    this.historyManager.addCommand(command);
+    this.applyCommand(command);
   }
 
   /**
@@ -243,27 +242,25 @@ export class Engine extends EventBus<EngineEvents> {
    * @emits block:update - When the name is successfully set
    */
   setBlockName(blockId: string, name: string): void {
-    const command = new SetBlockNameCommand(this.page, {
+    const command = new SetBlockNameCommand(this.getLivePage, {
       blockId,
       name,
       emit: this.emit.bind(this),
     });
 
-    command.apply();
-    this.historyManager.addCommand(command);
+    this.applyCommand(command);
   }
 
   /**
    * Duplicate a block (creates a copy placed right after the original)
    */
   duplicateBlock(blockId: string): string {
-    const command = new DuplicateBlockCommand(this.page, {
+    const command = new DuplicateBlockCommand(this.getLivePage, {
       blockId,
       emit: this.emit.bind(this),
     });
 
-    command.apply();
-    this.historyManager.addCommand(command);
+    this.applyCommand(command);
 
     return command.getDuplicatedBlockId();
   }
@@ -282,15 +279,9 @@ export class Engine extends EventBus<EngineEvents> {
       throw new Error(`Block not found: ${blockId}`);
     }
 
+    const { parentId: _parentId, children: _children, ...rest } = structuredClone(block);
     const structure: BlockStructure = {
-      type: block.type,
-      id: block.id,
-      semanticId: block.semanticId,
-      properties: structuredClone(block.properties),
-      name: block.name,
-      static: block.static,
-      disabled: block.disabled,
-      repeated: block.repeated,
+      ...rest,
       children: [],
     };
 
@@ -337,7 +328,7 @@ export class Engine extends EventBus<EngineEvents> {
       }
     }
 
-    const command = new InsertBlockFromPresetCommand(this.page, {
+    const command = new InsertBlockFromPresetCommand(this.getLivePage, {
       blockType: structure.type,
       presetData: structure,
       parentId: options?.parentId,
@@ -347,8 +338,7 @@ export class Engine extends EventBus<EngineEvents> {
       emit: this.emit.bind(this),
     });
 
-    command.apply();
-    this.historyManager.addCommand(command);
+    this.applyCommand(command);
 
     return command.getBlockId();
   }
@@ -370,26 +360,7 @@ export class Engine extends EventBus<EngineEvents> {
   setPage(newPage: Page): void {
     const beforePage = structuredClone(this.page);
 
-    this.page = structuredClone(newPage);
-
-    if (this.page.regions.length === 0) {
-      this.page.regions = [{ id: 'main', name: 'main', blocks: Object.keys(this.page.blocks) }];
-    }
-
-    // Initialize regions if not present
-    if (this.page.regions.length === 0) {
-      this.page.regions = [
-        {
-          id: 'main',
-          name: 'main',
-          blocks: Object.values(this.page.blocks)
-            .filter((block) => !block.parentId)
-            .map((block) => block.id),
-        },
-      ];
-    }
-
-    this.initializeParentChildRelationships();
+    this.page = this.normalizePage(newPage);
 
     // Clear history since we're switching to a completely new page
     // maybe we should keep a separate history per page
@@ -397,6 +368,84 @@ export class Engine extends EventBus<EngineEvents> {
 
     this.emit('page:set', {
       previousPage: beforePage,
+      newPage: structuredClone(this.page),
+    });
+  }
+
+  /**
+   * Replace the current page as a single undoable operation.
+   */
+  replacePage(newPage: Page): void {
+    if (this.activeBatch) {
+      throw new Error('replacePage cannot be called inside batch');
+    }
+
+    const command = new ReplacePageCommand(
+      this.page,
+      this.normalizePage(newPage),
+      this.replacePageState.bind(this),
+      this.emit.bind(this)
+    );
+
+    this.applyCommand(command);
+  }
+
+  /**
+   * Replace an existing region's root blocks as a single undoable operation.
+   */
+  replaceRegion(regionId: string, structures: BlockStructure[]): void {
+    if (this.activeBatch) {
+      throw new Error('replaceRegion cannot be called inside batch');
+    }
+
+    const command = new ReplaceRegionCommand(this.getLivePage, {
+      regionId,
+      structures,
+      blocksManager: this.blocksManager,
+      emit: this.emit.bind(this),
+    });
+
+    this.applyCommand(command);
+  }
+
+  /**
+   * Merge externally resolved blocks into the live page.
+   *
+   * Each given block replaces the existing one with the same id wholesale (no deep merge).
+   * Blocks are used as given: the caller supplies `parentId` and `children`, no parent
+   * back-fill or validation runs. When a patched block drops ids from its previous `children`,
+   * those blocks vanish with their whole subtree unless they are present in the patch.
+   * Regions are untouched. The page is mutated in place and history is neither cleared nor
+   * extended, so this operation is not undoable.
+   *
+   * @param blocks - Blocks keyed by id
+   * @throws {Error} When called inside a batch
+   * @emits blocks:patch - When at least one block was given
+   */
+  patchBlocks(blocks: Record<string, Block>): void {
+    if (this.activeBatch) {
+      throw new Error('patchBlocks cannot be called inside batch');
+    }
+
+    if (Object.keys(blocks).length === 0) {
+      return;
+    }
+
+    const previousPage = structuredClone(this.page);
+    const removed = [...collectVanishedDescendants(this.page.blocks, blocks)];
+
+    for (const blockId of removed) {
+      delete this.page.blocks[blockId];
+    }
+
+    for (const [blockId, block] of Object.entries(blocks)) {
+      this.page.blocks[blockId] = structuredClone(block);
+    }
+
+    this.emit('blocks:patch', {
+      blocks,
+      removed,
+      previousPage,
       newPage: structuredClone(this.page),
     });
   }
@@ -466,14 +515,54 @@ export class Engine extends EventBus<EngineEvents> {
   }
 
   /**
-   * Initialize parent-child relationships for blocks that have children but missing parentId
-   * Handles deep nesting recursively
+   * Group multiple operations into a single undo/redo history entry.
    */
-  private initializeParentChildRelationships(): void {
+  batch<T>(callback: () => T): T {
+    const isOuterBatch = this.activeBatch === null;
+
+    if (isOuterBatch) {
+      this.activeBatch = [];
+    }
+
+    const batch = this.activeBatch!;
+    const startIndex = batch.length;
+
+    try {
+      const result = callback();
+
+      if (isOuterBatch && batch.length > 0) {
+        this.historyManager.addCommand(new BatchCommand(batch.slice()));
+      }
+
+      return result;
+    } catch (error) {
+      this.rollbackCommands(batch.slice(startIndex));
+      batch.splice(startIndex);
+      throw error;
+    } finally {
+      if (isOuterBatch) {
+        this.activeBatch = null;
+      }
+    }
+  }
+
+  private normalizePage(page: Page): Page {
+    const normalizedPage = structuredClone(page);
+
+    if (normalizedPage.regions.length === 0) {
+      normalizedPage.regions = [{ id: 'main', name: 'main', blocks: Object.keys(normalizedPage.blocks) }];
+    }
+
+    this.initializeParentChildRelationshipsForPage(normalizedPage);
+
+    return normalizedPage;
+  }
+
+  private initializeParentChildRelationshipsForPage(page: Page): void {
     const processBlock = (block: Block): void => {
       if (block.children && block.children.length > 0) {
         block.children.forEach((childId: string) => {
-          const childBlock = this.page.blocks[childId];
+          const childBlock = page.blocks[childId];
           if (childBlock) {
             if (!childBlock.parentId) {
               childBlock.parentId = block.id;
@@ -485,6 +574,34 @@ export class Engine extends EventBus<EngineEvents> {
       }
     };
 
-    Object.values(this.page.blocks).forEach(processBlock);
+    Object.values(page.blocks).forEach(processBlock);
+  }
+
+  private replacePageState(page: Page): void {
+    this.page = page;
+  }
+
+  private getLivePage = (): Page => {
+    return this.page;
+  };
+
+  private applyCommand(command: Command): void {
+    command.apply();
+    this.recordCommand(command);
+  }
+
+  private recordCommand(command: Command): void {
+    if (this.activeBatch) {
+      this.activeBatch.push(command);
+      return;
+    }
+
+    this.historyManager.addCommand(command);
+  }
+
+  private rollbackCommands(commands: Command[]): void {
+    for (let i = commands.length - 1; i >= 0; i--) {
+      commands[i].revert();
+    }
   }
 }

@@ -1,6 +1,7 @@
-import type { Block, Page } from '@composely/types';
+import type { Page } from '@composely/types';
 import type { Command, EngineEmitFn } from '../types';
-import { getRegionId } from '../utils';
+import type { ResolvedTarget } from '../utils';
+import { canInsertDynamicChildAt, clampIndex, getRegionId, resolveRegionId } from '../utils';
 
 export interface MoveBlockOptions {
   blockId: string;
@@ -11,22 +12,24 @@ export interface MoveBlockOptions {
 }
 
 export class MoveBlockCommand implements Command {
-  private page: Page;
+  private getPage: () => Page;
   private blockId: string;
   private targetParentId?: string;
   private targetIndex?: number;
   private targetRegionId?: string;
 
   // State for reverting
-  private blockToMove?: Block;
+  private moved = false;
   private originalParentId?: string;
   private originalIndex!: number;
   private originalRegionId?: string;
+  private resolvedIndex!: number;
+  private resolvedRegionId?: string;
 
   private emit: EngineEmitFn;
 
-  constructor(page: Page, options: MoveBlockOptions) {
-    this.page = page;
+  constructor(getPage: () => Page, options: MoveBlockOptions) {
+    this.getPage = getPage;
     this.blockId = options.blockId;
     this.targetParentId = options.targetParentId;
     this.targetIndex = options.targetIndex;
@@ -35,83 +38,121 @@ export class MoveBlockCommand implements Command {
   }
 
   apply(): void {
-    this.blockToMove = this.page.blocks[this.blockId];
-
-    if (!this.blockToMove) {
+    const page = this.getPage();
+    const blockToMove = page.blocks[this.blockId];
+    if (!blockToMove) {
       throw new Error(`Block not found: ${this.blockId}`);
     }
 
-    if (this.targetParentId && !this.page.blocks[this.targetParentId]) {
-      throw new Error(`Target parent not found: ${this.targetParentId}`);
-    }
+    const target = this.validateAndResolveTarget(page);
 
-    this.originalParentId = this.blockToMove.parentId;
-
-    // First we remove the block from the current position
     if (this.originalParentId) {
-      const parent = this.page.blocks[this.originalParentId];
-      if (parent) {
-        this.originalIndex = parent.children.indexOf(this.blockId);
-        if (this.originalIndex !== -1) {
-          parent.children.splice(this.originalIndex, 1);
-        }
+      const sourceParent = page.blocks[this.originalParentId];
+      if (sourceParent && this.originalIndex !== -1) {
+        sourceParent.children.splice(this.originalIndex, 1);
       }
-    } else {
-      // it is a region level block
-      const region = this.page.regions.find((r) => r.blocks.includes(this.blockId));
-      if (region) {
-        this.originalIndex = region.blocks.indexOf(this.blockId);
-        this.originalRegionId = getRegionId(region);
-        region.blocks.splice(this.originalIndex, 1);
+    } else if (this.originalRegionId) {
+      const sourceRegion = page.regions.find((r) => getRegionId(r) === this.originalRegionId);
+      if (sourceRegion && this.originalIndex !== -1) {
+        sourceRegion.blocks.splice(this.originalIndex, 1);
       }
     }
 
-    // the we insert the block at the new position
-    if (this.targetParentId) {
-      const targetParent = this.page.blocks[this.targetParentId];
-      this.blockToMove.parentId = this.targetParentId;
-
-      if (this.targetIndex !== undefined && this.targetIndex >= 0 && this.targetIndex <= targetParent.children.length) {
-        targetParent.children.splice(this.targetIndex, 0, this.blockId);
-      } else {
-        targetParent.children.push(this.blockId);
-      }
+    if (target.kind === 'parent') {
+      blockToMove.parentId = target.parent.id;
+      target.parent.children.splice(target.index, 0, this.blockId);
     } else {
-      this.blockToMove.parentId = undefined;
-
-      const regionId = this.targetRegionId || getRegionId(this.page.regions[0]) || 'main';
-      let targetRegion = this.page.regions.find((r) => getRegionId(r) === regionId);
-
-      if (!targetRegion) {
-        targetRegion = { id: regionId, name: regionId, blocks: [] };
-        this.page.regions.push(targetRegion);
-      }
-
-      if (this.targetIndex !== undefined && this.targetIndex >= 0 && this.targetIndex <= targetRegion.blocks.length) {
-        targetRegion.blocks.splice(this.targetIndex, 0, this.blockId);
-      } else {
-        targetRegion.blocks.push(this.blockId);
-      }
+      blockToMove.parentId = undefined;
+      const region = page.regions.find((r) => getRegionId(r) === target.regionId)!;
+      region.blocks.splice(target.index, 0, this.blockId);
     }
+
+    this.moved = true;
+    this.resolvedIndex = target.index;
+    this.resolvedRegionId = target.kind === 'region' ? target.regionId : undefined;
 
     this.emit('block:move', {
       blockId: this.blockId,
       targetParentId: this.targetParentId,
-      targetIndex: this.targetIndex,
-      targetRegionId: this.targetRegionId,
+      targetIndex: this.resolvedIndex,
+      targetRegionId: this.resolvedRegionId,
       sourceParentId: this.originalParentId || null,
       sourceRegionId: this.originalRegionId || null,
       sourceIndex: this.originalIndex,
     });
   }
 
+  /**
+   * Resolve the target parent/region and the splice index, asserting the
+   * dynamic-child placement rules against the prospective post-move layout.
+   * Captures the source position too so `revert()` can restore it. Pure read —
+   * does not mutate `page`.
+   */
+  private validateAndResolveTarget(page: Page): ResolvedTarget {
+    const blockToMove = page.blocks[this.blockId];
+    if (!blockToMove) {
+      throw new Error(`Block not found: ${this.blockId}`);
+    }
+
+    this.originalParentId = blockToMove.parentId;
+    this.originalRegionId = undefined;
+    if (this.originalParentId) {
+      const sourceParent = page.blocks[this.originalParentId];
+      this.originalIndex = sourceParent ? sourceParent.children.indexOf(this.blockId) : -1;
+    } else {
+      const sourceRegion = page.regions.find((r) => r.blocks.includes(this.blockId));
+      if (sourceRegion) {
+        this.originalRegionId = getRegionId(sourceRegion);
+        this.originalIndex = sourceRegion.blocks.indexOf(this.blockId);
+      } else {
+        this.originalIndex = -1;
+      }
+    }
+
+    if (this.targetParentId) {
+      const parent = page.blocks[this.targetParentId];
+      if (!parent) {
+        throw new Error(`Target parent not found: ${this.targetParentId}`);
+      }
+
+      const sourceIsTarget = this.originalParentId === this.targetParentId;
+      const prospective = sourceIsTarget ? parent.children.filter((id) => id !== this.blockId) : parent.children;
+      const index = clampIndex(prospective.length, this.targetIndex);
+
+      if (!canInsertDynamicChildAt(prospective, page.blocks, index)) {
+        throw new Error(
+          `Cannot place at index ${index} of ${this.targetParentId}: not a valid slot for a dynamic child`
+        );
+      }
+
+      return { kind: 'parent', parent, index };
+    }
+
+    const regionId = resolveRegionId(page, this.targetRegionId);
+    const existing = page.regions.find((r) => getRegionId(r) === regionId);
+    if (!existing) {
+      throw new Error(`Region not found: ${regionId}`);
+    }
+
+    const sourceIsTarget = this.originalRegionId === regionId;
+    const prospective = sourceIsTarget ? existing.blocks.filter((id) => id !== this.blockId) : existing.blocks;
+
+    return { kind: 'region', regionId, index: clampIndex(prospective.length, this.targetIndex) };
+  }
+
   revert(): void {
-    if (!this.blockToMove || this.originalIndex === undefined) {
+    if (!this.moved || this.originalIndex === undefined) {
       return;
     }
 
-    if (this.blockToMove.parentId) {
-      const currentParent = this.page.blocks[this.blockToMove.parentId];
+    const page = this.getPage();
+    const blockToMove = page.blocks[this.blockId];
+    if (!blockToMove) {
+      return;
+    }
+
+    if (blockToMove.parentId) {
+      const currentParent = page.blocks[blockToMove.parentId];
       if (currentParent) {
         const index = currentParent.children.indexOf(this.blockId);
         if (index !== -1) {
@@ -119,7 +160,7 @@ export class MoveBlockCommand implements Command {
         }
       }
     } else {
-      const region = this.page.regions.find((r) => r.blocks.includes(this.blockId));
+      const region = page.regions.find((r) => r.blocks.includes(this.blockId));
       if (region) {
         const index = region.blocks.indexOf(this.blockId);
         if (index !== -1) {
@@ -128,15 +169,15 @@ export class MoveBlockCommand implements Command {
       }
     }
 
-    this.blockToMove.parentId = this.originalParentId;
+    blockToMove.parentId = this.originalParentId;
 
     if (this.originalParentId) {
-      const originalParent = this.page.blocks[this.originalParentId];
+      const originalParent = page.blocks[this.originalParentId];
       if (originalParent) {
         originalParent.children.splice(this.originalIndex, 0, this.blockId);
       }
     } else if (this.originalRegionId) {
-      const region = this.page.regions.find((r) => getRegionId(r) === this.originalRegionId);
+      const region = page.regions.find((r) => getRegionId(r) === this.originalRegionId);
       if (region) {
         region.blocks.splice(this.originalIndex, 0, this.blockId);
       }
@@ -148,8 +189,8 @@ export class MoveBlockCommand implements Command {
       targetIndex: this.originalIndex,
       targetRegionId: this.originalRegionId,
       sourceParentId: this.targetParentId || null,
-      sourceRegionId: this.targetRegionId || null,
-      sourceIndex: this.targetIndex || 0,
+      sourceRegionId: this.resolvedRegionId || null,
+      sourceIndex: this.resolvedIndex,
     });
   }
 
