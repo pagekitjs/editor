@@ -12,7 +12,7 @@ import PrefixWrap from 'postcss-prefixwrap';
 export default defineConfig({
   plugins: [
     dts({
-      processor: 'ts',
+      processor: 'vue',
       outDirs: 'dist',
       entryRoot: 'src',
       include: ['src/**/*'],
