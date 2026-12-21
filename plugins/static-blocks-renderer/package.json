@@ -46,7 +46,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/composely/editor.git"
+    "url": "git+https://github.com/pagekitjs/editor.git",
+    "directory": "plugins/static-blocks-renderer"
   },
   "publishConfig": {
     "access": "public"

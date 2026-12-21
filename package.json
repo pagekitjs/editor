@@ -48,6 +48,10 @@
   "publishConfig": {
     "access": "public"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pagekitjs/editor.git"
+  },
   "workspaces": [
     "packages/*",
     "plugins/*",

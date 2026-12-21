@@ -24,7 +24,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/composely/editor.git"
+    "url": "git+https://github.com/pagekitjs/editor.git",
+    "directory": "packages/event-bus"
   },
   "publishConfig": {
     "access": "public"

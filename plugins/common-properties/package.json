@@ -58,7 +58,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/composely/editor.git"
+    "url": "git+https://github.com/pagekitjs/editor.git",
+    "directory": "plugins/common-properties"
   },
   "publishConfig": {
     "access": "public"
