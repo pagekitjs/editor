@@ -4,17 +4,18 @@ on:
   push:
     branches:
       - main
-    paths:
-      - '.changeset/**'
-      - 'packages/**'
-      - 'plugins/**'
-      - '.github/workflows/release.yml'
+  workflow_dispatch:
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write # Required for npm Trusted Publishing (OIDC) and provenance attestations
+
 jobs:
   release:
-    name: Release
+    name: Version & Publish
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -22,27 +23,42 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: oven-sh/setup-bun@v2
+      - name: Setup Node.js (npm 11.5.1+ for Trusted Publishing)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Ensure npm supports OIDC Trusted Publishing
+        run: npm --version
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Build packages
+      - name: Run tests
+        run: bun run test
+
+      - name: Build packages and plugins
         run: bun run build
 
-      - name: Create Release Pull Request or Publish
+      - name: Create Release PR or Publish to npm (Trusted Publishing)
         id: changesets
         uses: changesets/action@v1
         with:
-          publish: bun run release
           version: bun run changeset:version
-          commit: "chore: version packages"
+          publish: bun run release
+          commit: 'chore(release): version packages'
+          title: 'chore(release): version packages'
+          createGithubReleases: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # No NPM_TOKEN needed — npm CLI authenticates via GitHub OIDC Trusted Publishing
 
       - name: Send Discord notification
-        if: steps.changesets.outputs.published == 'true'
+        if: steps.changesets.outputs.published == 'true' && env.DISCORD_WEBHOOK != ''
         uses: Ilshidur/action-discord@master
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
