@@ -1,6 +1,6 @@
 {
   "name": "@pagekitjs/event-bus",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Generic event bus utility for Compose packages",
   "keywords": [
     "compose",
