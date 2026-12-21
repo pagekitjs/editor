@@ -1,5 +1,12 @@
 # @composely/core
 
+## 1.3.0
+
+### Patch Changes
+
+- @pagekitjs/event-bus@1.3.0
+- @pagekitjs/types@1.3.0
+
 ## 1.2.0
 
 ### Patch Changes
