@@ -1,6 +1,6 @@
 {
   "name": "@pagekitjs/messenger",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "A type wrapper of window.postMessage for iframe/parent communication",
   "keywords": [
     "compose",
