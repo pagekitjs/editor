@@ -277,7 +277,7 @@ describe('InsertBlockCommand', () => {
     it('should revert block insertion', () => {
       page.regions[0] = {
         id: 'main',
-        name: 'Main Content',
+        name: 'Template',
         blocks: ['existing-block', 'parent-block'],
       };
 

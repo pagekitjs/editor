@@ -148,34 +148,40 @@ onBeforeUnmount(() => {
 <template>
   <!-- Plain textarea fallback -->
   <div v-if="isPlain" class="flex flex-col gap-1.5">
-    <label v-if="field.label || field.id" class="block text-[12px] font-medium text-neutral-300 tracking-[0.01em]">
+    <label
+      v-if="field.label || field.id"
+      class="block text-[12px] font-medium text-ui-text-secondary tracking-[0.01em]"
+    >
       {{ field.label || field.id }}
     </label>
     <textarea
       v-model="value"
       :rows="field.rows || 3"
       :placeholder="field.placeholder"
-      class="w-full px-2.5 py-2 text-[12.5px] leading-relaxed text-neutral-100 placeholder:text-neutral-500 bg-[#262626] border border-white/8 rounded-md transition-colors hover:border-white/15 focus:outline-none focus:border-accent/80 focus:ring-1 focus:ring-accent/35 resize-y"
+      class="w-full px-2.5 py-2 text-[12.5px] leading-relaxed text-ui-text placeholder:text-ui-text-disabled bg-ui-surface border border-ui-border rounded-md transition-colors hover:border-ui-border-strong focus:outline-none focus:border-ui-focus focus:ring-1 focus:ring-ui-focus/30 resize-y"
     />
   </div>
 
   <!-- Mini Rich-Text Editor -->
   <div v-else class="flex flex-col gap-1.5">
-    <label v-if="field.label || field.id" class="block text-[12px] font-medium text-neutral-300 tracking-[0.01em]">
+    <label
+      v-if="field.label || field.id"
+      class="block text-[12px] font-medium text-ui-text-secondary tracking-[0.01em]"
+    >
       {{ field.label || field.id }}
     </label>
 
     <div
-      class="rounded-md bg-[#262626] border border-white/8 overflow-hidden transition-colors hover:border-white/15"
-      :class="{ 'border-accent/80 ring-1 ring-accent/35': isFocused }"
+      class="rounded-md bg-ui-surface border border-ui-border overflow-hidden transition-colors hover:border-ui-border-strong"
+      :class="{ 'border-ui-interactive ring-1 ring-accent/35': isFocused }"
     >
       <!-- Toolbar -->
-      <div class="flex items-center flex-wrap gap-0.5 px-1.5 py-1 bg-[#1f1f1f] border-b border-white/[0.07]">
+      <div class="flex items-center flex-wrap gap-0.5 px-1.5 py-1 bg-ui-surface-muted border-b border-ui-border">
         <button
           type="button"
           title="Bold (Ctrl+B)"
           :data-state="activeFormats.bold ? 'checked' : 'unchecked'"
-          class="w-6 h-6 flex items-center justify-center rounded-sm text-[12px] font-bold text-neutral-300 hover:text-white hover:bg-white/8 transition-colors cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+          class="w-6 h-6 flex items-center justify-center rounded-sm text-[12px] font-bold text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-colors cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
           @mousedown.prevent="exec('bold')"
         >
           B
@@ -185,7 +191,7 @@ onBeforeUnmount(() => {
           type="button"
           title="Italic (Ctrl+I)"
           :data-state="activeFormats.italic ? 'checked' : 'unchecked'"
-          class="w-6 h-6 flex items-center justify-center rounded-sm text-[12px] italic font-serif text-neutral-300 hover:text-white hover:bg-white/8 transition-colors cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+          class="w-6 h-6 flex items-center justify-center rounded-sm text-[12px] italic font-serif text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-colors cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
           @mousedown.prevent="exec('italic')"
         >
           I
@@ -195,7 +201,7 @@ onBeforeUnmount(() => {
           type="button"
           title="Underline (Ctrl+U)"
           :data-state="activeFormats.underline ? 'checked' : 'unchecked'"
-          class="w-6 h-6 flex items-center justify-center rounded-sm text-[12px] underline text-neutral-300 hover:text-white hover:bg-white/8 transition-colors cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+          class="w-6 h-6 flex items-center justify-center rounded-sm text-[12px] underline text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-colors cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
           @mousedown.prevent="exec('underline')"
         >
           U
@@ -205,19 +211,19 @@ onBeforeUnmount(() => {
           type="button"
           title="Strikethrough"
           :data-state="activeFormats.strikeThrough ? 'checked' : 'unchecked'"
-          class="w-6 h-6 flex items-center justify-center rounded-sm text-[12px] line-through text-neutral-300 hover:text-white hover:bg-white/8 transition-colors cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+          class="w-6 h-6 flex items-center justify-center rounded-sm text-[12px] line-through text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-colors cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
           @mousedown.prevent="exec('strikeThrough')"
         >
           S
         </button>
 
-        <span class="w-px h-3.5 bg-white/10 mx-1" />
+        <span class="w-px h-3.5 bg-ui-surface-active mx-1" />
 
         <button
           type="button"
           title="Bullet List"
           :data-state="activeFormats.insertUnorderedList ? 'checked' : 'unchecked'"
-          class="w-6 h-6 flex items-center justify-center rounded-sm text-neutral-300 hover:text-white hover:bg-white/8 transition-colors cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+          class="w-6 h-6 flex items-center justify-center rounded-sm text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-colors cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
           @mousedown.prevent="exec('insertUnorderedList')"
         >
           <svg
@@ -239,7 +245,7 @@ onBeforeUnmount(() => {
           type="button"
           title="Numbered List"
           :data-state="activeFormats.insertOrderedList ? 'checked' : 'unchecked'"
-          class="w-6 h-6 flex items-center justify-center rounded-sm text-neutral-300 hover:text-white hover:bg-white/8 transition-colors cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+          class="w-6 h-6 flex items-center justify-center rounded-sm text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-colors cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
           @mousedown.prevent="exec('insertOrderedList')"
         >
           <svg
@@ -255,13 +261,13 @@ onBeforeUnmount(() => {
           </svg>
         </button>
 
-        <span class="w-px h-3.5 bg-white/10 mx-1" />
+        <span class="w-px h-3.5 bg-ui-surface-active mx-1" />
 
         <button
           type="button"
           title="Insert Link"
           :data-state="showLinkInput ? 'checked' : 'unchecked'"
-          class="w-6 h-6 flex items-center justify-center rounded-sm text-neutral-300 hover:text-white hover:bg-white/8 transition-colors cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+          class="w-6 h-6 flex items-center justify-center rounded-sm text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-colors cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
           @mousedown.prevent="openLinkBar"
         >
           <svg
@@ -282,7 +288,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           title="Clear Formatting"
-          class="w-6 h-6 flex items-center justify-center rounded-sm text-neutral-400 hover:text-white hover:bg-white/8 transition-colors cursor-pointer ml-auto"
+          class="w-6 h-6 flex items-center justify-center rounded-sm text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-colors cursor-pointer ml-auto"
           @mousedown.prevent="exec('removeFormat')"
         >
           <svg
@@ -299,25 +305,28 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- Inline Link Input Bar -->
-      <div v-if="showLinkInput" class="flex items-center gap-1.5 px-2 py-1.5 bg-[#1b1b1b] border-b border-white/[0.07]">
+      <div
+        v-if="showLinkInput"
+        class="flex items-center gap-1.5 px-2 py-1.5 bg-ui-surface-muted border-b border-ui-border"
+      >
         <input
           v-model="linkUrl"
           type="url"
           placeholder="https://example.com"
-          class="flex-1 h-6 px-2 rounded bg-[#2a2a2a] border border-white/10 text-[11.5px] text-neutral-100 placeholder:text-neutral-500 focus:outline-none focus:border-accent/80"
+          class="flex-1 h-6 px-2 rounded bg-ui-surface border border-ui-border text-[11.5px] text-ui-text placeholder:text-ui-text-disabled focus:outline-none focus:border-ui-focus"
           @keydown.enter.prevent="applyLink"
           @keydown.escape.prevent="cancelLink"
         />
         <button
           type="button"
-          class="h-6 px-2 rounded bg-accent text-neutral-950 text-[11px] font-semibold hover:opacity-90 cursor-pointer"
+          class="h-6 px-2 rounded bg-ui-primary text-ui-primary-text text-[11px] font-semibold hover:opacity-90 cursor-pointer"
           @click="applyLink"
         >
           Apply
         </button>
         <button
           type="button"
-          class="h-6 px-1.5 rounded text-[11px] text-neutral-400 hover:text-white hover:bg-white/8 cursor-pointer"
+          class="h-6 px-1.5 rounded text-[11px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover cursor-pointer"
           @click="cancelLink"
         >
           ✕
@@ -328,7 +337,7 @@ onBeforeUnmount(() => {
       <div class="relative">
         <div
           v-if="isEmpty && field.placeholder"
-          class="absolute top-2 left-2.5 right-2.5 text-[12.5px] text-neutral-500 pointer-events-none select-none"
+          class="absolute top-2 left-2.5 right-2.5 text-[12.5px] text-ui-text-disabled pointer-events-none select-none"
         >
           {{ field.placeholder }}
         </div>
@@ -336,7 +345,7 @@ onBeforeUnmount(() => {
           ref="editorRef"
           contenteditable="true"
           :style="minHeightStyle"
-          class="px-2.5 py-2 text-[12.5px] leading-relaxed text-neutral-100 focus:outline-none max-h-48 overflow-y-auto [&_a]:text-accent [&_a]:underline [&_ul]:list-disc [&_ul]:pl-4 [&_ol]:list-decimal [&_ol]:pl-4 [&_b]:font-semibold [&_strong]:font-semibold"
+          class="px-2.5 py-2 text-[12.5px] leading-relaxed text-ui-text focus:outline-none max-h-48 overflow-y-auto [&_a]:text-ui-interactive [&_a]:underline [&_ul]:list-disc [&_ul]:pl-4 [&_ol]:list-decimal [&_ol]:pl-4 [&_b]:font-semibold [&_strong]:font-semibold"
           @input="handleInput"
           @focus="
             isFocused = true;

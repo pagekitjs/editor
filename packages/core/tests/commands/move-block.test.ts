@@ -76,7 +76,7 @@ describe('MoveBlockCommand', () => {
     it('should emit the resolved region id when moving to the default region', () => {
       page.regions[0] = {
         id: 'main',
-        name: 'Main Content',
+        name: 'Template',
         blocks: ['block-1', 'block-2', 'block-3'],
       };
 

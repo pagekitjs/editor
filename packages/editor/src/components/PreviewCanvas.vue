@@ -100,12 +100,8 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div ref="previewWrapper" class="h-full w-full relative preview-wrapper overflow-hidden">
-    <div
-      ref="canvasContainer"
-      class="bg-white mx-auto rounded-xs relative transition-transform duration-300 ease-out"
-      :style="canvasStyle"
-    >
+  <div ref="previewWrapper" class="Editor-UI-preview-wrapper preview-wrapper">
+    <div ref="canvasContainer" class="Editor-UI-preview-canvas" :style="canvasStyle">
       <iframe
         ref="previewFrame"
         :src="currentPreviewUrl"

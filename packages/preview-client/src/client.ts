@@ -2,6 +2,9 @@ import type { Block, WindowMessages } from '@pagekitjs/types';
 import { createParentMessenger, WindowMessenger } from '@pagekitjs/messenger';
 import { EventBus } from '@pagekitjs/event-bus';
 import { Inspector } from './inspector';
+import { KeyboardForwarder } from './keyboard-forwarder';
+import { ContextMenuHandler } from './context-menu-handler';
+import { DirectEditHandler } from './direct-edit-handler';
 
 export interface PreviewClientEvents extends WindowMessages {
   [event: string]: any;
@@ -25,12 +28,31 @@ export class PreviewClient extends EventBus<PreviewClientEvents> {
   private messenger: WindowMessenger<WindowMessages>;
   private blocks = new Map<string, Block>();
   public inspector: Inspector;
+  public keyboardForwarder: KeyboardForwarder;
+  public contextMenu: ContextMenuHandler;
+  public directEdit: DirectEditHandler;
 
   constructor() {
     super();
 
     this.messenger = createParentMessenger(window.origin);
     this.inspector = new Inspector(this.messenger, this);
+    this.keyboardForwarder = new KeyboardForwarder(this.messenger);
+    this.contextMenu = new ContextMenuHandler(this.messenger, (blockId) => this.getBlock(blockId)?.type);
+    this.directEdit = new DirectEditHandler(this.messenger);
+
+    this.contextMenu.enable();
+    this.directEdit.enable();
+
+    this.messenger.listen('pagekit.inspector.enable', () => {
+      this.contextMenu.enable();
+      this.directEdit.enable();
+    });
+
+    this.messenger.listen('pagekit.inspector.disable', () => {
+      this.contextMenu.disable();
+      this.directEdit.disable();
+    });
 
     this.initialize();
   }

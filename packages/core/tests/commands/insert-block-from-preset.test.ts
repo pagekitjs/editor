@@ -401,7 +401,7 @@ describe('InsertBlockFromPresetCommand', () => {
     it('should revert preset insertion with children', () => {
       page.regions[0] = {
         id: 'main',
-        name: 'Main Content',
+        name: 'Template',
         blocks: ['existing-block', 'parent-block'],
       };
 

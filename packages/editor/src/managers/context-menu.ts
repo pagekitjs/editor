@@ -38,11 +38,13 @@ export class ContextMenuManager {
     // Register the built-in actions provider
     this.registerBuiltInProvider();
 
-    this.preview.onReady(() => {
-      // Listen for context menu requests from preview
-      this.preview.onMessage('pagekit.context-menu.request', (data) => {
-        this.handleContextMenuRequest(data);
-      });
+    // Listen for context menu requests and clicks from preview (persists across frame reloads)
+    this.preview.onMessage('pagekit.context-menu.request', (data) => {
+      this.handleContextMenuRequest(data);
+    });
+
+    this.preview.onMessage('pagekit.preview.click', () => {
+      this.close();
     });
   }
 

@@ -32,7 +32,6 @@ const hasGroupedProperties = computed(() => {
   return propertyFields.value.some((field: PropertyField) => field.group);
 });
 
-// Group properties by their group attribute
 const propertyGroups = computed(() => {
   if (!hasGroupedProperties.value) return [];
 
@@ -56,7 +55,6 @@ const propertyGroups = computed(() => {
   return Array.from(groups.values());
 });
 
-// open the first group by default
 const defaultOpenGroups = computed(() => {
   if (propertyGroups.value.length === 0) {
     return [];
@@ -101,19 +99,19 @@ function updateProperty(propertyId: string, value: any) {
             v-for="group in propertyGroups"
             :key="group.id"
             :value="group.id"
-            class="border-b border-gray-700"
+            class="Editor-UI-accordion__item"
           >
-            <Accordion.ItemTrigger
-              class="flex w-full items-center justify-between p-2 text-left hover:bg-neutral-700 transition-colors"
-            >
-              <span class="text-sm font-medium text-gray-100 hover:text-gray-200 capitalize">{{ group.label }}</span>
-              <Accordion.ItemIndicator class="transition-transform duration-200 data-[state=open]:rotate-180">
-                <icon-chevron-down class="w-4 h-4 text-gray-200" />
+            <Accordion.ItemTrigger class="Editor-UI-accordion__trigger">
+              <span class="capitalize">{{ group.label }}</span>
+              <Accordion.ItemIndicator
+                class="transition-transform duration-200 data-[state=open]:rotate-180 text-ui-icon"
+              >
+                <icon-chevron-down class="w-4 h-4" />
               </Accordion.ItemIndicator>
             </Accordion.ItemTrigger>
             <Accordion.ItemContent class="overflow-hidden">
-              <div class="p-2">
-                <TransitionGroup name="property-field" tag="div" class="space-y-4">
+              <div class="Editor-UI-accordion__content">
+                <TransitionGroup name="property-field" tag="div" class="space-y-3.5">
                   <PropertyField
                     v-for="field in group.fields"
                     :key="field.id"
@@ -127,8 +125,9 @@ function updateProperty(propertyId: string, value: any) {
           </Accordion.Item>
         </Accordion.Root>
       </template>
-      <div v-else class="p-2">
-        <TransitionGroup name="property-field" tag="div" class="space-y-2">
+
+      <div v-else class="p-3.5">
+        <TransitionGroup name="property-field" tag="div" class="space-y-3.5">
           <PropertyField
             v-for="field in propertyFields"
             :key="field.id"
@@ -139,8 +138,9 @@ function updateProperty(propertyId: string, value: any) {
         </TransitionGroup>
       </div>
     </template>
-    <div v-else class="text-center py-8">
-      <p class="text-sm text-gray-200">
+
+    <div v-else class="text-center py-8 px-4">
+      <p class="text-xs text-ui-text-secondary">
         {{ t('configPanels.noProperties') }}
       </p>
     </div>

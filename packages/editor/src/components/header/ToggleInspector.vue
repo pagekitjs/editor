@@ -5,13 +5,15 @@ const { isEnabled, toggle } = useInspector();
 
 <template>
   <UiButton
-    @click="toggle"
-    :variant="isEnabled ? 'subtle' : 'none'"
+    variant="plain"
     size="md"
     rounded="full"
     square
-    :title="isEnabled ? t('header.disableInspector') : t('header.enableInspector')"
+    :active="isEnabled"
+    :tooltip="isEnabled ? t('header.disableInspector') : t('header.enableInspector')"
+    shortcut="i"
+    @click="toggle"
   >
-    <InspectIcon class="w-4 h-4" />
+    <InspectIcon class="size-4.5" />
   </UiButton>
 </template>

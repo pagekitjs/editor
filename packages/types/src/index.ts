@@ -228,4 +228,18 @@ export interface WindowMessages {
 
   // Context Menu Messages (Editor → Preview)
   'pagekit.context-menu.close': void;
+
+  // Keyboard Shortcut Forwarding (Editor ↔ Preview)
+  'pagekit.editor.shortcuts': {
+    shortcuts: Array<{ key: string; allowInInput?: boolean }>;
+  };
+  'pagekit.preview.keydown': {
+    key: string;
+    code: string;
+    ctrlKey: boolean;
+    metaKey: boolean;
+    shiftKey: boolean;
+    altKey: boolean;
+    inInput: boolean;
+  };
 }

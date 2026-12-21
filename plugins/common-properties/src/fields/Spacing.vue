@@ -95,10 +95,10 @@ function resetAll() {
 </script>
 
 <template>
-  <div class="flex flex-col gap-1.5">
+  <div class="flex flex-col gap-2">
     <!-- Header row: Label + Unit / Link / Reset -->
     <div class="flex items-center justify-between gap-2">
-      <label v-if="field.label" class="block text-[12px] font-medium text-neutral-300 tracking-[0.01em]">
+      <label v-if="field.label" class="Editor-UI-field__label flex-none!">
         {{ field.label }}
       </label>
 
@@ -107,7 +107,7 @@ function resetAll() {
           v-if="hasNonZero"
           type="button"
           title="Reset spacing"
-          class="h-5 px-1.5 rounded text-[10.5px] font-medium text-neutral-400 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
+          class="h-6 px-2 rounded-md text-xs font-medium text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-colors cursor-pointer"
           @click="resetAll"
         >
           Reset
@@ -116,11 +116,11 @@ function resetAll() {
           type="button"
           :title="linked ? 'Linked sides (click to unlink)' : 'Unlinked sides (click to link all 4)'"
           :data-state="linked ? 'checked' : 'unchecked'"
-          class="h-5 w-5 flex items-center justify-center rounded text-neutral-400 hover:text-white hover:bg-white/[0.08] data-[state=checked]:text-accent data-[state=checked]:bg-accent/15 transition-colors cursor-pointer"
+          class="h-6 w-6 flex items-center justify-center rounded-md text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover data-[state=checked]:text-ui-interactive data-[state=checked]:bg-ui-interactive/12 transition-colors cursor-pointer"
           @click="linked = !linked"
         >
           <svg
-            class="w-3 h-3"
+            class="w-3.5 h-3.5"
             viewBox="0 0 16 16"
             fill="none"
             stroke="currentColor"
@@ -141,7 +141,7 @@ function resetAll() {
         <button
           type="button"
           title="Click to cycle unit (px / rem / %)"
-          class="h-5 px-1.5 rounded bg-[#262626] border border-white/[0.08] text-[10.5px] font-mono text-neutral-300 hover:text-white hover:border-white/[0.18] transition-colors cursor-pointer"
+          class="h-6 px-2 rounded-md bg-ui-surface border border-ui-border text-xs font-mono text-ui-text-secondary hover:text-ui-text hover:border-ui-border-strong transition-colors cursor-pointer"
           @click="cycleUnit"
         >
           {{ normalized.unit }}
@@ -149,32 +149,32 @@ function resetAll() {
       </div>
     </div>
 
-    <!-- Visual Box Model Control (beveled outer Margin + elevated inner Padding) -->
+    <!-- Visual Box Model Control (token-driven light & dark compatible) -->
     <div
-      class="relative rounded-md overflow-hidden border border-white/[0.07] select-none bg-[#222222]"
-      style="min-height: 146px"
+      class="relative rounded-lg overflow-hidden border border-ui-border select-none"
+      style="min-height: 146px; background: var(--editor-ui-color-spacing-margin)"
     >
-      <!-- Top & bottom beveled margin facets for authentic visual depth -->
+      <!-- Beveled margin facets driven by CSS variables -->
       <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none" viewBox="0 0 240 146">
-        <!-- Top trapezoid -->
-        <polygon points="0,0 240,0 202,32 38,32" fill="#2c2c2c" />
-        <!-- Bottom trapezoid -->
-        <polygon points="38,114 202,114 240,146 0,146" fill="#2c2c2c" />
-        <!-- Left trapezoid -->
-        <polygon points="0,0 38,32 38,114 0,146" fill="#212121" />
-        <!-- Right trapezoid -->
-        <polygon points="240,0 240,146 202,114 202,32" fill="#212121" />
+        <polygon points="0,0 240,0 202,32 38,32" style="fill: var(--editor-ui-color-spacing-margin)" />
+        <polygon points="38,114 202,114 240,146 0,146" style="fill: var(--editor-ui-color-spacing-margin)" />
+        <polygon points="0,0 38,32 38,114 0,146" style="fill: var(--editor-ui-color-spacing-margin-side)" />
+        <polygon points="240,0 240,146 202,114 202,32" style="fill: var(--editor-ui-color-spacing-margin-side)" />
+        <line x1="0" y1="0" x2="38" y2="32" style="stroke: var(--editor-ui-color-border)" stroke-width="0.75" />
+        <line x1="240" y1="0" x2="202" y2="32" style="stroke: var(--editor-ui-color-border)" stroke-width="0.75" />
+        <line x1="0" y1="146" x2="38" y2="114" style="stroke: var(--editor-ui-color-border)" stroke-width="0.75" />
+        <line x1="240" y1="146" x2="202" y2="114" style="stroke: var(--editor-ui-color-border)" stroke-width="0.75" />
       </svg>
 
       <!-- Subtle Margin corner badge -->
       <span
-        class="absolute top-1 left-1.5 text-[9px] font-semibold uppercase tracking-wider text-neutral-500/80 pointer-events-none"
+        class="absolute top-1 left-2 text-[9px] font-semibold uppercase tracking-wider text-ui-text-secondary pointer-events-none"
       >
         M
       </span>
 
       <!-- Outer grid: Margin top / left / center(Padding) / right / bottom -->
-      <div class="relative z-10 grid grid-cols-[38px_1fr_38px] grid-rows-[32px_1fr_32px] min-h-[146px]">
+      <div class="relative z-10 grid grid-cols-[40px_1fr_40px] grid-rows-[32px_1fr_32px] min-h-36.5">
         <!-- Margin Top -->
         <div class="col-start-2 row-start-1 flex items-center justify-center">
           <input
@@ -182,7 +182,7 @@ function resetAll() {
             inputmode="numeric"
             aria-label="Margin top"
             :value="normalized.margin.top"
-            class="w-12 h-6 text-center bg-transparent rounded text-[12px] font-medium tabular-nums text-neutral-100 hover:bg-white/[0.08] focus:bg-[#1a1a1a] focus:outline-none focus:ring-1 focus:ring-accent/70 transition-colors"
+            class="w-12 h-6 text-center bg-transparent rounded-md text-xs font-medium tabular-nums text-ui-text hover:bg-ui-surface focus:bg-ui-surface focus:outline-none focus:ring-1 focus:ring-ui-focus transition-colors"
             @change="setSide('margin', 'top', ($event.target as HTMLInputElement).value)"
             @keydown="handleKeydown('margin', 'top', $event)"
           />
@@ -195,7 +195,7 @@ function resetAll() {
             inputmode="numeric"
             aria-label="Margin left"
             :value="normalized.margin.left"
-            class="w-8 h-6 text-center bg-transparent rounded text-[12px] font-medium tabular-nums text-neutral-100 hover:bg-white/[0.08] focus:bg-[#1a1a1a] focus:outline-none focus:ring-1 focus:ring-accent/70 transition-colors"
+            class="w-8 h-6 text-center bg-transparent rounded-md text-xs font-medium tabular-nums text-ui-text hover:bg-ui-surface focus:bg-ui-surface focus:outline-none focus:ring-1 focus:ring-ui-focus transition-colors"
             @change="setSide('margin', 'left', ($event.target as HTMLInputElement).value)"
             @keydown="handleKeydown('margin', 'left', $event)"
           />
@@ -203,10 +203,11 @@ function resetAll() {
 
         <!-- Inner Padding Box -->
         <div
-          class="col-start-2 row-start-2 relative rounded-[4px] bg-[#4a4a4a] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_2px_6px_rgba(0,0,0,0.35)] grid grid-cols-[30px_1fr_30px] grid-rows-[26px_1fr_26px]"
+          class="col-start-2 row-start-2 relative rounded-md border border-ui-border grid grid-cols-[32px_1fr_32px] grid-rows-[26px_1fr_26px]"
+          style="background: var(--editor-ui-color-spacing-padding); box-shadow: var(--editor-ui-shadow-xs)"
         >
           <span
-            class="absolute top-0.5 left-1.5 text-[8.5px] font-semibold uppercase tracking-wider text-neutral-300/50 pointer-events-none"
+            class="absolute top-0.5 left-1.5 text-[8.5px] font-semibold uppercase tracking-wider text-ui-text-secondary pointer-events-none"
           >
             P
           </span>
@@ -218,7 +219,7 @@ function resetAll() {
               inputmode="numeric"
               aria-label="Padding top"
               :value="normalized.padding.top"
-              class="w-11 h-5 text-center bg-transparent rounded text-[12px] font-medium tabular-nums text-neutral-100 hover:bg-white/[0.12] focus:bg-[#2a2a2a] focus:outline-none focus:ring-1 focus:ring-accent/80 transition-colors"
+              class="w-11 h-5 text-center bg-transparent rounded text-xs font-medium tabular-nums text-ui-text hover:bg-ui-surface-hover focus:bg-ui-surface focus:outline-none focus:ring-1 focus:ring-ui-focus transition-colors"
               @change="setSide('padding', 'top', ($event.target as HTMLInputElement).value)"
               @keydown="handleKeydown('padding', 'top', $event)"
             />
@@ -231,7 +232,7 @@ function resetAll() {
               inputmode="numeric"
               aria-label="Padding left"
               :value="normalized.padding.left"
-              class="w-7 h-5 text-center bg-transparent rounded text-[12px] font-medium tabular-nums text-neutral-100 hover:bg-white/[0.12] focus:bg-[#2a2a2a] focus:outline-none focus:ring-1 focus:ring-accent/80 transition-colors"
+              class="w-7 h-5 text-center bg-transparent rounded text-xs font-medium tabular-nums text-ui-text hover:bg-ui-surface-hover focus:bg-ui-surface focus:outline-none focus:ring-1 focus:ring-ui-focus transition-colors"
               @change="setSide('padding', 'left', ($event.target as HTMLInputElement).value)"
               @keydown="handleKeydown('padding', 'left', $event)"
             />
@@ -239,7 +240,10 @@ function resetAll() {
 
           <!-- Center Content Indicator -->
           <div class="col-start-2 row-start-2 flex items-center justify-center px-1.5">
-            <div class="w-full h-3.5 rounded-[2px] bg-[#242424] border border-white/[0.06]" />
+            <div
+              class="w-full h-3.5 rounded-sm border border-ui-border"
+              style="background: var(--editor-ui-color-spacing-content)"
+            />
           </div>
 
           <!-- Padding Right -->
@@ -249,7 +253,7 @@ function resetAll() {
               inputmode="numeric"
               aria-label="Padding right"
               :value="normalized.padding.right"
-              class="w-7 h-5 text-center bg-transparent rounded text-[12px] font-medium tabular-nums text-neutral-100 hover:bg-white/[0.12] focus:bg-[#2a2a2a] focus:outline-none focus:ring-1 focus:ring-accent/80 transition-colors"
+              class="w-7 h-5 text-center bg-transparent rounded text-xs font-medium tabular-nums text-ui-text hover:bg-ui-surface-hover focus:bg-ui-surface focus:outline-none focus:ring-1 focus:ring-ui-focus transition-colors"
               @change="setSide('padding', 'right', ($event.target as HTMLInputElement).value)"
               @keydown="handleKeydown('padding', 'right', $event)"
             />
@@ -262,7 +266,7 @@ function resetAll() {
               inputmode="numeric"
               aria-label="Padding bottom"
               :value="normalized.padding.bottom"
-              class="w-11 h-5 text-center bg-transparent rounded text-[12px] font-medium tabular-nums text-neutral-100 hover:bg-white/[0.12] focus:bg-[#2a2a2a] focus:outline-none focus:ring-1 focus:ring-accent/80 transition-colors"
+              class="w-11 h-5 text-center bg-transparent rounded text-xs font-medium tabular-nums text-ui-text hover:bg-ui-surface-hover focus:bg-ui-surface focus:outline-none focus:ring-1 focus:ring-ui-focus transition-colors"
               @change="setSide('padding', 'bottom', ($event.target as HTMLInputElement).value)"
               @keydown="handleKeydown('padding', 'bottom', $event)"
             />
@@ -276,7 +280,7 @@ function resetAll() {
             inputmode="numeric"
             aria-label="Margin right"
             :value="normalized.margin.right"
-            class="w-8 h-6 text-center bg-transparent rounded text-[12px] font-medium tabular-nums text-neutral-100 hover:bg-white/[0.08] focus:bg-[#1a1a1a] focus:outline-none focus:ring-1 focus:ring-accent/70 transition-colors"
+            class="w-8 h-6 text-center bg-transparent rounded-md text-xs font-medium tabular-nums text-ui-text hover:bg-ui-surface focus:bg-ui-surface focus:outline-none focus:ring-1 focus:ring-ui-focus transition-colors"
             @change="setSide('margin', 'right', ($event.target as HTMLInputElement).value)"
             @keydown="handleKeydown('margin', 'right', $event)"
           />
@@ -289,7 +293,7 @@ function resetAll() {
             inputmode="numeric"
             aria-label="Margin bottom"
             :value="normalized.margin.bottom"
-            class="w-12 h-6 text-center bg-transparent rounded text-[12px] font-medium tabular-nums text-neutral-100 hover:bg-white/[0.08] focus:bg-[#1a1a1a] focus:outline-none focus:ring-1 focus:ring-accent/70 transition-colors"
+            class="w-12 h-6 text-center bg-transparent rounded-md text-xs font-medium tabular-nums text-ui-text hover:bg-ui-surface focus:bg-ui-surface focus:outline-none focus:ring-1 focus:ring-ui-focus transition-colors"
             @change="setSide('margin', 'bottom', ($event.target as HTMLInputElement).value)"
             @keydown="handleKeydown('margin', 'bottom', $event)"
           />

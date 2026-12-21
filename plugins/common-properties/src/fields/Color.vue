@@ -38,41 +38,41 @@ const handleValueChange = (details: { value: Color }) => {
 </script>
 
 <template>
-  <ColorPicker.Root v-model="value" format="rgba" class="flex flex-col gap-1.5" @value-change="handleValueChange">
-    <ColorPicker.Label v-if="field.label" class="block text-[12px] font-medium text-neutral-300 tracking-[0.01em]">
+  <ColorPicker.Root v-model="value" format="rgba" class="Editor-UI-field" @value-change="handleValueChange">
+    <ColorPicker.Label v-if="field.label" class="Editor-UI-field__label">
       {{ field.label }}
     </ColorPicker.Label>
 
-    <ColorPicker.Control
-      class="flex items-center h-8 px-1.5 gap-2 bg-[#262626] border border-white/8 rounded-md transition-colors hover:border-white/15 focus-within:border-accent/80 focus-within:ring-1 focus-within:ring-accent/35"
-    >
-      <ColorPicker.Trigger
-        class="appearance-none rounded-sm cursor-pointer inline-flex items-center justify-center outline-none h-5 w-5 shrink-0 overflow-hidden ring-1 ring-white/15 relative"
-      >
-        <ColorPicker.TransparencyGrid class="rounded-sm" />
-        <ColorPicker.ValueSwatch class="h-5 w-5 rounded-sm" />
-      </ColorPicker.Trigger>
+    <div class="Editor-UI-field__control">
+      <ColorPicker.Control class="Editor-UI-input-group !px-2 gap-2">
+        <ColorPicker.Trigger
+          class="appearance-none rounded-sm cursor-pointer inline-flex items-center justify-center outline-none h-5 w-5 shrink-0 overflow-hidden ring-1 ring-ui-border relative"
+        >
+          <ColorPicker.TransparencyGrid class="rounded-sm" />
+          <ColorPicker.ValueSwatch class="h-5 w-5 rounded-sm" />
+        </ColorPicker.Trigger>
 
-      <ColorPicker.ChannelInput
-        channel="hex"
-        class="appearance-none bg-transparent outline-0 w-full h-full text-[12.5px] font-mono uppercase tracking-wide text-neutral-100"
-      />
-    </ColorPicker.Control>
+        <ColorPicker.ChannelInput
+          channel="hex"
+          class="Editor-UI-input-group__input font-mono uppercase tracking-wide"
+        />
+      </ColorPicker.Control>
+    </div>
 
-    <ColorPicker.Positioner class="w-60 z-50!">
+    <ColorPicker.Positioner class="w-60 !z-50">
       <ColorPicker.Content
-        class="flex flex-col p-3 gap-3 rounded-lg bg-[#202020] border border-white/10 shadow-2xl data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out data-[state=closed]:hidden"
+        class="Editor-UI-popover flex flex-col p-3 gap-3 data-[state=open]:animate-enter data-[state=closed]:animate-exit data-[state=closed]:hidden"
       >
         <ColorPicker.Area
-          class="rounded-md overflow-hidden h-36 touch-none forced-color-adjust-none ring-1 ring-white/10"
+          class="rounded-md overflow-hidden h-36 touch-none forced-color-adjust-none ring-1 ring-ui-border"
         >
           <ColorPicker.AreaBackground class="h-full rounded-md" />
-          <ColorPicker.AreaThumb class="rounded-full w-3 h-3 outline-none border-2 border-white shadow-md" />
+          <ColorPicker.AreaThumb class="rounded-full w-3.5 h-3.5 outline-none border-2 border-white shadow-md" />
         </ColorPicker.Area>
 
         <div class="flex items-center gap-2">
           <ColorPicker.EyeDropperTrigger
-            class="appearance-none rounded-md cursor-pointer inline-flex outline-none relative select-none items-center justify-center bg-[#2b2b2b] border border-white/8 hover:bg-[#353535] text-neutral-200 h-7 w-7 shrink-0 transition-colors"
+            class="Editor-UI-button Editor-UI-button--secondary Editor-UI-button--icon Editor-UI-button--sm shrink-0"
           >
             <icon-eye-dropper class="w-3.5 h-3.5" />
           </ColorPicker.EyeDropperTrigger>
@@ -81,38 +81,35 @@ const handleValueChange = (details: { value: Color }) => {
             <ColorPicker.ChannelSlider channel="hue" class="rounded-full w-full">
               <ColorPicker.ChannelSliderTrack class="h-2 rounded-full" />
               <ColorPicker.ChannelSliderThumb
-                class="h-3 w-3 cursor-pointer rounded-full outline-none border-2 border-white shadow -translate-x-1/2 -translate-y-1/2"
+                class="h-3.5 w-3.5 cursor-pointer rounded-full outline-none border-2 border-white shadow -translate-x-1/2 -translate-y-1/2"
               />
             </ColorPicker.ChannelSlider>
             <ColorPicker.ChannelSlider channel="alpha" class="rounded-full w-full">
               <ColorPicker.TransparencyGrid class="rounded-full" />
               <ColorPicker.ChannelSliderTrack class="h-2 rounded-full" />
               <ColorPicker.ChannelSliderThumb
-                class="h-3 w-3 cursor-pointer rounded-full outline-none border-2 border-white shadow -translate-x-1/2 -translate-y-1/2"
+                class="h-3.5 w-3.5 cursor-pointer rounded-full outline-none border-2 border-white shadow -translate-x-1/2 -translate-y-1/2"
               />
             </ColorPicker.ChannelSlider>
           </div>
         </div>
 
         <ColorPicker.View format="rgba" class="flex gap-2">
-          <ColorPicker.ChannelInput
-            channel="hex"
-            class="flex-1 bg-[#2a2a2a] border border-white/8 px-2 h-7 w-0 rounded text-[12px] font-mono uppercase text-neutral-100 outline-0 focus:border-accent/80"
-          />
+          <ColorPicker.ChannelInput channel="hex" class="Editor-UI-input !h-7 flex-1 w-0 font-mono uppercase text-xs" />
           <ColorPicker.ChannelInput
             channel="alpha"
-            class="flex-none w-14 bg-[#2a2a2a] border border-white/8 px-2 h-7 rounded text-[12px] tabular-nums text-neutral-100 text-center outline-0 focus:border-accent/80"
+            class="Editor-UI-input !h-7 flex-none !w-14 text-xs tabular-nums text-center"
           />
         </ColorPicker.View>
 
-        <div v-if="recentColors.length > 0" class="pt-1 border-t border-white/[0.07]">
-          <div class="text-[11px] font-medium text-neutral-400 mb-1.5">Recent</div>
+        <div v-if="recentColors.length > 0" class="pt-2 border-t border-ui-border">
+          <div class="text-[11px] font-medium text-ui-text-secondary mb-1.5">Recent</div>
           <ColorPicker.SwatchGroup class="grid grid-cols-8 gap-1.5">
             <ColorPicker.SwatchTrigger
               v-for="color in recentColors"
               :key="color.toHexInt()"
               :value="color"
-              class="w-5 h-5 rounded-sm ring-1 ring-white/15 cursor-pointer hover:scale-110 transition-transform overflow-hidden"
+              class="w-5 h-5 rounded-sm ring-1 ring-ui-border cursor-pointer hover:scale-110 transition-transform overflow-hidden"
             >
               <ColorPicker.Swatch :value="color" class="w-full h-full" />
             </ColorPicker.SwatchTrigger>

@@ -10,10 +10,11 @@ export interface PreviewState {
 
 export class PreviewManager {
   public readonly state: PreviewState;
-  private messenger!: WindowMessenger<WindowMessages>;
-  private readyListenerInitialized = false;
+  private messenger: WindowMessenger<WindowMessages> | null = null;
   private readyCallbacks: Array<() => void> = [];
   private documentReadyCallbacks: Array<() => void> = [];
+  private messageListeners = new Map<keyof WindowMessages, Set<(data: any, event: MessageEvent) => void>>();
+  private activeUnsubscribers: Array<() => void> = [];
 
   constructor() {
     this.state = reactive({
@@ -49,22 +50,32 @@ export class PreviewManager {
   _registerFrame(frame: HTMLIFrameElement): void {
     this.state.previewFrame = frame;
     this.state.isIframeReady = false;
+
+    // Clean up previous messenger bindings
+    this.activeUnsubscribers.forEach((unsub) => unsub());
+    this.activeUnsubscribers = [];
+
     this.messenger = createIframeMessenger(frame);
 
-    if (!this.readyListenerInitialized) {
-      this.messenger.listen('pagekit.preview.ready', () => {
-        this.state.isIframeReady = true;
-        this.runReadyCallbacks();
-        this.runDocumentReadyCallbacks();
-        this.flushMessageQueue();
+    // Re-attach all registered message listeners to the new messenger
+    this.messageListeners.forEach((handlers, type) => {
+      handlers.forEach((handler) => {
+        const unsub = this.messenger!.listen(type, handler);
+        this.activeUnsubscribers.push(unsub);
       });
+    });
 
-      this.readyListenerInitialized = true;
-    }
+    const unsubReady = this.messenger.listen('pagekit.preview.ready', () => {
+      this.state.isIframeReady = true;
+      this.runReadyCallbacks();
+      this.runDocumentReadyCallbacks();
+      this.flushMessageQueue();
+    });
+    this.activeUnsubscribers.push(unsubReady);
   }
 
   sendMessage<T extends keyof WindowMessages>(type: T, payload?: WindowMessages[T]) {
-    if (this.state.isIframeReady) {
+    if (this.state.isIframeReady && this.messenger) {
       this.messenger.send(type, payload);
     } else {
       this.state.messageQueue.push({ type, payload });
@@ -72,7 +83,21 @@ export class PreviewManager {
   }
 
   onMessage<T extends keyof WindowMessages>(type: T, handler: (data: WindowMessages[T], event: MessageEvent) => void) {
-    return this.messenger.listen(type, handler);
+    if (!this.messageListeners.has(type)) {
+      this.messageListeners.set(type, new Set());
+    }
+    this.messageListeners.get(type)!.add(handler);
+
+    let unsubMessenger: (() => void) | null = null;
+    if (this.messenger) {
+      unsubMessenger = this.messenger.listen(type, handler);
+      this.activeUnsubscribers.push(unsubMessenger);
+    }
+
+    return () => {
+      this.messageListeners.get(type)?.delete(handler);
+      unsubMessenger?.();
+    };
   }
 
   onReady(fn: () => void) {
@@ -93,7 +118,7 @@ export class PreviewManager {
   }
 
   private flushMessageQueue(): void {
-    if (this.state.isIframeReady && this.state.previewFrame?.contentWindow) {
+    if (this.state.isIframeReady && this.messenger && this.state.previewFrame?.contentWindow) {
       while (this.state.messageQueue.length > 0) {
         const message = this.state.messageQueue.shift()!;
         this.messenger.send(message.type as keyof WindowMessages, message.payload);

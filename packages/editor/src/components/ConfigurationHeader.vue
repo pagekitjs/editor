@@ -66,6 +66,7 @@ function handleNameKeydown(event: KeyboardEvent) {
     saveBlockName();
   } else if (event.key === 'Escape') {
     event.preventDefault();
+    event.stopPropagation();
     cancelEditingName();
   }
 }
@@ -113,7 +114,7 @@ const canMoveToPrevious = computed(() => {
     return false;
   }
 
-  return blockPositionInfo.value && blockPositionInfo.value.currentIndex > 0;
+  return Boolean(blockPositionInfo.value && blockPositionInfo.value.currentIndex > 0);
 });
 
 const canMoveToNext = computed(() => {
@@ -121,7 +122,9 @@ const canMoveToNext = computed(() => {
     return false;
   }
 
-  return blockPositionInfo.value && blockPositionInfo.value.currentIndex < blockPositionInfo.value.siblingCount - 1;
+  return Boolean(
+    blockPositionInfo.value && blockPositionInfo.value.currentIndex < blockPositionInfo.value.siblingCount - 1
+  );
 });
 
 function handleDuplicateBlock() {
@@ -187,19 +190,21 @@ function handleRemoveBlock() {
 </script>
 
 <template>
-  <div v-if="selectedBlock" class="border-b border-neutral-700 px-3 py-1 flex-none">
-    <div class="flex items-center gap-2">
-      <!-- Back Button (not visible on 2xl screens) -->
-      <button
+  <div v-if="selectedBlock" class="Editor-UI-panel__header">
+    <div class="flex items-center gap-1.5 flex-1 min-w-0">
+      <!-- Back Button when rendered as left-panel overlay -->
+      <UiButton
         v-if="props.isOverlay"
+        variant="plain"
+        size="sm"
+        square
+        :tooltip="t('common.close')"
         @click="clearSelection"
-        class="flex-none flex items-center justify-center w-8 h-8 rounded-md hover:bg-neutral-700 transition-colors"
-        :aria-label="t('common.close')"
       >
-        <icon-chevron-left class="w-4 h-4 text-gray-100" />
-      </button>
+        <icon-chevron-left />
+      </UiButton>
 
-      <!-- Block Name (editable) -->
+      <!-- Block Name (editable on click) -->
       <div class="flex-1 min-w-0">
         <input
           v-if="isEditingName"
@@ -208,76 +213,72 @@ function handleRemoveBlock() {
           type="text"
           @blur="saveBlockName"
           @keydown="handleNameKeydown"
-          class="w-full text-sm font-medium text-gray-100 px-2 py-1 rounded border border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          class="Editor-UI-input h-7! px-2! font-semibold"
         />
         <button
           v-else
+          type="button"
           @click="startEditingName"
-          class="w-full text-left text-sm font-medium text-gray-100 truncate capitalize px-2 py-1 rounded hover:bg-gray-700 transition-colors"
+          class="Editor-UI-panel__title w-full text-left capitalize px-1.5 py-1 rounded-md hover:bg-ui-surface-hover transition-colors cursor-pointer"
         >
           {{ blockDisplayName }}
         </button>
       </div>
+    </div>
 
+    <div class="Editor-UI-panel__actions">
       <!-- Actions Menu -->
-      <Menu.Root :positioning="{ strategy: 'fixed', placement: 'bottom-end' }">
-        <Menu.Trigger
-          class="flex items-center justify-center w-8 h-8 rounded-full outline-0 hover:bg-neutral-700 transition-colors"
-        >
-          <icon-ellipsis-vertical class="w-4 h-4 text-gray-200" />
+      <Menu.Root :positioning="{ strategy: 'fixed', placement: 'bottom-end', gutter: 4 }">
+        <Menu.Trigger as-child>
+          <UiButton variant="plain" size="sm" square :tooltip="t('header.more')">
+            <icon-ellipsis-horizontal />
+          </UiButton>
         </Menu.Trigger>
-        <Menu.Positioner class="!z-10">
-          <Menu.Content class="bg-neutral-800 shadow-lg border border-neutral-700 min-w-[160px] focus:outline-none">
-            <!-- Duplicate -->
+        <Menu.Positioner>
+          <Menu.Content class="Editor-UI-menu data-[state=open]:animate-enter data-[state=closed]:animate-exit">
             <Menu.Item
               value="duplicate"
               :disabled="selectedBlock.static"
               @select="handleDuplicateBlock"
-              class="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-100 hover:bg-neutral-700 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
+              class="Editor-UI-menu__item data-disabled:opacity-45 data-disabled:pointer-events-none"
             >
               <icon-document-duplicate class="w-4 h-4" />
               {{ t('block.duplicate') }}
             </Menu.Item>
 
-            <!-- Move to Previous -->
             <Menu.Item
-              value="move-next"
+              value="move-previous"
               :disabled="!canMoveToPrevious"
               @select="handleMoveToPrevious"
-              class="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-100 hover:bg-neutral-700 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
+              class="Editor-UI-menu__item data-disabled:opacity-45 data-disabled:pointer-events-none"
             >
               <icon-arrow-long-left class="w-4 h-4" />
               {{ t('block.moveToPrevious') }}
             </Menu.Item>
 
-            <!-- Move to Next -->
             <Menu.Item
               value="move-next"
               :disabled="!canMoveToNext"
               @select="handleMoveToNext"
-              class="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-100 hover:bg-neutral-700 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
+              class="Editor-UI-menu__item data-disabled:opacity-45 data-disabled:pointer-events-none"
             >
               <icon-arrow-long-right class="w-4 h-4" />
               {{ t('block.moveToNext') }}
             </Menu.Item>
 
-            <!-- Enable/Disable -->
-            <Menu.Item
-              value="toggle"
-              @select="handleToggleBlock"
-              class="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-200 hover:bg-neutral-700 cursor-pointer"
-            >
+            <Menu.Item value="toggle" @select="handleToggleBlock" class="Editor-UI-menu__item">
               <icon-eye v-if="selectedBlock.disabled" class="w-4 h-4" />
               <icon-eye-slash v-else class="w-4 h-4" />
               {{ selectedBlock.disabled ? t('block.enable') : t('block.disable') }}
             </Menu.Item>
 
-            <!-- Remove -->
+            <div class="Editor-UI-menu__separator" />
+
             <Menu.Item
               value="remove"
               :disabled="selectedBlock.static"
               @select="handleRemoveBlock"
-              class="flex items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 cursor-pointer data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
+              class="Editor-UI-menu__item Editor-UI-menu__item--danger data-disabled:opacity-45 data-disabled:pointer-events-none"
             >
               <icon-trash class="w-4 h-4" />
               {{ t('block.remove') }}
@@ -285,6 +286,18 @@ function handleRemoveBlock() {
           </Menu.Content>
         </Menu.Positioner>
       </Menu.Root>
+
+      <!-- Close / Dismiss Properties Panel -->
+      <UiButton
+        variant="plain"
+        size="sm"
+        square
+        :tooltip="t('configPanels.close')"
+        shortcut="escape"
+        @click="clearSelection"
+      >
+        <icon-x-mark />
+      </UiButton>
     </div>
   </div>
 </template>

@@ -122,7 +122,7 @@ describe('DuplicateBlockCommand', () => {
   it('should duplicate a root block in a region whose id differs from its name', () => {
     page.regions[0] = {
       id: 'main',
-      name: 'Main Content',
+      name: 'Template',
       blocks: ['block-1', 'block-2'],
     };
 

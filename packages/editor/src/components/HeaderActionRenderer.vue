@@ -27,8 +27,9 @@ const handleButtonClick = (event: MouseEvent) => {
   <KeepAlive>
     <UiButton
       v-if="action.button"
-      :variant="action.button.variant || 'default'"
-      :size="action.button.size || 'full'"
+      :variant="action.button.variant || 'primary'"
+      :size="action.button.size || 'md'"
+      rounded="full"
       :loading="loading"
       @click="handleButtonClick"
     >

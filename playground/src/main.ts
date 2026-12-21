@@ -9,6 +9,10 @@ import { blockRenderers } from './blockRenderers';
 const editor = createComposeEditor({
   el: '#app',
   blockSchemas,
+  onSave: async ({ page }) => {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    console.log('Page saved:', page);
+  },
   devices: {
     presets: [
       { id: 'mobile', label: 'Mobile', width: 375, icon: 'mobile' },
@@ -308,7 +312,7 @@ const editor = createComposeEditor({
       },
       {
         id: 'main',
-        name: 'Main Content',
+        name: 'Template',
         blocks: ['main-container'],
       },
       {
@@ -439,34 +443,7 @@ editor.ui.registerSidebarPanel({
   order: 30,
 });
 
-// Example of header action button with loading state
-editor.ui.registerHeaderAction({
-  id: 'save-button-demo',
-  slot: 'right',
-  button: {
-    text: 'Save Changes',
-    variant: 'accent',
-    size: 'full',
-    onClick: async (_event: any, { editor, toggleLoading }: any) => {
-      toggleLoading(); // Show loading spinner
-      try {
-        // Simulate async operation (e.g., saving to server)
-        await new Promise((resolve) => setTimeout(resolve, 2000));
-
-        const page = editor.engine.getPage();
-        console.log('Page saved:', page);
-        editor.ui.toast({ title: 'Page saved successfully!', type: 'success' });
-      } catch (error) {
-        editor.ui.toast({ title: 'Failed to save page', type: 'error' });
-      } finally {
-        toggleLoading(); // Hide loading spinner
-      }
-    },
-  },
-  order: 1000,
-});
-
 editor.engine.on('block:property:set', console.log);
 
 editor.ui.setAlignPropertiesPanel('right');
-editor.ui.setBlocksDisplayMode('panel');
+editor.ui.setBlocksDisplayMode('popover');

@@ -89,17 +89,17 @@ function onGapInput(e: Event) {
 <template>
   <!-- Flex Child variant (matches visual inspector Flex child align bar) -->
   <div v-if="variant === 'child'" class="flex flex-col gap-2">
-    <label v-if="field.label" class="block text-[12px] font-medium text-neutral-300 tracking-[0.01em]">
+    <label v-if="field.label" class="block text-[12px] font-medium text-ui-text-secondary tracking-[0.01em]">
       {{ field.label }}
     </label>
 
-    <div class="grid grid-cols-4 p-0.5 rounded-md bg-[#262626] border border-white/[0.08] gap-0.5">
+    <div class="grid grid-cols-4 p-0.5 rounded-md bg-ui-surface border border-ui-border gap-0.5">
       <!-- Shrink (inward arrows) -->
       <button
         type="button"
         title="Don't grow (shrink to content)"
         :data-state="childValue.sizing === 'shrink' ? 'checked' : 'unchecked'"
-        class="h-8 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/[0.06] transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
+        class="h-8 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
         @click="selectChildSizing('shrink')"
       >
         <svg
@@ -121,7 +121,7 @@ function onGapInput(e: Event) {
         type="button"
         title="Grow to fill space"
         :data-state="childValue.sizing === 'grow' ? 'checked' : 'unchecked'"
-        class="h-8 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/[0.06] transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
+        class="h-8 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
         @click="selectChildSizing('grow')"
       >
         <svg
@@ -143,7 +143,7 @@ function onGapInput(e: Event) {
         type="button"
         title="Stretch cross-axis"
         :data-state="childValue.sizing === 'stretch' ? 'checked' : 'unchecked'"
-        class="h-8 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/[0.06] transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
+        class="h-8 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
         @click="selectChildSizing('stretch')"
       >
         <svg
@@ -165,7 +165,7 @@ function onGapInput(e: Event) {
         type="button"
         title="Auto / Custom"
         :data-state="childValue.sizing === 'auto' ? 'checked' : 'unchecked'"
-        class="h-8 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/[0.06] transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
+        class="h-8 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
         @click="selectChildSizing('auto')"
       >
         <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
@@ -179,26 +179,26 @@ function onGapInput(e: Event) {
     <!-- Custom grow/shrink inputs when auto is active -->
     <div v-if="childValue.sizing === 'auto'" class="grid grid-cols-2 gap-1.5">
       <label
-        class="flex items-center h-7 px-2 gap-1.5 rounded-md bg-[#262626] border border-white/[0.08] focus-within:border-accent/80"
+        class="flex items-center h-7 px-2 gap-1.5 rounded-md bg-ui-surface border border-ui-border focus-within:border-ui-focus"
       >
-        <span class="text-[11px] text-neutral-400 select-none">Grow</span>
+        <span class="text-[11px] text-ui-text-secondary select-none">Grow</span>
         <input
           type="number"
           min="0"
           :value="childValue.grow"
-          class="w-full bg-transparent text-[12px] tabular-nums text-right text-neutral-100 focus:outline-none"
+          class="w-full bg-transparent text-[12px] tabular-nums text-right text-ui-text focus:outline-none"
           @input="updateChild('grow', Math.max(0, Number(($event.target as HTMLInputElement).value) || 0))"
         />
       </label>
       <label
-        class="flex items-center h-7 px-2 gap-1.5 rounded-md bg-[#262626] border border-white/[0.08] focus-within:border-accent/80"
+        class="flex items-center h-7 px-2 gap-1.5 rounded-md bg-ui-surface border border-ui-border focus-within:border-ui-focus"
       >
-        <span class="text-[11px] text-neutral-400 select-none">Shrink</span>
+        <span class="text-[11px] text-ui-text-secondary select-none">Shrink</span>
         <input
           type="number"
           min="0"
           :value="childValue.shrink"
-          class="w-full bg-transparent text-[12px] tabular-nums text-right text-neutral-100 focus:outline-none"
+          class="w-full bg-transparent text-[12px] tabular-nums text-right text-ui-text focus:outline-none"
           @input="updateChild('shrink', Math.max(0, Number(($event.target as HTMLInputElement).value) || 0))"
         />
       </label>
@@ -207,18 +207,18 @@ function onGapInput(e: Event) {
 
   <!-- Flex Container variant -->
   <div v-else class="flex flex-col gap-2">
-    <label v-if="field.label" class="block text-[12px] font-medium text-neutral-300 tracking-[0.01em]">
+    <label v-if="field.label" class="block text-[12px] font-medium text-ui-text-secondary tracking-[0.01em]">
       {{ field.label }}
     </label>
 
     <!-- Row 1: Direction + Wrap -->
     <div class="flex items-center gap-1.5">
-      <div class="flex-1 grid grid-cols-4 p-0.5 rounded-md bg-[#262626] border border-white/[0.08] gap-0.5">
+      <div class="flex-1 grid grid-cols-4 p-0.5 rounded-md bg-ui-surface border border-ui-border gap-0.5">
         <button
           type="button"
           title="Row"
           :data-state="containerValue.direction === 'row' ? 'checked' : 'unchecked'"
-          class="h-7 flex items-center justify-center rounded-[5px] text-neutral-400 hover:text-white transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+          class="h-7 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
           @click="updateContainer('direction', 'row')"
         >
           <svg
@@ -237,7 +237,7 @@ function onGapInput(e: Event) {
           type="button"
           title="Column"
           :data-state="containerValue.direction === 'column' ? 'checked' : 'unchecked'"
-          class="h-7 flex items-center justify-center rounded-[5px] text-neutral-400 hover:text-white transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+          class="h-7 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
           @click="updateContainer('direction', 'column')"
         >
           <svg
@@ -256,7 +256,7 @@ function onGapInput(e: Event) {
           type="button"
           title="Row Reverse"
           :data-state="containerValue.direction === 'row-reverse' ? 'checked' : 'unchecked'"
-          class="h-7 flex items-center justify-center rounded-[5px] text-neutral-400 hover:text-white transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+          class="h-7 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
           @click="updateContainer('direction', 'row-reverse')"
         >
           <svg
@@ -275,7 +275,7 @@ function onGapInput(e: Event) {
           type="button"
           title="Column Reverse"
           :data-state="containerValue.direction === 'column-reverse' ? 'checked' : 'unchecked'"
-          class="h-7 flex items-center justify-center rounded-[5px] text-neutral-400 hover:text-white transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+          class="h-7 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
           @click="updateContainer('direction', 'column-reverse')"
         >
           <svg
@@ -297,7 +297,7 @@ function onGapInput(e: Event) {
         type="button"
         :title="containerValue.wrap === 'wrap' ? 'Wrap: On' : 'Wrap: Off'"
         :data-state="containerValue.wrap === 'wrap' ? 'checked' : 'unchecked'"
-        class="h-8 w-9 shrink-0 flex items-center justify-center rounded-md bg-[#262626] border border-white/[0.08] text-neutral-400 hover:text-white transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:border-accent/60 data-[state=checked]:text-white"
+        class="h-8 w-9 shrink-0 flex items-center justify-center rounded-md bg-ui-surface border border-ui-border text-ui-text-secondary hover:text-ui-text transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:border-ui-interactive data-[state=checked]:text-ui-text"
         @click="updateContainer('wrap', containerValue.wrap === 'wrap' ? 'nowrap' : 'wrap')"
       >
         <svg
@@ -317,7 +317,7 @@ function onGapInput(e: Event) {
     </div>
 
     <!-- Row 2: Justify Content -->
-    <div class="grid grid-cols-5 p-0.5 rounded-md bg-[#262626] border border-white/[0.08] gap-0.5">
+    <div class="grid grid-cols-5 p-0.5 rounded-md bg-ui-surface border border-ui-border gap-0.5">
       <button
         v-for="opt in [
           { value: 'flex-start', title: 'Justify Start' },
@@ -330,7 +330,7 @@ function onGapInput(e: Event) {
         type="button"
         :title="opt.title"
         :data-state="containerValue.justify === opt.value ? 'checked' : 'unchecked'"
-        class="h-7 flex items-center justify-center rounded-[5px] text-neutral-400 hover:text-white transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+        class="h-7 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
         @click="updateContainer('justify', opt.value as FlexContainerValue['justify'])"
       >
         <svg v-if="opt.value === 'flex-start'" class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor">
@@ -365,7 +365,7 @@ function onGapInput(e: Event) {
 
     <!-- Row 3: Align Items + Gap -->
     <div class="flex items-center gap-1.5">
-      <div class="flex-1 grid grid-cols-4 p-0.5 rounded-md bg-[#262626] border border-white/[0.08] gap-0.5">
+      <div class="flex-1 grid grid-cols-4 p-0.5 rounded-md bg-ui-surface border border-ui-border gap-0.5">
         <button
           v-for="opt in [
             { value: 'flex-start', title: 'Align Start' },
@@ -377,7 +377,7 @@ function onGapInput(e: Event) {
           type="button"
           :title="opt.title"
           :data-state="containerValue.align === opt.value ? 'checked' : 'unchecked'"
-          class="h-7 flex items-center justify-center rounded-[5px] text-neutral-400 hover:text-white transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+          class="h-7 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
           @click="updateContainer('align', opt.value as FlexContainerValue['align'])"
         >
           <svg v-if="opt.value === 'flex-start'" class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor">
@@ -406,14 +406,14 @@ function onGapInput(e: Event) {
 
       <label
         title="Gap (px)"
-        class="w-[72px] shrink-0 flex items-center h-8 px-2 gap-1 rounded-md bg-[#262626] border border-white/[0.08] focus-within:border-accent/80"
+        class="w-[72px] shrink-0 flex items-center h-8 px-2 gap-1 rounded-md bg-ui-surface border border-ui-border focus-within:border-ui-focus"
       >
-        <span class="text-[11px] text-neutral-400 select-none">Gap</span>
+        <span class="text-[11px] text-ui-text-secondary select-none">Gap</span>
         <input
           type="number"
           min="0"
           :value="containerValue.gap"
-          class="w-full bg-transparent text-[12px] tabular-nums text-right text-neutral-100 focus:outline-none"
+          class="w-full bg-transparent text-[12px] tabular-nums text-right text-ui-text focus:outline-none"
           @input="onGapInput"
         />
       </label>

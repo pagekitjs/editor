@@ -253,7 +253,7 @@ describe('PreviewClient inspector block events', () => {
 
     window.dispatchEvent(new Event('resize'));
 
-    expect(messenger.send).toHaveBeenCalledWith('pagekit.preview.block-select', {
+    expect(messenger.send).toHaveBeenCalledWith('pagekit.preview.update-selected-block', {
       blockId: 'known',
       blockRect: expect.objectContaining({
         top: expect.any(Number),
@@ -299,7 +299,7 @@ describe('PreviewClient inspector block events', () => {
     frameCallbacks.forEach((callback) => callback(0));
 
     expect(messenger.send).toHaveBeenCalledWith(
-      'pagekit.preview.block-select',
+      'pagekit.preview.update-selected-block',
       expect.objectContaining({ blockId: 'known' })
     );
 

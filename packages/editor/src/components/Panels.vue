@@ -10,10 +10,11 @@ const activePanel = computed(() => sidebarPanels.value.find((panel) => panel.id 
 
 <template>
   <aside
-    class="h-full border-r border-neutral-800 bg-panel text-gray-200 flex-none relative transition-all duration-300 ease-in-out"
-    :class="{ 'w-75': !sidebarCollapsed, 'w-0': sidebarCollapsed }"
+    class="Editor-UI-panel relative"
+    :class="{ 'Editor-UI-panel--collapsed': sidebarCollapsed }"
+    :aria-hidden="sidebarCollapsed || undefined"
   >
-    <div v-show="!sidebarCollapsed" class="h-full">
+    <div v-show="!sidebarCollapsed" class="h-full flex flex-col overflow-hidden">
       <LayersPanel v-if="activeSidebarPanel === 'layers'" class="h-full" />
       <BlocksPanel v-else-if="activeSidebarPanel === 'blocks'" class="h-full" />
 

@@ -42,35 +42,31 @@ const stringValue = computed({
 </script>
 
 <template>
-  <Slider.Root v-model="sliderValue" :min="min" :max="max" :step="step" class="flex flex-col gap-1.5 w-full">
-    <Slider.Label v-if="field.label" class="block text-[12px] font-medium text-neutral-300 tracking-[0.01em]">
+  <Slider.Root v-model="sliderValue" :min="min" :max="max" :step="step" class="Editor-UI-field">
+    <Slider.Label v-if="field.label" class="Editor-UI-field__label">
       {{ field.label }}
     </Slider.Label>
 
-    <div class="flex items-center gap-3">
-      <Slider.Control class="flex-1 flex items-center h-6 select-none touch-none cursor-pointer">
-        <Slider.Track class="flex-1 overflow-hidden h-1.5 rounded-full bg-[#333333]">
-          <Slider.Range class="h-full bg-accent rounded-full" />
-        </Slider.Track>
-        <Slider.Thumb
-          :index="0"
-          :key="0"
-          class="h-3.5 w-3.5 bg-white rounded-full shadow-[0_1px_4px_rgba(0,0,0,0.6)] outline-none border-2 border-accent hover:scale-110 transition-transform cursor-grab active:cursor-grabbing"
-        />
-      </Slider.Control>
+    <div class="Editor-UI-field__control">
+      <div class="Editor-UI-slider">
+        <Slider.Control class="Editor-UI-slider__control">
+          <Slider.Track class="Editor-UI-slider__track">
+            <Slider.Range class="Editor-UI-slider__range" />
+          </Slider.Track>
+          <Slider.Thumb :index="0" :key="0" class="Editor-UI-slider__thumb">
+            <Slider.HiddenInput />
+          </Slider.Thumb>
+        </Slider.Control>
 
-      <NumberInput.Root v-model="stringValue" :min="min" :max="max" :step="step" class="flex-none w-[68px]">
-        <NumberInput.Control
-          class="flex items-center h-8 bg-[#262626] border border-white/[0.08] rounded-md overflow-hidden transition-colors hover:border-white/[0.15] focus-within:border-accent/80 focus-within:ring-1 focus-within:ring-accent/35"
-        >
-          <NumberInput.Input
-            class="w-full px-2 bg-transparent text-[12px] tabular-nums text-neutral-100 text-right focus:outline-none appearance-none"
-          />
-          <div v-if="field.unit" class="pr-2 text-[11px] font-medium text-neutral-400 select-none">
-            {{ field.unit }}
-          </div>
-        </NumberInput.Control>
-      </NumberInput.Root>
+        <NumberInput.Root v-model="stringValue" :min="min" :max="max" :step="step" class="Editor-UI-slider__number">
+          <NumberInput.Control class="Editor-UI-input-group">
+            <NumberInput.Input class="Editor-UI-input-group__input" />
+            <span v-if="field.unit" class="Editor-UI-input-group__suffix">
+              {{ field.unit }}
+            </span>
+          </NumberInput.Control>
+        </NumberInput.Root>
+      </div>
     </div>
   </Slider.Root>
 </template>

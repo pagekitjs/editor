@@ -2,55 +2,78 @@ import type { UIManager } from '../managers/ui';
 import type { UiRenderFunctionContext } from '../types/ui';
 
 const handleUndo = ({ editor }: UiRenderFunctionContext) => {
-  const engine = editor.engine;
-  if (engine && engine.canUndo()) {
-    engine.undo();
+  if (editor.engine?.canUndo()) {
+    editor.engine.undo();
   }
 };
 
 const handleRedo = ({ editor }: UiRenderFunctionContext) => {
-  const engine = editor.engine;
-  if (engine && engine.canRedo()) {
-    engine.redo();
+  if (editor.engine?.canRedo()) {
+    editor.engine.redo();
+  }
+};
+
+const handleSave = ({ editor }: UiRenderFunctionContext) => {
+  editor.save();
+};
+
+const handleToggleInspector = ({ editor }: UiRenderFunctionContext) => {
+  editor.inspector.toggle();
+};
+
+const handleEscape = ({ editor }: UiRenderFunctionContext) => {
+  if (editor.ui.state.selectedBlockId) {
+    editor.ui.clearSelectedBlock();
   }
 };
 
 export function registerDefaultKeyboardShortcuts(ui: UIManager) {
-  // Undo shortcuts - support both Ctrl (Windows/Linux) and Cmd (macOS)
+  // Save (always prevent browser Save Page dialog, even while typing in an input)
   ui.registerKeyboardShortcut({
-    key: 'ctrl+z',
+    key: 'mod+s',
+    description: 'Save',
+    allowInInput: true,
+    handler: handleSave,
+  });
+
+  // Undo (Ctrl+Z on Windows/Linux, Cmd+Z on macOS)
+  ui.registerKeyboardShortcut({
+    key: 'mod+z',
+    description: 'Undo',
     handler: handleUndo,
   });
 
+  // Redo (Ctrl+Shift+Z / Cmd+Shift+Z and Ctrl+Y)
   ui.registerKeyboardShortcut({
-    key: 'meta+z',
-    handler: handleUndo,
+    key: 'mod+shift+z',
+    description: 'Redo',
+    handler: handleRedo,
   });
 
-  // Redo shortcuts - support both Ctrl+Y and Ctrl+Shift+Z patterns
   ui.registerKeyboardShortcut({
     key: 'ctrl+y',
+    description: 'Redo',
     handler: handleRedo,
   });
 
+  // Activate / Deactivate Inspector (ignored while typing)
   ui.registerKeyboardShortcut({
-    key: 'ctrl+shift+z',
-    handler: handleRedo,
+    key: 'i',
+    description: 'Toggle inspector',
+    handler: handleToggleInspector,
   });
 
+  // Toggle sidebar panel
   ui.registerKeyboardShortcut({
-    key: 'meta+shift+z',
-    handler: handleRedo,
-  });
-
-  // Toggle sidebar shortcut
-  ui.registerKeyboardShortcut({
-    key: 'ctrl+b',
+    key: 'mod+b',
+    description: 'Toggle sidebar',
     handler: ({ editor }) => editor.ui.toggleSidebar(),
   });
 
+  // Close properties panel / deselect active block
   ui.registerKeyboardShortcut({
-    key: 'meta+b',
-    handler: ({ editor }) => editor.ui.toggleSidebar(),
+    key: 'escape',
+    description: 'Close properties panel',
+    handler: handleEscape,
   });
 }

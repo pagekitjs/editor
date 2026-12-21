@@ -30,32 +30,34 @@ const activePanel = computed(() => {
 </script>
 
 <template>
-  <div class="h-full w-full flex flex-col bg-panel relative">
+  <div class="h-full w-full flex flex-col bg-ui-surface text-ui-text relative">
     <ConfigurationHeader :is-overlay="isOverlay" class="flex-none" />
+
     <template v-if="hasSelection">
       <Tabs.Root v-if="showTabs" v-model="activePanelId" class="flex-1 flex flex-col overflow-y-hidden">
-        <Tabs.List class="flex border-b border-neutral-700 flex-none">
+        <Tabs.List class="Editor-UI-tabs__list">
           <Tabs.Trigger
             v-for="panel in configurationPanels"
             :key="panel.id"
             :value="panel.id!"
-            class="flex items-center gap-0.5 px-1.5 py-1 text-xs font-medium transition-colors border-neutral-700 text-gray-100 data-selected:border-b-2 data-selected:border-accent data-selected:text-accent hover:text-gray-300"
+            class="Editor-UI-tabs__trigger"
           >
             <component
               v-if="panel.icon && (isVueComponent(panel.icon) || isComponentString(panel.icon))"
               :is="panel.icon"
               :editor="editor"
-              class="w-3 h-3"
+              class="w-3.5 h-3.5"
             />
             <RenderFunctionWrapper
               v-else-if="panel.icon && isHtmlRenderFunction(panel.icon)"
               :render-fn="panel.icon"
-              class="w-3 h-3"
+              class="w-3.5 h-3.5"
             />
             {{ panel.title }}
           </Tabs.Trigger>
         </Tabs.List>
-        <div class="flex-1 overflow-y-auto">
+
+        <div class="Editor-UI-panel__body">
           <Tabs.Content v-for="panel in configurationPanels" :key="panel.id" :value="panel.id!">
             <component
               v-if="isVueComponent(panel.render) || isComponentString(panel.render)"
@@ -72,7 +74,7 @@ const activePanel = computed(() => {
         </div>
       </Tabs.Root>
 
-      <div v-else-if="activePanel" class="flex-1 overflow-y-auto">
+      <div v-else-if="activePanel" class="Editor-UI-panel__body">
         <component
           v-if="isVueComponent(activePanel.render) || isComponentString(activePanel.render)"
           :is="activePanel.render"
@@ -84,12 +86,12 @@ const activePanel = computed(() => {
     </template>
 
     <!-- Empty State - No block selected -->
-    <div v-else class="h-full flex flex-col items-center justify-center p-6 text-center">
-      <div class="w-16 h-16 bg-neutral-700 rounded-lg flex items-center justify-center mb-4">
-        <icon-adjustments-horizontal class="w-8 h-8 text-gray-100" />
+    <div v-else class="Editor-UI-panel__empty">
+      <div class="Editor-UI-panel__empty-icon">
+        <icon-adjustments-horizontal class="w-6 h-6" />
       </div>
-      <h3 class="text-lg font-medium text-gray-100 mb-2">{{ t('configPanels.properties') }}</h3>
-      <p class="text-sm text-gray-100 max-w-xs">
+      <h3 class="text-sm font-semibold text-ui-text mb-1">{{ t('configPanels.properties') }}</h3>
+      <p class="text-xs text-ui-text-secondary max-w-55">
         {{ t('configPanels.selectedBlock') }}
       </p>
     </div>

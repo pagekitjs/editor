@@ -15,7 +15,6 @@ const emit = defineEmits<{
 }>();
 
 const { propertyFields: propertyFieldConfigs } = useUI();
-
 const { currentDevice, devicePresets, setDeviceMode } = useDeviceMode();
 
 const availableDevices = computed(() => {
@@ -37,12 +36,12 @@ const handleInput = (value: any) => {
   emit('update:modelValue', value);
 };
 
-// Handle device change from responsive field
 const handleDeviceChange = (deviceId: string) => {
   const globalDeviceId = deviceId === '_default' ? 'fit' : deviceId;
   setDeviceMode(globalDeviceId);
 };
 </script>
+
 <template>
   <div>
     <!-- Responsive Field Wrapper -->
@@ -74,14 +73,12 @@ const handleDeviceChange = (deviceId: string) => {
         :on-change="handleInput"
       />
 
-      <div v-else class="mb-3 p-2 bg-red-50 border border-red-200 rounded-md">
-        <p class="text-sm text-red-600">
-          Unknown field type: <code class="font-mono">{{ field.type }}</code>
-        </p>
+      <div v-else class="p-2.5 rounded-lg border border-ui-critical/30 bg-ui-critical/10 text-ui-critical text-xs">
+        Unknown field type: <code class="font-mono">{{ field.type }}</code>
       </div>
     </div>
 
-    <p v-if="field.info" class="text-[0.625rem] text-gray-400 mt-1 italic">
+    <p v-if="field.info" class="Editor-UI-field__help">
       {{ field.info }}
     </p>
   </div>

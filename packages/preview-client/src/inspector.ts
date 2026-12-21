@@ -119,6 +119,11 @@ export class Inspector {
     const selectedBlock = this.currentSelectedBlock;
     this.currentSelectedBlock = null;
 
+    if (this.pendingViewportResizeFrame !== null) {
+      cancelAnimationFrame(this.pendingViewportResizeFrame);
+      this.pendingViewportResizeFrame = null;
+    }
+
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
       this.resizeObserver = null;
@@ -164,7 +169,7 @@ export class Inspector {
     }
 
     if (this.currentSelectedBlock) {
-      this.sendSelectedBlockPosition();
+      this.sendSelectedBlockPosition(true);
     }
 
     if (this.currentHoveredBlock) {

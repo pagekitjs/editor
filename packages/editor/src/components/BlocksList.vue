@@ -30,47 +30,46 @@ const clearHover = () => {
 </script>
 
 <template>
-  <div v-if="Object.keys(blocksByCategory).length === 0" class="text-center text-gray-200 py-8">
+  <div v-if="Object.keys(blocksByCategory).length === 0" class="text-center text-ui-text-secondary py-8 text-xs">
     <p v-if="searchQuery.trim()">{{ t('blocksPopover.noBlocksFound') }} "{{ searchQuery }}"</p>
     <p v-else>{{ t('blocksPopover.noBlocksAvailable') }}</p>
   </div>
   <div v-else class="h-full flex">
-    <div class="w-60 border-r border-neutral-700 overflow-y-auto">
+    <div class="w-60 border-r border-ui-border overflow-y-auto">
       <Accordion.Root class="w-full" :defaultValue="sortedCategories" multiple>
         <Accordion.Item
           v-for="category in sortedCategories"
           :key="category"
           :value="category"
-          class="border-b border-neutral-700 last:border-b-0"
+          class="Editor-UI-accordion__item last:border-b-0"
         >
-          <Accordion.ItemTrigger
-            class="flex w-full items-center justify-between px-3 py-2 text-left hover:bg-neutral-700 transition-colors"
-          >
-            <span class="text-xs font-medium text-gray-200">{{ category }}</span>
-            <Accordion.ItemIndicator class="transition-transform duration-200">
-              <icon-chevron-down class="w-3 h-3 text-gray-200" />
+          <Accordion.ItemTrigger class="Editor-UI-accordion__trigger py-2! px-3! text-xs!">
+            <span>{{ category }}</span>
+            <Accordion.ItemIndicator
+              class="transition-transform duration-200 data-[state=open]:rotate-180 text-ui-icon"
+            >
+              <icon-chevron-down class="w-3.5 h-3.5" />
             </Accordion.ItemIndicator>
           </Accordion.ItemTrigger>
           <Accordion.ItemContent class="overflow-hidden">
-            <div class="grid grid-cols-3 pb-1 gap-2 px-2">
+            <div class="grid grid-cols-3 pb-2 gap-1.5 px-2">
               <button
                 v-for="option in blocksByCategory[category]"
                 :key="option.blockType + '-' + (option.presetIndex ?? 'default')"
+                type="button"
                 @click="emit('blockSelect', option)"
                 @mouseenter="handleHover(option)"
                 @mouseleave="clearHover"
-                class="flex flex-col items-center rounded-sm gap-1 px-3 py-2 w-full hover:bg-neutral-600 transition-colors text-left"
-                :class="{ 'bg-neutral-600': hoveredOption === option }"
+                class="flex flex-col items-center rounded-lg gap-1 px-2 py-2 w-full hover:bg-ui-surface-hover transition-colors cursor-pointer border border-transparent"
+                :class="{ 'bg-ui-surface-active border-ui-border': hoveredOption === option }"
               >
                 <div
-                  class="flex-none w-10 h-10 flex items-center justify-center text-gray-200 text-sm"
+                  class="flex-none w-8 h-8 flex items-center justify-center text-ui-icon text-sm"
                   v-html="option.icon || ''"
-                ></div>
-                <!-- <div class="flex-1 min-w-0"> -->
-                <div class="text-center text-xs text-gray-200">
+                />
+                <div class="text-center text-xs text-ui-text truncate w-full">
                   {{ option.name }}
                 </div>
-                <!-- </div> -->
               </button>
             </div>
           </Accordion.ItemContent>
@@ -78,35 +77,37 @@ const clearHover = () => {
       </Accordion.Root>
     </div>
 
-    <div class="flex-1 p-2 bg-neutral-800">
+    <div class="flex-1 p-3 bg-ui-surface-muted">
       <div v-if="hoveredOption" class="h-full flex flex-col">
-        <div class="flex items-start gap-2 mb-2">
+        <div class="flex items-start gap-2.5 mb-3">
           <div
-            class="flex-none w-12 h-12 flex items-center justify-center text-gray-200 text-2xl rounded border border-neutral-600"
+            class="flex-none w-10 h-10 flex items-center justify-center text-ui-icon bg-ui-surface rounded-lg border border-ui-border"
             v-html="hoveredOption.icon || ''"
-          ></div>
-          <div class="flex-1">
-            <h3 class="font-semibold text-base text-gray-200">{{ hoveredOption.name }}</h3>
-            <p v-if="hoveredOption.description" class="text-xs text-gray-600">
+          />
+          <div class="flex-1 min-w-0">
+            <h3 class="font-semibold text-sm text-ui-text">{{ hoveredOption.name }}</h3>
+            <p v-if="hoveredOption.description" class="text-xs text-ui-text-secondary mt-0.5">
               {{ hoveredOption.description }}
             </p>
           </div>
         </div>
 
-        <div class="flex-1 rounded overflow-hidden flex items-center justify-center">
+        <div
+          class="flex-1 rounded-lg bg-ui-surface border border-ui-border overflow-hidden flex items-center justify-center"
+        >
           <img
             v-if="hoveredOption.previewImageUrl"
             :src="hoveredOption.previewImageUrl"
             :alt="`Preview of ${hoveredOption.name}`"
             class="w-full h-full object-contain"
           />
-          <div v-else class="text-center text-gray-200 text-sm p-4">
-            <div class="mb-2">{{ t('blocksPopover.noPreviewAvailable') }}</div>
-            <div class="text-xs">{{ hoveredOption.blockType }}</div>
+          <div v-else class="text-center text-ui-text-secondary text-xs p-4">
+            <div class="mb-1">{{ t('blocksPopover.noPreviewAvailable') }}</div>
+            <div class="font-mono text-[11px] opacity-75">{{ hoveredOption.blockType }}</div>
           </div>
         </div>
       </div>
-      <div v-else class="h-full flex items-center justify-center text-gray-200 text-sm">
+      <div v-else class="h-full flex items-center justify-center text-ui-text-secondary text-xs">
         {{ t('blocksPopover.hoverToSeeDetails') }}
       </div>
     </div>

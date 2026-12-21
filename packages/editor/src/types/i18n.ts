@@ -5,6 +5,12 @@ export interface I18n {
   header: {
     undo: string;
     redo: string;
+    save: string;
+    saving: string;
+    saved: string;
+    saveFailed: string;
+    exit: string;
+    more: string;
     auto: string;
     apply: string;
     devicePreview: string;
@@ -60,12 +66,18 @@ export interface I18n {
     selectedBlock: string;
     noProperties: string;
     unknownFieldType: string;
+    close: string;
   };
   common: {
     block: string;
     custom: string;
     close: string;
+    cancel: string;
     default: string;
+  };
+  directEdit: {
+    editing: string;
+    clickOutside: string;
   };
 }
 
@@ -91,4 +103,5 @@ export type TranslationKey =
   | `blocksPopover.${keyof I18n['blocksPopover']}`
   | `blocksPanel.${keyof I18n['blocksPanel']}`
   | `configPanels.${keyof I18n['configPanels']}`
-  | `common.${keyof I18n['common']}`;
+  | `common.${keyof I18n['common']}`
+  | `directEdit.${keyof I18n['directEdit']}`;

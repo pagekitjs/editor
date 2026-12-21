@@ -21,9 +21,29 @@ export interface HeaderActionButtonClickContext {
   editor: ComposeEditor;
 }
 
+export type EditorTheme = 'light' | 'dark';
+
+export interface SaveMenuItem {
+  id: string;
+  label: string;
+  shortcut?: string;
+  danger?: boolean;
+  onClick: (context: UiRenderFunctionContext) => void | Promise<void>;
+}
+
 export interface HeaderActionButton {
   text: string;
-  variant?: 'default' | 'primary' | 'destructive' | 'secondary' | 'accent' | 'none' | 'subtle';
+  variant?:
+    | 'default'
+    | 'primary'
+    | 'destructive'
+    | 'critical'
+    | 'secondary'
+    | 'plain'
+    | 'tertiary'
+    | 'accent'
+    | 'none'
+    | 'subtle';
   onClick: (event: MouseEvent, context: HeaderActionButtonClickContext) => void;
   loading?: boolean;
   size?: 'md' | 'full' | 'sm' | 'lg';
@@ -55,6 +75,8 @@ export interface ModalConfig {
 export interface KeyboardShortcut {
   key: string;
   handler: (context: UiRenderFunctionContext) => void;
+  description?: string;
+  allowInInput?: boolean;
 }
 
 export interface FieldRenderProps {
@@ -72,4 +94,22 @@ export interface PropertyFieldConfig {
 export interface ToastSettings {
   colorScheme: 'light' | 'dark';
   position: 'top-start' | 'top' | 'top-end' | 'bottom-start' | 'bottom' | 'bottom-end';
+}
+
+export interface DropdownItem {
+  id?: string;
+  value: string;
+  label: string;
+  icon?: Component | string;
+  hasSubmenu?: boolean;
+  badge?: string;
+  disabled?: boolean;
+  danger?: boolean;
+  onClick?: () => void;
+}
+
+export interface DropdownGroup {
+  id?: string;
+  label?: string;
+  items: DropdownItem[];
 }

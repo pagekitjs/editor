@@ -3,13 +3,17 @@ import type { EventBus } from '@pagekitjs/event-bus';
 import type { BlockStructure } from '@pagekitjs/types';
 import type {
   ConfigurationPanel,
+  EditorTheme,
   HeaderAction,
   KeyboardShortcut,
   ModalConfig,
   PropertyFieldConfig,
+  SaveMenuItem,
   SidebarPanel,
   ToastSettings,
 } from './../types/ui';
+import type { ComposeEditor } from '../editor';
+import { eventToShortcutCandidates, isTypingTarget, normalizeShortcut, type KeyEventLike } from '../utils/shortcuts';
 
 export interface UIState {
   activeSidebarPanel: string;
@@ -20,6 +24,7 @@ export interface UIState {
   openModals: string[];
   keyboardShortcuts: Map<string, KeyboardShortcut>;
   propertyFields: Map<string, PropertyFieldConfig>;
+  saveMenuItems: Map<string, SaveMenuItem>;
 
   selectedBlockId: string | null;
   layersPanel: {
@@ -32,6 +37,9 @@ export interface UIState {
   alignPropertiesPanel: 'left' | 'right';
   toastSettings: ToastSettings;
   blocksDisplayMode: 'popover' | 'panel';
+  theme: EditorTheme;
+  isDirty: boolean;
+  isSaving: boolean;
 }
 
 export class UIManager {
@@ -50,6 +58,7 @@ export class UIManager {
       openModals: [],
       keyboardShortcuts: new Map(),
       propertyFields: new Map(),
+      saveMenuItems: new Map(),
 
       selectedBlockId: null,
       layersPanel: {
@@ -65,6 +74,9 @@ export class UIManager {
         position: 'top',
       },
       blocksDisplayMode: 'panel',
+      theme: 'light',
+      isDirty: false,
+      isSaving: false,
     });
 
     this.toaster = createToaster({
@@ -200,11 +212,63 @@ export class UIManager {
   }
 
   registerKeyboardShortcut(config: KeyboardShortcut): void {
-    this.state.keyboardShortcuts.set(config.key, config);
+    const normalizedKey = normalizeShortcut(config.key);
+    this.state.keyboardShortcuts.set(normalizedKey, {
+      ...config,
+      key: normalizedKey,
+    });
+    this.events.emit('ui:shortcuts:change', {});
   }
 
   removeKeyboardShortcut(key: string): void {
-    this.state.keyboardShortcuts.delete(key);
+    this.state.keyboardShortcuts.delete(normalizeShortcut(key));
+    this.events.emit('ui:shortcuts:change', {});
+  }
+
+  getShortcutDescriptors(): Array<{ key: string; allowInInput?: boolean }> {
+    return Array.from(this.state.keyboardShortcuts.values()).map((s) => ({
+      key: s.key,
+      allowInInput: s.allowInInput,
+    }));
+  }
+
+  handleKeyboardEvent(
+    event: KeyEventLike,
+    editor: ComposeEditor,
+    options: { target?: EventTarget | null; inInput?: boolean } = {}
+  ): boolean {
+    const candidates = eventToShortcutCandidates(event);
+    if (candidates.length === 0) return false;
+
+    const inInput = options.inInput ?? isTypingTarget(options.target ?? null);
+
+    for (const candidate of candidates) {
+      const shortcut = this.state.keyboardShortcuts.get(candidate);
+      if (!shortcut) continue;
+      if (inInput && !shortcut.allowInInput) continue;
+
+      shortcut.handler({ editor });
+      return true;
+    }
+
+    return false;
+  }
+
+  registerSaveMenuItem(item: SaveMenuItem): void {
+    this.state.saveMenuItems.set(item.id, item);
+  }
+
+  removeSaveMenuItem(id: string): void {
+    this.state.saveMenuItems.delete(id);
+  }
+
+  setTheme(theme: EditorTheme): void {
+    this.state.theme = theme;
+    this.events.emit('ui:theme:change', { theme });
+  }
+
+  setDirty(dirty: boolean): void {
+    this.state.isDirty = dirty;
   }
 
   copyBlock(block: BlockStructure): void {
