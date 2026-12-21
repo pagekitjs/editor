@@ -1,5 +1,10 @@
 <script setup lang="ts">
 import type { ContextMenuItem } from '@pagekitjs/types';
+import { isVueComponent } from '../utils';
+
+function isHtmlOrTextIcon(icon: unknown): icon is string {
+  return typeof icon === 'string' && (icon.trim().startsWith('<') || icon.length <= 4);
+}
 
 const { state, close, selectItem } = useContextMenu();
 const { iframeRect } = useInspector();
@@ -96,8 +101,14 @@ function handleItemClick(item: ContextMenuItem) {
           }"
           @click="handleItemClick(item)"
         >
-          <span v-if="item.icon" class="w-4 h-4 flex items-center justify-center" v-html="item.icon" />
-          <span v-else class="w-4" />
+          <component v-if="item.icon && isVueComponent(item.icon)" :is="item.icon" class="w-4 h-4 shrink-0" />
+          <span
+            v-else-if="item.icon && isHtmlOrTextIcon(item.icon)"
+            class="w-4 h-4 flex items-center justify-center shrink-0"
+            v-html="item.icon"
+          />
+          <component v-else-if="item.icon" :is="item.icon" class="w-4 h-4 shrink-0" />
+          <span v-else class="w-4 shrink-0" />
 
           <span class="flex-1">{{ item.label }}</span>
 

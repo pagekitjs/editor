@@ -1,12 +1,11 @@
-import { createComposeEditor, type UiRenderFunctionContext } from '@pagekitjs/editor';
+import { createPagekitEditor, type UiRenderFunctionContext } from '@pagekitjs/editor';
 import CommonPropertiesPlugin from '@pagekitjs/plugin-common-properties';
 import StaticBlocksRenderer from '@pagekitjs/plugin-static-blocks-renderer';
 import CustomPanelPlugin from './custom-panel-plugin';
-import DirectEditPlugin from './direct-edit-plugin';
 import { blockSchemas } from './blockSchemas';
 import { blockRenderers } from './blockRenderers';
 
-const editor = createComposeEditor({
+const editor = createPagekitEditor({
   el: '#app',
   blockSchemas,
   onSave: async ({ page }) => {
@@ -24,7 +23,6 @@ const editor = createComposeEditor({
     CommonPropertiesPlugin,
     StaticBlocksRenderer({ blockRenderers, scripts: ['https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4'] }),
     CustomPanelPlugin,
-    DirectEditPlugin, // Enable direct editing and custom context menu
   ],
   // Custom block label function to show block label from properties
   blockLabelFunction: (block: any) => {

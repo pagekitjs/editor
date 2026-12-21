@@ -40,6 +40,8 @@ export interface UIState {
   theme: EditorTheme;
   isDirty: boolean;
   isSaving: boolean;
+  showDirectEditToolbar: boolean;
+  enableAccessibilityPanel: boolean;
 }
 
 export class UIManager {
@@ -77,6 +79,8 @@ export class UIManager {
       theme: 'light',
       isDirty: false,
       isSaving: false,
+      showDirectEditToolbar: true,
+      enableAccessibilityPanel: false,
     });
 
     this.toaster = createToaster({
@@ -308,5 +312,15 @@ export class UIManager {
   setBlocksDisplayMode(mode: 'popover' | 'panel'): void {
     this.state.blocksDisplayMode = mode;
     this.events.emit('ui:blocks-display-mode:change', { mode });
+  }
+
+  setShowDirectEditToolbar(show: boolean): void {
+    this.state.showDirectEditToolbar = show;
+    this.events.emit('ui:direct-edit-toolbar:change', { show });
+  }
+
+  setAccessibilityPanelEnabled(enabled: boolean): void {
+    this.state.enableAccessibilityPanel = enabled;
+    this.events.emit('ui:accessibility-panel:change', { enabled });
   }
 }

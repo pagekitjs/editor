@@ -14,6 +14,8 @@ const editor = createPagekitEditor({
   blockSchemas: [...],             // BlockSchema[]
   initialPage: { blocks: {}, regions: [] },
   theme: 'light',                  // 'light' (default) | 'dark'
+  showDirectEditToolbar: true,     // Show floating rich-text toolbar during inline HTML edits
+  enableAccessibilityPanel: false, // Register the optional Accessibility Checks sidebar panel
   previewUpdateDelay: 150,         // Debounce ms for emitting engine updates to preview
   devices: { presets: [...] },
   i18n: { header: { save: 'Publish' } },
@@ -166,10 +168,31 @@ editor.ui.registerKeyboardShortcut({
 ### Theme & Layout
 
 ```typescript
-editor.ui.setTheme('dark');             // 'light' | 'dark'
+editor.ui.setTheme('dark');                 // 'light' | 'dark'
 editor.ui.setAlignPropertiesPanel('right'); // 'right' | 'left'
 editor.ui.setBlocksDisplayMode('panel');    // 'panel' | 'popover'
+editor.ui.setShowDirectEditToolbar(false);  // Show/hide floating rich-text toolbar
+editor.ui.setAccessibilityPanelEnabled(true); // Enable/disable Accessibility Checks sidebar panel
+editor.ui.setToastSettings({
+  colorScheme: 'dark',                      // 'light' | 'dark'
+  position: 'top',                          // 'top-start' | 'top' | 'top-end' | 'bottom-start' | 'bottom' | 'bottom-end'
+});
 editor.ui.toggleSidebar();
+editor.ui.setSidebarCollapsed(true);
+```
+
+> Note: `UIManager` does not currently expose a `setActiveSidebarPanel()` helper; to switch programmatically, assign `editor.ui.state.activeSidebarPanel = 'panel-id'`.
+
+### Devices Manager (`editor.devices`)
+
+Default viewport presets are `fit` (`Auto`, width `0`), `desktop` (`1440`), `laptop` (`1024`), `tablet` (`768`), `mobile` (`375`), and `mobile-sm` (`320`).
+
+```typescript
+editor.devices.setDeviceMode('tablet');
+editor.devices.addCustomDevice({ id: 'wide', label: 'Wide', width: 1600, icon: 'desktop' });
+editor.devices.removeCustomDevice('wide');
+const all = editor.devices.getAllDevices();
+const active = editor.devices.getCurrentDeviceData();
 ```
 
 ---

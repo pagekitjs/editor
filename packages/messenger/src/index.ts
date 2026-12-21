@@ -8,18 +8,24 @@ export class WindowMessenger<Messages extends Record<string, any>> {
   private targetWindow: Window;
   private targetOrigin: string;
   private fallbackHandler?: (data: any, event: MessageEvent) => void;
+  private boundHandleMessage: (event: MessageEvent) => void;
 
   constructor(targetWindow: Window, targetOrigin: string = '*') {
     this.targetWindow = targetWindow;
     this.targetOrigin = targetOrigin;
+    this.boundHandleMessage = this.handleMessage.bind(this);
 
-    window.addEventListener('message', this.handleMessage.bind(this));
+    window.addEventListener('message', this.boundHandleMessage);
   }
 
   private handleMessage(event: MessageEvent) {
-    const message = event.data as TypedMessage;
+    if (event.source && event.source !== this.targetWindow) {
+      return;
+    }
 
-    if (!message.type) {
+    const message = event.data as TypedMessage | null | undefined;
+
+    if (!message || typeof message !== 'object' || !message.type) {
       return;
     }
 
@@ -34,7 +40,23 @@ export class WindowMessenger<Messages extends Record<string, any>> {
 
   send<K extends keyof Messages>(type: K, payload?: Messages[K]): void {
     const message: TypedMessage<Messages[K]> = { type: type as string, payload };
-    this.targetWindow.postMessage(message, this.targetOrigin);
+
+    try {
+      this.targetWindow.postMessage(message, this.targetOrigin);
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'DataCloneError') {
+        const plainPayload = payload === undefined ? undefined : JSON.parse(JSON.stringify(payload));
+        this.targetWindow.postMessage({ type: type as string, payload: plainPayload }, this.targetOrigin);
+      } else {
+        throw error;
+      }
+    }
+  }
+
+  destroy(): void {
+    window.removeEventListener('message', this.boundHandleMessage);
+    this.handlers.clear();
+    this.fallbackHandler = undefined;
   }
 
   listen<K extends keyof Messages>(type: K, handler: (data: Messages[K], event: MessageEvent) => void): () => void {

@@ -617,7 +617,18 @@ export default class RawHtmlRenderer {
       html,
     });
 
-    morphdom(blockElement, html, this.morphdomOptions);
+    const userBeforeElUpdated = this.morphdomOptions?.onBeforeElUpdated;
+    const morphOptions: MorphdomOptions = {
+      ...this.morphdomOptions,
+      onBeforeElUpdated: (fromEl, toEl) => {
+        if (this.previewClient.directEdit?.isElementLocked?.(fromEl)) {
+          return false;
+        }
+        return userBeforeElUpdated ? userBeforeElUpdated(fromEl, toEl) : true;
+      },
+    };
+
+    morphdom(blockElement, html, morphOptions);
 
     // Root tag may have changed after morphdom - invalidate cache and retrieve new element
     this.elementCache.delete(block.id);

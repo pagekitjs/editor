@@ -33,6 +33,7 @@ export interface Block {
   properties: BlockProperties;
   disabled?: boolean;
   static?: boolean; // Block cannot be moved or removed
+  locked?: boolean; // Block is locked in the editor (cannot be moved, edited or deleted)
   repeated?: boolean; // Block is part of a repeating pattern/list
   ghost?: boolean; // Block exists in data but is not rendered in preview (data holder only)
   parentId?: string; // ID of parent block (undefined for top-level blocks)
@@ -49,6 +50,9 @@ export interface PropertyField {
   group?: string; // Optional group name for organizing properties in UI
   visibleIf?: VisibilityRule; // Conditional visibility based on other property values
   responsive?: boolean; // Enable breakpoint-specific values for this property
+  inline?: boolean; // Enable native inline editing in preview (uses data-edit="<id>")
+  multiline?: boolean; // Allow newlines when inline-editing plaintext fields
+  placeholder?: string; // Placeholder shown when an inline-editable field is empty
   [key: string]: any;
 }
 
@@ -113,25 +117,48 @@ export interface UpdatesEvent {
   };
 }
 // Direct Edit Types
-export interface DirectEditConfig {
-  selector?: string; // CSS selector within block (default: element itself)
-  multiline?: boolean; // Allow newlines (default: false)
-  placeholder?: string; // Placeholder text when empty
+export type DirectEditFormat = 'text' | 'html';
+
+export type DirectEditCommand = 'bold' | 'italic' | 'underline' | 'link' | 'clear';
+
+export interface SerializableRect {
+  top: number;
+  left: number;
+  right: number;
+  bottom: number;
+  width: number;
+  height: number;
 }
 
-export interface DirectEditableProperty {
-  blockType: string;
-  propertyId: string;
-  config: DirectEditConfig;
+export interface DirectEditFieldMeta {
+  format: DirectEditFormat;
+  multiline?: boolean;
+  placeholder?: string;
+}
+
+export type DirectEditFieldMap = Record<string, Record<string, DirectEditFieldMeta>>;
+
+// Accessibility Check Types
+export type AccessibilitySeverity = 'error' | 'warning';
+
+export interface AccessibilityIssue {
+  id: string;
+  blockId: string;
+  rule: 'missing-alt' | 'heading-order' | 'empty-control' | 'low-contrast';
+  severity: AccessibilitySeverity;
+  message: string;
+  snippet?: string;
 }
 
 // Context Menu Types
 export interface ContextMenuItem {
   id: string;
   label: string;
-  icon?: string;
+  icon?: any; // HTML/SVG string, emoji/text, or UI framework component (e.g. Vue component)
   shortcut?: string;
+  order?: number; // Sort order (lower appears first; defaults to 0)
   disabled?: boolean;
+  hidden?: boolean; // Hide item from menu when true
   separator?: boolean;
   children?: ContextMenuItem[];
   action?: () => void;
@@ -198,26 +225,39 @@ export interface WindowMessages {
   'pagekit.direct-edit.start': {
     blockId: string;
     propertyId: string;
-    initialValue: string;
-    rect: DOMRect;
+    value: string;
+    format: DirectEditFormat;
+    rect: SerializableRect;
   };
   'pagekit.direct-edit.change': {
     blockId: string;
     propertyId: string;
     value: string;
+    format: DirectEditFormat;
   };
   'pagekit.direct-edit.end': {
     blockId: string;
     propertyId: string;
     value: string;
+    format: DirectEditFormat;
     cancelled: boolean;
   };
 
   // Direct Edit Messages (Editor → Preview)
-  'pagekit.editor.enable-direct-edit': {
-    editables: DirectEditableProperty[];
+  'pagekit.editor.set-editable-fields': {
+    fields: DirectEditFieldMap;
+  };
+  'pagekit.editor.direct-edit-command': {
+    command: DirectEditCommand;
+    url?: string;
   };
   'pagekit.editor.cancel-direct-edit': void;
+
+  // Accessibility Scan Messages (Editor ↔ Preview)
+  'pagekit.preview.a11y-scan': void;
+  'pagekit.preview.a11y-report': {
+    issues: AccessibilityIssue[];
+  };
 
   // Context Menu Messages (Preview → Editor)
   'pagekit.context-menu.request': {

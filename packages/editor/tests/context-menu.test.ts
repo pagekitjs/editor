@@ -75,12 +75,62 @@ describe('ContextMenuManager & ContextMenuOverlay', () => {
 
     expect(editor.contextMenu.state.isOpen).toBe(true);
     expect(editor.contextMenu.state.items.length).toBeGreaterThan(0);
+    // "Select" item should no longer be present
+    expect(editor.contextMenu.state.items.find((item) => item.id === 'select')).toBeUndefined();
+    // Paste After should be hidden before anything is copied
+    expect(editor.contextMenu.state.items.find((item) => item.id === 'paste-after')).toBeUndefined();
+    // Right-clicking should not auto-select the block
+    expect(editor.ui.state.selectedBlockId).toBeNull();
 
-    const menuEl = container.querySelector('[data-context-menu-overlay]') as HTMLElement | null;
-    expect(menuEl).toBeTruthy();
-    expect(menuEl!.style.position).toBe('fixed');
-    expect(menuEl!.style.left).toBe('140px');
-    expect(menuEl!.style.top).toBe('110px');
+    // Register a custom provider verifying order & hidden
+    editor.contextMenu.registerProvider({
+      id: 'test-order-provider',
+      getItems: () => [
+        { id: 'first-custom', label: 'First', order: -10 },
+        { id: 'hidden-custom', label: 'Hidden', order: -20, hidden: true },
+      ],
+    });
+
+    // Copy via context menu, then reopen and verify Paste After is visible/enabled and ordering works
+    editor.contextMenu.selectItem('copy');
+    window.dispatchEvent(
+      new MessageEvent('message', {
+        data: {
+          type: 'pagekit.context-menu.request',
+          payload: { blockId: 'block-1', blockType: 'text', position: { x: 40, y: 60 } },
+        },
+      })
+    );
+    await nextTick();
+
+    expect(editor.contextMenu.state.items[0].id).toBe('first-custom');
+    expect(editor.contextMenu.state.items.find((item) => item.id === 'hidden-custom')).toBeUndefined();
+
+    const pasteItem = editor.contextMenu.state.items.find((item) => item.id === 'paste-after');
+    expect(pasteItem).toBeTruthy();
+    expect(pasteItem!.disabled).toBe(false);
+    expect(pasteItem!.icon).toBeTruthy();
+
+    editor.contextMenu.selectItem('paste-after');
+    expect(Object.keys(editor.engine.getPage().blocks).length).toBe(2);
+    expect(editor.contextMenu.state.isOpen).toBe(false);
+
+    // Reopen again to verify overlay positioning
+    window.dispatchEvent(
+      new MessageEvent('message', {
+        data: {
+          type: 'pagekit.context-menu.request',
+          payload: { blockId: 'block-1', blockType: 'text', position: { x: 40, y: 60 } },
+        },
+      })
+    );
+    await nextTick();
+
+    const reopenedMenuEl = container.querySelector('[data-context-menu-overlay]') as HTMLElement | null;
+    expect(reopenedMenuEl).toBeTruthy();
+    expect(reopenedMenuEl!.style.position).toBe('fixed');
+    expect(reopenedMenuEl!.style.left).toBe('140px');
+    expect(reopenedMenuEl!.style.top).toBe('110px');
 
     container.remove();
   });
