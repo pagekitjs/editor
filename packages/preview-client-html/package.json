@@ -34,7 +34,8 @@
   ],
   "scripts": {
     "build": "tsc && vite build && vite build --mode cdn",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@pagekitjs/preview-client": "workspace:*",
@@ -48,7 +49,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/composely/editor.git"
+    "url": "git+https://github.com/pagekitjs/editor.git",
+    "directory": "packages/preview-client-html"
   },
   "publishConfig": {
     "access": "public"

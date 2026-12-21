@@ -35,7 +35,8 @@
     "dev": "vite build --watch",
     "build": "rm -rf dist && tsc && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@pagekitjs/event-bus": "workspace:*",
@@ -48,7 +49,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/composely/editor.git"
+    "url": "git+https://github.com/pagekitjs/editor.git",
+    "directory": "packages/preview-client"
   },
   "publishConfig": {
     "access": "public"

@@ -30,5 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
+      - name: Build packages
+        run: bun run build:packages
       - name: Run tests
         run: bun run test

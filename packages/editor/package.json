@@ -38,7 +38,8 @@
   "scripts": {
     "dev": "tsc && vite build --watch",
     "build": "tsc && vite build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@pagekitjs/core": "workspace:*",
@@ -66,7 +67,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/composely/editor.git"
+    "url": "git+https://github.com/pagekitjs/editor.git",
+    "directory": "packages/editor"
   },
   "publishConfig": {
     "access": "public"
