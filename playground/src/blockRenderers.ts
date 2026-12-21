@@ -139,9 +139,7 @@ export const blockRenderers: Record<string, BlockRenderer> = {
       ${flexCss};
     `;
 
-    return `<${level} class="block" ${editorAttributes} style="${style}">
-      ${text}
-    </${level}>`;
+    return `<${level} class="block" ${editorAttributes} style="${style}" data-edit="text">${text}</${level}>`;
   },
 
   container: ({ props, editorAttributes, children, id }) => {
@@ -186,16 +184,12 @@ export const blockRenderers: Record<string, BlockRenderer> = {
     const spacingCss = spacingToCss(props.spacing);
     const alignCss = typeof props.align === 'string' ? `text-align: ${props.align}` : '';
     const style = [baseStyle, spacingCss, alignCss].filter(Boolean).join('; ');
-    return `<div class="block" data-editable="text" data-property="text" ${editorAttributes} style="${style}">
-      ${props.content || ''}
-    </div>`;
+    return `<div class="block" ${editorAttributes} style="${style}" data-edit="content">${props.content || ''}</div>`;
   },
 
   button: ({ props, editorAttributes }) => {
     const style = generateBlockStyle(props);
-    return `<button class="block" ${editorAttributes} style="${style}">
-      ${escapeHtml(props.text || 'Button')}
-    </button>`;
+    return `<button class="block" ${editorAttributes} style="${style}" data-edit="text">${escapeHtml(props.text || 'Button')}</button>`;
   },
 
   'link-card': ({ props, editorAttributes }) => {

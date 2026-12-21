@@ -6,10 +6,15 @@ const props = defineProps<{
   blockId: any;
   level: number;
   isDragging?: boolean;
+  visibleBlockIds?: Set<string> | null;
 }>();
 
 const { t } = useI18n();
 const isActive = ref(false);
+const isRenaming = ref(false);
+const renameDraft = ref('');
+const renameInputRef = ref<HTMLInputElement>();
+
 const {
   block: blockData,
   children,
@@ -27,8 +32,10 @@ const { open: openBlocksPopover } = useBlocksPopover();
 const { engine, moveBlock, removeBlock, blocks } = useComposeEngine();
 
 const isSelected = computed(() => selectedBlockId.value === props.blockId);
-const isExpanded = computed(() => isExpandedFn(props.blockId));
+const isExpanded = computed(() => isExpandedFn(props.blockId) || Boolean(props.visibleBlockIds));
 const isStatic = computed(() => blockData.value?.static === true);
+const isLocked = computed(() => blockData.value?.locked === true);
+const isProtected = computed(() => isStatic.value || isLocked.value);
 const isRepeated = computed(() => blockData.value?.repeated === true);
 const isGhost = computed(() => blockData.value?.ghost === true);
 
@@ -36,9 +43,56 @@ const blockSchemaName = getBlockSchemaNameReactive(props.blockId);
 const blockLabel = getBlockLabelReactive(props.blockId);
 const blockIcon = computed(() => schema.value?.meta?.icon);
 
+const visibleChildren = computed(() => {
+  if (!props.visibleBlockIds) {
+    return children.value;
+  }
+  return children.value.filter((child) => props.visibleBlockIds!.has(child.id));
+});
+
+const visibleChildIds = computed(() => visibleChildren.value.map((child) => child.id));
+
 const canInsertNextSibling = computed(() => {
   return !nextSibling.value || nextSibling.value.static !== true;
 });
+
+function startRename() {
+  if (!blockData.value || isProtected.value) {
+    return;
+  }
+  renameDraft.value = blockData.value.name || blockLabel.value || '';
+  isRenaming.value = true;
+  nextTick(() => {
+    renameInputRef.value?.focus();
+    renameInputRef.value?.select();
+  });
+}
+
+function commitRename() {
+  if (!isRenaming.value) {
+    return;
+  }
+  isRenaming.value = false;
+  const trimmed = renameDraft.value.trim();
+  if (blockData.value && trimmed !== (blockData.value.name || '')) {
+    engine.setBlockName(props.blockId, trimmed);
+  }
+}
+
+function cancelRename() {
+  isRenaming.value = false;
+}
+
+function toggleLock() {
+  if (!blockData.value || isStatic.value) {
+    return;
+  }
+  const updated = {
+    ...blockData.value,
+    locked: !blockData.value.locked,
+  };
+  engine.patchBlocks({ [props.blockId]: updated });
+}
 
 function handleAddFirstChild(event: Event) {
   const button = event.target as HTMLElement;
@@ -55,7 +109,10 @@ function handleAddFirstChild(event: Event) {
 }
 
 function canAcceptChild(event: any): boolean {
-  if (event.related && event.related.classList.contains('is-static')) {
+  if (
+    event.related &&
+    (event.related.classList.contains('is-static') || event.related.classList.contains('is-locked'))
+  ) {
     return false;
   }
 
@@ -69,7 +126,7 @@ function canAcceptChild(event: any): boolean {
   }
 
   const draggedBlock = blocks.value[draggedBlockId];
-  if (!draggedBlock) {
+  if (!draggedBlock || draggedBlock.locked) {
     return false;
   }
 
@@ -79,7 +136,7 @@ function canAcceptChild(event: any): boolean {
   }
 
   const targetParentBlock = blocks.value[targetParentId];
-  if (!targetParentBlock) {
+  if (!targetParentBlock || targetParentBlock.locked) {
     return false;
   }
 
@@ -125,6 +182,9 @@ function onChildMove(event: any) {
 }
 
 function remove() {
+  if (isProtected.value) {
+    return;
+  }
   removeBlock(props.blockId);
 }
 </script>
@@ -132,7 +192,7 @@ function remove() {
 <template>
   <div
     v-if="blockData"
-    :class="{ 'bg-ui-surface-hover rounded-lg': isActive, 'is-static': isStatic }"
+    :class="{ 'bg-ui-surface-hover rounded-lg': isActive, 'is-static': isStatic, 'is-locked': isLocked }"
     :data-block-id="blockData.id"
   >
     <BlockContextMenu :block-id="blockData.id">
@@ -159,39 +219,73 @@ function remove() {
 
         <!-- Block Icon -->
         <div class="w-4 h-4 mr-1 flex items-center justify-center relative shrink-0">
-          <icon-cube v-if="isGhost" :class="{ 'group-hover:opacity-0': isStatic }" class="w-4 h-4 transition-opacity" />
+          <icon-cube
+            v-if="isGhost"
+            :class="{ 'group-hover:opacity-0': isProtected }"
+            class="w-4 h-4 transition-opacity"
+          />
           <icon-arrow-path
             v-else-if="isRepeated"
-            :class="{ 'group-hover:opacity-0': isStatic }"
+            :class="{ 'group-hover:opacity-0': isProtected }"
             class="w-4 h-4 transition-opacity"
           />
           <span
             v-else-if="blockIcon"
             v-html="blockIcon"
-            :class="{ 'group-hover:opacity-0': isStatic }"
+            :class="{ 'group-hover:opacity-0': isProtected }"
             class="[&>svg]:w-4 [&>svg]:h-4 h-4 w-4 transition-opacity"
           />
-          <icon-squares-plus v-else :class="{ 'group-hover:opacity-0': isStatic }" class="w-4 h-4 transition-opacity" />
+          <icon-squares-plus
+            v-else
+            :class="{ 'group-hover:opacity-0': isProtected }"
+            class="w-4 h-4 transition-opacity"
+          />
           <icon-lock-closed
-            v-if="isStatic"
-            class="w-3.5 h-3.5 absolute opacity-0 group-hover:opacity-100 transition-opacity"
+            v-if="isProtected"
+            class="w-3.5 h-3.5 absolute transition-opacity"
+            :class="isLocked ? 'opacity-100 text-amber-500' : 'opacity-0 group-hover:opacity-100'"
           />
         </div>
 
-        <!-- Block Name -->
-        <div class="flex-1 flex items-center gap-1 min-w-0">
-          <span class="shrink-0 truncate">{{ blockSchemaName }}</span>
-          <span
-            v-if="blockLabel"
-            class="italic truncate text-xs"
-            :class="isSelected ? 'opacity-80' : 'text-ui-text-secondary'"
-          >
-            – {{ blockLabel }}
-          </span>
+        <!-- Block Name (double-click to rename) -->
+        <div class="flex-1 flex items-center gap-1 min-w-0" @dblclick.stop="startRename">
+          <input
+            v-if="isRenaming"
+            ref="renameInputRef"
+            v-model="renameDraft"
+            type="text"
+            class="w-full text-xs px-1 py-0.5 rounded border border-ui-interactive bg-ui-surface text-ui-text outline-none"
+            @click.stop
+            @blur="commitRename"
+            @keydown.enter.prevent="commitRename"
+            @keydown.escape.prevent="cancelRename"
+          />
+          <template v-else>
+            <span class="shrink-0 truncate">{{ blockSchemaName }}</span>
+            <span
+              v-if="blockLabel"
+              class="italic truncate text-xs"
+              :class="isSelected ? 'opacity-80' : 'text-ui-text-secondary'"
+            >
+              – {{ blockLabel }}
+            </span>
+          </template>
         </div>
 
         <!-- Action Buttons -->
         <div class="flex items-center gap-0.5 shrink-0">
+          <button
+            v-if="!isStatic"
+            type="button"
+            @click.stop="toggleLock"
+            class="p-1 rounded hover:bg-black/10 transition-opacity cursor-pointer"
+            :class="{ 'opacity-100 text-amber-500': isLocked, 'opacity-0 group-hover:opacity-100': !isLocked }"
+            :title="isLocked ? 'Unlock block' : 'Lock block'"
+          >
+            <icon-lock-closed v-if="isLocked" class="w-3.5 h-3.5" />
+            <icon-lock-open v-else class="w-3.5 h-3.5" />
+          </button>
+
           <button
             type="button"
             @click.stop="() => toggle()"
@@ -204,7 +298,7 @@ function remove() {
           </button>
 
           <button
-            v-if="!isStatic"
+            v-if="!isProtected"
             type="button"
             @click.stop="() => remove()"
             class="p-1 rounded hover:bg-black/10 transition-opacity opacity-0 group-hover:opacity-100 cursor-pointer"
@@ -220,20 +314,32 @@ function remove() {
     <!-- Child Blocks -->
     <div v-if="canHaveChildren && isExpanded" class="ml-4 pl-2 border-l border-ui-border/60 space-y-0.5 mt-0.5">
       <VueDraggable
-        :model-value="blockData.children"
+        :model-value="visibleChildIds"
         :animation="200"
         :group="{ name: 'blocks', pull: true, put: canAcceptChild }"
         ghost-class="ghost-block"
         chosen-class="chosen-block"
         drag-class="drag-block"
-        filter=".is-static"
+        filter=".is-static, .is-locked"
+        :disabled="Boolean(visibleBlockIds)"
         @end="onChildDragEnd"
         @move="onChildMove"
       >
-        <BlockItem v-for="child in children" :key="child.id" :block-id="child.id" :level="level + 1" />
+        <BlockItem
+          v-for="child in visibleChildren"
+          :key="child.id"
+          :block-id="child.id"
+          :level="level + 1"
+          :visible-block-ids="visibleBlockIds"
+        />
       </VueDraggable>
 
-      <button v-if="!hasChildren" type="button" @click="handleAddFirstChild($event)" class="Editor-UI-add-link">
+      <button
+        v-if="!hasChildren && !visibleBlockIds"
+        type="button"
+        @click="handleAddFirstChild($event)"
+        class="Editor-UI-add-link"
+      >
         <icon-plus-circle class="w-4 h-4" />
         <span>{{ t('layers.addBlockToBlock') }}</span>
       </button>

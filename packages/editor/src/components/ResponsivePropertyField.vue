@@ -11,6 +11,7 @@ import {
   setDeviceValue,
   hasDeviceOverride,
   clearDeviceOverride,
+  getOverriddenDevices,
 } from '../utils/responsive';
 import { isComponentString, isHtmlRenderFunction, isVueComponent } from '../utils';
 
@@ -43,6 +44,15 @@ const currentDeviceData = computed(() => {
 
 const hasOverride = computed(() => {
   return hasDeviceOverride(props.modelValue, props.currentDevice);
+});
+
+const overriddenDeviceIds = computed(() => {
+  if (!isResponsiveValue(props.modelValue)) return [];
+  return getOverriddenDevices(props.modelValue);
+});
+
+const overriddenDevices = computed(() => {
+  return props.availableDevices.filter((d) => overriddenDeviceIds.value.includes(d.id));
 });
 
 const currentValue = computed(() => {
@@ -89,6 +99,25 @@ const fieldRenderer = computed(() => {
 <template>
   <div class="relative">
     <div class="flex items-center justify-end gap-1.5 mb-1">
+      <div v-if="overriddenDevices.length > 0" class="flex items-center gap-1 mr-auto">
+        <button
+          v-for="device in overriddenDevices"
+          :key="device.id"
+          type="button"
+          class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium transition-colors cursor-pointer"
+          :class="
+            device.id === currentDevice
+              ? 'bg-ui-interactive/15 text-ui-interactive'
+              : 'bg-ui-surface-hover text-ui-text-secondary hover:text-ui-text'
+          "
+          :title="`Override on ${device.label} (click to switch)`"
+          @click="emit('changeDevice', device.id)"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-ui-interactive" />
+          {{ device.label }}
+        </button>
+      </div>
+
       <UiButton
         v-if="hasOverride"
         variant="plain"
@@ -99,10 +128,6 @@ const fieldRenderer = computed(() => {
       >
         <icon-arrow-uturn-left class="w-3.5 h-3.5" />
       </UiButton>
-
-      <Tooltip v-if="hasOverride" title="Customized for this breakpoint">
-        <span class="inline-block w-1.5 h-1.5 rounded-full bg-ui-interactive" />
-      </Tooltip>
 
       <!-- Device Selector -->
       <Select.Root

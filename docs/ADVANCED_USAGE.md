@@ -59,13 +59,14 @@ const schemas: BlockSchema[] = [
 ];
 ```
 
-### Special Block Flags (`static`, `ghost`, `repeated`)
+### Special Block Flags (`static`, `locked`, `ghost`, `repeated`)
 
 Blocks support structural flags that control editor and preview behavior:
 
 | Flag | Purpose | Behavior |
 | --- | --- | --- |
 | `static: true` | Fixed layout blocks (e.g. header/footer slots) | Cannot be moved, duplicated, or removed by the user. |
+| `locked: true` | User-locked blocks (toggled from the Layers panel) | Cannot be moved via drag-and-drop, edited inline, duplicated, or deleted via keyboard shortcuts. |
 | `ghost: true` | Data-holder blocks not rendered directly in the preview DOM | Still editable in the sidebar; persistence/rendering layers can re-render the ghost block's parent when it changes. |
 | `repeated: true` | Blocks rendered multiple times from a collection/loop | Moving a block inside or across a `repeated` ancestor marks the affected parent(s) as `updated` in `watchEngineUpdates` so preview clients skip optimistic single-element DOM moves and wait for a full server/template re-render. |
 

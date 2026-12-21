@@ -1,4 +1,4 @@
-import type { DirectEditableProperty, DirectEditConfig } from '@pagekitjs/types';
+import type { DirectEditCommand } from '@pagekitjs/types';
 import type { ComposeEditor } from '../editor';
 import { COMPOSE_EDITOR_SYMBOL } from '../constants';
 
@@ -11,27 +11,16 @@ export function useDirectEdit() {
 
   const activeEdit = computed(() => editor.directEdit.state.activeEdit);
   const isEditing = computed(() => editor.directEdit.isEditing());
-  const isImmediateMode = computed(() => editor.directEdit.isImmediateMode());
+  const isToolbarVisible = computed(() =>
+    Boolean(editor.ui.state.showDirectEditToolbar && activeEdit.value && activeEdit.value.format === 'html')
+  );
 
   return {
     state: editor.directEdit.state,
     activeEdit,
     isEditing,
-    isImmediateMode,
-
-    // Registration methods
-    registerEditable: (config: DirectEditableProperty) => editor.directEdit.registerEditable(config),
-    unregisterEditable: (blockType: string, propertyId: string) =>
-      editor.directEdit.unregisterEditable(blockType, propertyId),
-    registerEditables: (configs: DirectEditableProperty[]) => editor.directEdit.registerEditables(configs),
-    registerTextProperty: (blockType: string, propertyId: string, config?: DirectEditConfig) =>
-      editor.directEdit.registerTextProperty(blockType, propertyId, config),
-
-    // Query methods
-    isPropertyEditable: (blockType: string, propertyId: string) => editor.directEdit.isEditable(blockType, propertyId),
-    getEditablesForBlockType: (blockType: string) => editor.directEdit.getEditablesForBlockType(blockType),
-
-    // Control methods
+    isToolbarVisible,
+    execCommand: (command: DirectEditCommand, url?: string) => editor.directEdit.execCommand(command, url),
     cancelEdit: () => editor.directEdit.cancelEdit(),
   };
 }

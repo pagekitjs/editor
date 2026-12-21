@@ -1,248 +1,281 @@
 import type { WindowMessenger } from '@pagekitjs/messenger';
-import type { DirectEditableProperty, WindowMessages } from '@pagekitjs/types';
+import type {
+  DirectEditCommand,
+  DirectEditFieldMap,
+  DirectEditFormat,
+  SerializableRect,
+  WindowMessages,
+} from '@pagekitjs/types';
+import { sanitizeHtml, sanitizeUrl } from './sanitize';
 
 interface ActiveEdit {
   blockId: string;
+  blockType: string;
   propertyId: string;
   element: HTMLElement;
+  format: DirectEditFormat;
+  multiline: boolean;
   originalValue: string;
+  previousContentEditable: string;
+}
+
+const CHANGE_DEBOUNCE_MS = 150;
+
+function toSerializableRect(rect: DOMRect): SerializableRect {
+  return {
+    top: rect.top,
+    left: rect.left,
+    right: rect.right,
+    bottom: rect.bottom,
+    width: rect.width,
+    height: rect.height,
+  };
 }
 
 export class DirectEditHandler {
   private messenger: WindowMessenger<WindowMessages>;
-  private editables: Map<string, DirectEditableProperty[]> = new Map();
+  private fieldMeta: DirectEditFieldMap = {};
   private activeEdit: ActiveEdit | null = null;
   private enabled = false;
+  private changeTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(messenger: WindowMessenger<WindowMessages>) {
     this.messenger = messenger;
 
-    // Listen for editor messages
-    this.messenger.listen('pagekit.editor.enable-direct-edit', (data) => {
-      this.setEditables(data.editables);
+    this.messenger.listen('pagekit.editor.set-editable-fields', (data) => {
+      if (data?.fields) {
+        this.fieldMeta = data.fields;
+      }
+    });
+
+    this.messenger.listen('pagekit.editor.direct-edit-command', (data) => {
+      if (data?.command) {
+        this.execCommand(data.command, data.url);
+      }
     });
 
     this.messenger.listen('pagekit.editor.cancel-direct-edit', () => {
       this.cancelEdit();
     });
 
-    // Setup event listeners
     this.setupEventListeners();
   }
 
-  /**
-   * Enable direct editing functionality
-   */
   enable(): void {
     this.enabled = true;
   }
 
-  /**
-   * Disable direct editing functionality
-   */
   disable(): void {
     this.enabled = false;
     this.cancelEdit();
   }
 
   /**
-   * Set the list of editable properties
+   * Returns true if the given element is currently locked by an active inline edit.
+   * Renderers (e.g. morphdom) should skip replacing locked elements to keep caret/focus intact.
    */
-  setEditables(editables: DirectEditableProperty[]): void {
-    this.editables.clear();
-
-    for (const editable of editables) {
-      const existing = this.editables.get(editable.blockType) || [];
-      existing.push(editable);
-      this.editables.set(editable.blockType, existing);
+  isElementLocked(element: Node | null): boolean {
+    if (!this.activeEdit || !element) {
+      return false;
     }
+    return element === this.activeEdit.element;
   }
 
-  /**
-   * Check if an element is within an editable property
-   */
-  private findEditableProperty(element: HTMLElement, blockElement: HTMLElement): DirectEditableProperty | null {
-    const blockType = blockElement.dataset.blockType;
-    if (!blockType) {
+  getLockedElement(): HTMLElement | null {
+    return this.activeEdit?.element ?? null;
+  }
+
+  isEditing(): boolean {
+    return this.activeEdit !== null;
+  }
+
+  getActiveEdit(): { blockId: string; propertyId: string; format: DirectEditFormat } | null {
+    if (!this.activeEdit) {
       return null;
     }
-
-    const editablesForType = this.editables.get(blockType);
-    if (!editablesForType) {
-      return null;
-    }
-
-    for (const editable of editablesForType) {
-      if (editable.config.selector) {
-        // Check if element matches the selector or is a descendant
-        const targetElement = blockElement.querySelector(editable.config.selector);
-        if (targetElement && (targetElement === element || targetElement.contains(element))) {
-          return editable;
-        }
-      } else {
-        // Default: the block element itself is editable
-        return editable;
-      }
-    }
-
-    return null;
+    return {
+      blockId: this.activeEdit.blockId,
+      propertyId: this.activeEdit.propertyId,
+      format: this.activeEdit.format,
+    };
   }
 
-  /**
-   * Get the editable element based on config
-   */
-  private getEditableElement(blockElement: HTMLElement, editable: DirectEditableProperty): HTMLElement | null {
-    if (editable.config.selector) {
-      return blockElement.querySelector(editable.config.selector) as HTMLElement;
+  cancelEdit(): void {
+    if (this.activeEdit) {
+      this.endEdit(true);
     }
-    return blockElement;
   }
 
-  /**
-   * Setup global event listeners
-   */
   private setupEventListeners(): void {
-    // Double-click to start editing
-    document.addEventListener('dblclick', this.handleDoubleClick.bind(this), { capture: true });
-
-    // Handle input changes
-    document.addEventListener('input', this.handleInput.bind(this), { capture: true });
-
-    // Handle blur (end editing)
-    document.addEventListener('focusout', this.handleBlur.bind(this), { capture: true });
-
-    // Handle keyboard (Enter/Escape)
-    document.addEventListener('keydown', this.handleKeydown.bind(this), { capture: true });
+    document.addEventListener('dblclick', this.handleDoubleClick.bind(this));
+    document.addEventListener('input', this.handleInput.bind(this));
+    document.addEventListener('focusout', this.handleFocusOut.bind(this));
+    document.addEventListener('keydown', this.handleKeydown.bind(this));
+    document.addEventListener('paste', this.handlePaste.bind(this));
   }
 
-  /**
-   * Handle double-click to start editing
-   */
-  private handleDoubleClick(e: Event): void {
+  private readElementValue(element: HTMLElement, format: DirectEditFormat): string {
+    if (format === 'html') {
+      return sanitizeHtml(element.innerHTML);
+    }
+    return element.textContent || '';
+  }
+
+  private writeElementValue(element: HTMLElement, value: string, format: DirectEditFormat): void {
+    if (format === 'html') {
+      element.innerHTML = value;
+    } else {
+      element.textContent = value;
+    }
+  }
+
+  private getFieldMeta(
+    blockType: string,
+    propertyId: string
+  ): { format: DirectEditFormat; multiline: boolean; placeholder?: string } {
+    const meta = this.fieldMeta[blockType]?.[propertyId];
+    if (meta) {
+      return {
+        format: meta.format,
+        multiline: Boolean(meta.multiline) || meta.format === 'html',
+        placeholder: meta.placeholder,
+      };
+    }
+
+    return {
+      format: 'text',
+      multiline: false,
+    };
+  }
+
+  private handleDoubleClick(e: MouseEvent): void {
     if (!this.enabled) {
       return;
     }
 
-    const target = e.target as HTMLElement;
-    const blockElement = target.closest('[data-block]') as HTMLElement;
-
-    if (!blockElement) {
+    const target = e.target as HTMLElement | null;
+    if (!target) {
       return;
     }
 
-    const editable = this.findEditableProperty(target, blockElement);
-    if (!editable) {
-      return;
-    }
-
-    const editableElement = this.getEditableElement(blockElement, editable);
+    const editableElement = target.closest('[data-edit]') as HTMLElement | null;
     if (!editableElement) {
+      return;
+    }
+
+    const propertyId = editableElement.dataset.edit;
+    const blockElement = editableElement.closest('[data-block]') as HTMLElement | null;
+    if (!propertyId || !blockElement) {
+      return;
+    }
+
+    const blockId = blockElement.dataset.block;
+    const blockType = blockElement.dataset.blockType || '';
+    if (!blockId) {
+      return;
+    }
+
+    // If already editing this exact element, let browser handle word selection
+    if (this.activeEdit?.element === editableElement) {
       return;
     }
 
     e.preventDefault();
     e.stopPropagation();
 
-    this.startEdit(blockElement, editableElement, editable);
-  }
-
-  /**
-   * Start editing an element
-   */
-  private startEdit(blockElement: HTMLElement, editableElement: HTMLElement, editable: DirectEditableProperty): void {
-    // End any existing edit first
     if (this.activeEdit) {
       this.endEdit(false);
     }
 
-    const blockId = blockElement.dataset.block!;
-    const originalValue = editableElement.textContent || '';
+    this.startEdit(blockId, blockType, propertyId, editableElement);
+  }
 
-    // Make element editable
-    editableElement.contentEditable = 'true';
-    editableElement.focus();
+  private startEdit(blockId: string, blockType: string, propertyId: string, element: HTMLElement): void {
+    const { format, multiline, placeholder } = this.getFieldMeta(blockType, propertyId);
+    const originalValue = this.readElementValue(element, format);
+    const previousContentEditable = element.getAttribute('contenteditable') ?? 'inherit';
 
-    // Select all text
-    const range = document.createRange();
-    range.selectNodeContents(editableElement);
-    const selection = window.getSelection();
-    selection?.removeAllRanges();
-    selection?.addRange(range);
-
-    // Apply placeholder if empty
-    if (!originalValue && editable.config.placeholder) {
-      editableElement.dataset.placeholder = editable.config.placeholder;
+    // Use plaintext-only for text mode when supported
+    element.setAttribute('contenteditable', format === 'html' ? 'true' : 'plaintext-only');
+    if (format === 'text' && element.contentEditable !== 'plaintext-only') {
+      element.setAttribute('contenteditable', 'true');
     }
+
+    if (!originalValue && placeholder) {
+      element.dataset.placeholder = placeholder;
+    }
+
+    element.focus();
 
     this.activeEdit = {
       blockId,
-      propertyId: editable.propertyId,
-      element: editableElement,
+      blockType,
+      propertyId,
+      element,
+      format,
+      multiline,
       originalValue,
+      previousContentEditable,
     };
 
-    // Notify editor that editing has started
     this.messenger.send('pagekit.direct-edit.start', {
       blockId,
-      propertyId: editable.propertyId,
-      initialValue: originalValue,
-      rect: editableElement.getBoundingClientRect(),
+      propertyId,
+      value: originalValue,
+      format,
+      rect: toSerializableRect(element.getBoundingClientRect()),
     });
   }
 
-  /**
-   * Handle input changes during editing
-   */
   private handleInput(e: Event): void {
+    if (!this.activeEdit || e.target !== this.activeEdit.element) {
+      return;
+    }
+
+    this.scheduleChangeEmit();
+  }
+
+  private scheduleChangeEmit(): void {
+    if (this.changeTimer !== null) {
+      clearTimeout(this.changeTimer);
+    }
+
+    this.changeTimer = setTimeout(() => {
+      this.changeTimer = null;
+      this.emitChange();
+    }, CHANGE_DEBOUNCE_MS);
+  }
+
+  private emitChange(): void {
     if (!this.activeEdit) {
       return;
     }
 
-    const target = e.target as HTMLElement;
-    if (target !== this.activeEdit.element) {
-      return;
-    }
-
-    const value = target.textContent || '';
+    const value = this.readElementValue(this.activeEdit.element, this.activeEdit.format);
 
     this.messenger.send('pagekit.direct-edit.change', {
       blockId: this.activeEdit.blockId,
       propertyId: this.activeEdit.propertyId,
       value,
+      format: this.activeEdit.format,
     });
   }
 
-  /**
-   * Handle blur (focus out) to end editing
-   */
-  private handleBlur(e: FocusEvent): void {
-    if (!this.activeEdit) {
+  private handleFocusOut(e: FocusEvent): void {
+    if (!this.activeEdit || e.target !== this.activeEdit.element) {
       return;
     }
 
-    const target = e.target as HTMLElement;
-    if (target !== this.activeEdit.element) {
+    const related = e.relatedTarget as Node | null;
+    if (related && this.activeEdit.element.contains(related)) {
       return;
     }
 
-    // Small delay to allow for click events on toolbar buttons
-    setTimeout(() => {
-      if (this.activeEdit && this.activeEdit.element === target) {
-        this.endEdit(false);
-      }
-    }, 100);
+    this.endEdit(false);
   }
 
-  /**
-   * Handle keyboard events
-   */
   private handleKeydown(e: KeyboardEvent): void {
-    if (!this.activeEdit) {
-      return;
-    }
-
-    const target = e.target as HTMLElement;
-    if (target !== this.activeEdit.element) {
+    if (!this.activeEdit || e.target !== this.activeEdit.element) {
       return;
     }
 
@@ -250,80 +283,104 @@ export class DirectEditHandler {
       e.preventDefault();
       e.stopPropagation();
       this.cancelEdit();
-    } else if (e.key === 'Enter') {
-      // Check if multiline is allowed
-      const blockElement = target.closest('[data-block]') as HTMLElement;
-      if (blockElement) {
-        const blockType = blockElement.dataset.blockType;
-        const editablesForType = blockType ? this.editables.get(blockType) : null;
-        const editable = editablesForType?.find((e) => e.propertyId === this.activeEdit?.propertyId);
+      return;
+    }
 
-        if (!editable?.config.multiline) {
-          e.preventDefault();
-          e.stopPropagation();
-          this.endEdit(false);
-        }
-      }
+    if (e.key === 'Enter' && !this.activeEdit.multiline) {
+      e.preventDefault();
+      e.stopPropagation();
+      this.endEdit(false);
     }
   }
 
-  /**
-   * End editing and commit changes
-   */
+  private handlePaste(e: ClipboardEvent): void {
+    if (!this.activeEdit || e.target !== this.activeEdit.element) {
+      return;
+    }
+
+    e.preventDefault();
+
+    const clipboard = e.clipboardData;
+    if (!clipboard) {
+      return;
+    }
+
+    if (this.activeEdit.format === 'html') {
+      const html = clipboard.getData('text/html');
+      const clean = html ? sanitizeHtml(html) : clipboard.getData('text/plain');
+      document.execCommand(html ? 'insertHTML' : 'insertText', false, clean);
+    } else {
+      const text = clipboard.getData('text/plain');
+      document.execCommand('insertText', false, text);
+    }
+
+    this.scheduleChangeEmit();
+  }
+
+  private execCommand(command: DirectEditCommand, url?: string): void {
+    if (!this.activeEdit || this.activeEdit.format !== 'html') {
+      return;
+    }
+
+    this.activeEdit.element.focus();
+
+    switch (command) {
+      case 'bold':
+        document.execCommand('bold', false);
+        break;
+      case 'italic':
+        document.execCommand('italic', false);
+        break;
+      case 'underline':
+        document.execCommand('underline', false);
+        break;
+      case 'link': {
+        const safe = url ? sanitizeUrl(url) : null;
+        if (safe) {
+          document.execCommand('createLink', false, safe);
+        }
+        break;
+      }
+      case 'clear':
+        document.execCommand('removeFormat', false);
+        break;
+    }
+
+    this.emitChange();
+  }
+
   private endEdit(cancelled: boolean): void {
     if (!this.activeEdit) {
       return;
     }
 
-    const { blockId, propertyId, element, originalValue } = this.activeEdit;
-    const value = cancelled ? originalValue : element.textContent || '';
-
-    // Restore element state
-    element.contentEditable = 'false';
-    delete element.dataset.placeholder;
-
-    // If cancelled, restore original value
-    if (cancelled) {
-      element.textContent = originalValue;
+    if (this.changeTimer !== null) {
+      clearTimeout(this.changeTimer);
+      this.changeTimer = null;
     }
 
-    // Notify editor
+    const edit = this.activeEdit;
+    this.activeEdit = null;
+
+    const value = cancelled ? edit.originalValue : this.readElementValue(edit.element, edit.format);
+
+    if (edit.previousContentEditable === 'inherit') {
+      edit.element.removeAttribute('contenteditable');
+    } else {
+      edit.element.setAttribute('contenteditable', edit.previousContentEditable);
+    }
+    delete edit.element.dataset.placeholder;
+
+    if (cancelled) {
+      this.writeElementValue(edit.element, edit.originalValue, edit.format);
+    }
+
     this.messenger.send('pagekit.direct-edit.end', {
-      blockId,
-      propertyId,
+      blockId: edit.blockId,
+      propertyId: edit.propertyId,
       value,
+      format: edit.format,
       cancelled,
     });
-
-    this.activeEdit = null;
-  }
-
-  /**
-   * Cancel editing and restore original value
-   */
-  cancelEdit(): void {
-    if (this.activeEdit) {
-      this.endEdit(true);
-    }
-  }
-
-  /**
-   * Check if currently editing
-   */
-  isEditing(): boolean {
-    return this.activeEdit !== null;
-  }
-
-  /**
-   * Get the currently active edit info
-   */
-  getActiveEdit(): { blockId: string; propertyId: string } | null {
-    if (!this.activeEdit) {
-      return null;
-    }
-    return {
-      blockId: this.activeEdit.blockId,
-      propertyId: this.activeEdit.propertyId,
-    };
   }
 }

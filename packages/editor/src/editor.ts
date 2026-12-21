@@ -13,6 +13,7 @@ import { registerDefaultHeaderActions } from './defaults/header-actions';
 import { registerDefaultKeyboardShortcuts } from './defaults/keyboard-shortcuts';
 import { DevicesManager, type DevicesManagerOptions } from './managers/devices';
 import { registerDefaultConfigurationPanels } from './defaults/configuration-panels';
+import AccessibilityPanel from './components/AccessibilityPanel.vue';
 import { PluginsManager } from './managers/plugins';
 import type { ComposeEditorPlugin } from './types/plugin';
 import type { EditorTheme } from './types/ui';
@@ -37,6 +38,8 @@ export interface ComposeEditorOptions {
   previewUpdateDelay?: number;
   onSave?: SaveHandler;
   theme?: EditorTheme;
+  showDirectEditToolbar?: boolean;
+  enableAccessibilityPanel?: boolean;
 }
 
 export class ComposeEditor {
@@ -68,6 +71,12 @@ export class ComposeEditor {
     this.ui = new UIManager(this.events);
     if (options.theme) {
       this.ui.setTheme(options.theme);
+    }
+    if (options.showDirectEditToolbar !== undefined) {
+      this.ui.setShowDirectEditToolbar(options.showDirectEditToolbar);
+    }
+    if (options.enableAccessibilityPanel !== undefined) {
+      this.ui.setAccessibilityPanelEnabled(options.enableAccessibilityPanel);
     }
     this.plugins = new PluginsManager(this);
     this.inspector = new InspectorManager(this.events, this.preview, this.ui, this.engine);
@@ -147,6 +156,27 @@ export class ComposeEditor {
     registerDefaultHeaderActions(this.ui, { hasSaveHandler: this.hasSaveHandler });
     registerDefaultKeyboardShortcuts(this.ui);
     registerDefaultConfigurationPanels(this.ui);
+
+    const syncAccessibilityPanel = (enabled: boolean) => {
+      if (enabled) {
+        this.ui.registerSidebarPanel({
+          id: 'accessibility',
+          title: 'Accessibility',
+          render: AccessibilityPanel,
+          order: 50,
+        });
+      } else {
+        this.ui.state.sidebarPanels.delete('accessibility');
+        if (this.ui.state.activeSidebarPanel === 'accessibility') {
+          this.ui.state.activeSidebarPanel = 'layers';
+        }
+      }
+    };
+
+    syncAccessibilityPanel(this.ui.state.enableAccessibilityPanel);
+    this.events.on('ui:accessibility-panel:change', ({ enabled }: { enabled: boolean }) => {
+      syncAccessibilityPanel(enabled);
+    });
 
     // Sync shortcuts to preview iframe whenever ready or shortcuts change
     const syncShortcutsToPreview = () => {

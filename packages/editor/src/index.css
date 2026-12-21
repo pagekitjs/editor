@@ -124,7 +124,7 @@
 
   /* Sizing */
   --editor-ui-header-height: 52px;
-  --editor-ui-panel-width: 312px;
+  --editor-ui-panel-width: 290px;
   --editor-ui-control-height: 32px;
   --editor-ui-control-height-sm: 28px;
   --editor-ui-icon-button-size: 32px;
@@ -287,6 +287,26 @@
     overflow: hidden;
     background: var(--editor-ui-color-surface);
     box-shadow: var(--editor-ui-shadow-xs);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.25) transparent;
+  }
+
+  .Editor-UI-preview-wrapper::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .Editor-UI-preview-wrapper::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .Editor-UI-preview-wrapper::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 3px;
+  }
+
+  .Editor-UI-preview-wrapper::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.4);
   }
 
   .Editor-UI-preview-canvas {
@@ -398,7 +418,6 @@
     font-weight: 600;
     color: var(--editor-ui-color-text);
     line-height: 1.3;
-    truncate: true;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1177,7 +1196,7 @@
 
   .Editor-UI-menu {
     padding: 4px;
-    min-width: 180px;
+    min-width: 250px;
   }
 
   .Editor-UI-menu__item {

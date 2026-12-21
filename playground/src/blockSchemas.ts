@@ -4,7 +4,7 @@ export const blockSchemas: BlockSchema[] = [
   {
     type: 'heading',
     properties: [
-      { id: 'text', type: 'text', label: 'Heading Text', default: 'Hero heading', placeholder: 'Enter heading...' },
+      { id: 'text', type: 'text', label: 'Heading Text', default: 'Hero heading', placeholder: 'Enter heading...', inline: true },
       { id: 'flexChild', type: 'flex', label: 'Flex child align', variant: 'child' },
       { id: 'boxAlign', type: 'align', label: 'Layout', variant: 'box' },
       {
@@ -52,9 +52,9 @@ export const blockSchemas: BlockSchema[] = [
         id: 'content',
         type: 'textarea',
         label: 'Content',
-        default: 'Welcome to <b>Pagekit</b> — try formatting text with the mini rich-text toolbar!',
+        inline: true,
+        default: 'Welcome to <b>Pagekit</b> — double-click to edit rich text directly in the preview!',
         placeholder: 'Write something...',
-        rows: 4,
       },
       { id: 'align', type: 'align', label: 'Alignment', variant: 'text', default: 'left' },
       {
@@ -95,7 +95,7 @@ export const blockSchemas: BlockSchema[] = [
   {
     type: 'button',
     properties: [
-      { id: 'text', type: 'text', label: 'Button Text', default: 'Click me' },
+      { id: 'text', type: 'text', label: 'Button Text', default: 'Click me', inline: true },
       {
         id: 'url',
         type: 'text',

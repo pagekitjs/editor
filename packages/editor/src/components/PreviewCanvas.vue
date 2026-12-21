@@ -7,15 +7,12 @@ const { clearSelection } = useSelectedBlock();
 
 const canvasContainer = ref<HTMLElement>();
 const previewWrapper = ref<HTMLElement>();
+const containerWidth = ref(0);
 
 const currentDeviceWidth = computed(() => currentDeviceData.value?.width);
 
-const getContainerWidth = () => {
-  return previewWrapper.value?.getBoundingClientRect().width || 0;
-};
-
 const zoomScale = computed(() => {
-  const availableWidth = getContainerWidth();
+  const availableWidth = containerWidth.value;
 
   if (availableWidth <= 0) {
     return 1;
@@ -90,24 +87,38 @@ const handleInsertAfter = (targetBlockId: string, event: MouseEvent) => {
   });
 };
 
+let resizeObserver: ResizeObserver | null = null;
+
 onMounted(() => {
-  window.addEventListener('scroll', updateIframePosition);
+  if (previewWrapper.value) {
+    containerWidth.value = previewWrapper.value.getBoundingClientRect().width;
+    resizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        containerWidth.value = entry.contentRect.width;
+      }
+      updateIframePosition();
+    });
+    resizeObserver.observe(previewWrapper.value);
+    previewWrapper.value.addEventListener('scroll', updateIframePosition, { passive: true });
+  }
+
+  window.addEventListener('scroll', updateIframePosition, { passive: true });
+  window.addEventListener('resize', updateIframePosition, { passive: true });
 });
 
 onUnmounted(() => {
+  resizeObserver?.disconnect();
+  resizeObserver = null;
+  previewWrapper.value?.removeEventListener('scroll', updateIframePosition);
   window.removeEventListener('scroll', updateIframePosition);
+  window.removeEventListener('resize', updateIframePosition);
 });
 </script>
 
 <template>
   <div ref="previewWrapper" class="Editor-UI-preview-wrapper preview-wrapper">
     <div ref="canvasContainer" class="Editor-UI-preview-canvas" :style="canvasStyle">
-      <iframe
-        ref="previewFrame"
-        :src="currentPreviewUrl"
-        class="w-full h-full border-0 preview-iframe"
-        @load="onFrameLoad"
-      />
+      <iframe :src="currentPreviewUrl" class="w-full h-full border-0 preview-iframe" @load="onFrameLoad" />
 
       <HoveredBlockOverlay
         @button-enter="handleOverlayButtonHover"

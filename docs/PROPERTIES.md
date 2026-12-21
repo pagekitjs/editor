@@ -277,3 +277,26 @@ editor.ui.registerPropertyField({
   },
 });
 ```
+
+## Inline Editing Metadata
+
+Properties can opt into native preview inline editing directly in the schema:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `inline` | `boolean` | Enables double-click editing on matching `[data-edit="<id>"]` elements |
+| `multiline` | `boolean` | Allows newlines in plaintext mode (always enabled for `textarea` and `richtext`) |
+| `placeholder` | `string` | Placeholder shown when the editable element is empty |
+
+Properties with `type: 'richtext'` edit as sanitized HTML with the optional floating toolbar. See [Real-Time Editing](./REAL_TIME_EDITING.md).
+
+> **Note:** `@pagekitjs/plugin-common-properties` ships 12 sidebar field components (`text`, `textarea`, `boolean`, `select`, `radio`, `range`, `color`, `number`, `flex`, `align`, `layout`, `spacing`) and does **not** include a sidebar `richtext` input component. If you declare `type: 'richtext'`, inline preview editing works out of the box, while the sidebar Properties panel will show `"Unknown field type: richtext"` unless you register a custom `richtext` field via `editor.ui.registerPropertyField`.
+
+## Responsive Override Indicators
+
+When a property has `responsive: true`:
+
+- Every breakpoint with a custom override appears as a clickable chip above the field so you can jump directly to that breakpoint.
+- Grouped property accordions show a count badge indicating how many fields in the group are overridden on the active breakpoint.
+- A banner at the top of the Properties panel indicates when you are editing a non-default breakpoint.
+

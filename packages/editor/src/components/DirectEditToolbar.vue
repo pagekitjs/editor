@@ -8,32 +8,23 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const { t } = useI18n();
-const { state, cancelEdit } = useDirectEdit();
+const { activeEdit, isToolbarVisible, execCommand, cancelEdit } = useDirectEdit();
 const { iframeRect } = useInspector();
 
-// const toolbarRef = ref<HTMLElement>();
-
-const isVisible = computed(() => {
-  return state.activeEdit !== null && state.activeEdit.rect && iframeRect.value;
-});
+const linkInputOpen = ref(false);
+const linkUrl = ref('');
+const linkInputRef = ref<HTMLInputElement>();
 
 const toolbarStyle = computed(() => {
-  if (!isVisible.value || !state.activeEdit?.rect || !iframeRect.value) {
-    return { display: 'none' };
+  const edit = activeEdit.value;
+  if (!edit || !iframeRect.value) {
+    return {};
   }
 
-  const editRect = state.activeEdit.rect;
-  const canvasRect = iframeRect.value;
-  const zoomScale = props.zoomScale;
-
-  const toolbarHeight = 36;
-  const margin = 8;
-
-  const left = canvasRect.left + editRect.left * zoomScale;
-  const top = canvasRect.top + editRect.top * zoomScale - toolbarHeight - margin;
-
-  const shouldPositionBelow = top < canvasRect.top;
-  const finalTop = shouldPositionBelow ? canvasRect.top + editRect.bottom * zoomScale + margin : top;
+  const scale = props.zoomScale || 1;
+  const left = Math.max(8, iframeRect.value.left + edit.rect.left * scale);
+  const topCandidate = iframeRect.value.top + edit.rect.top * scale - 44;
+  const finalTop = topCandidate < 8 ? iframeRect.value.top + edit.rect.bottom * scale + 8 : topCandidate;
 
   return {
     position: 'fixed' as const,
@@ -43,8 +34,22 @@ const toolbarStyle = computed(() => {
   };
 });
 
-function handleCancel() {
-  cancelEdit();
+watch(activeEdit, () => {
+  linkInputOpen.value = false;
+  linkUrl.value = '';
+});
+
+function openLinkInput() {
+  linkInputOpen.value = true;
+  nextTick(() => linkInputRef.value?.focus());
+}
+
+function applyLink() {
+  if (linkUrl.value.trim()) {
+    execCommand('link', linkUrl.value.trim());
+  }
+  linkInputOpen.value = false;
+  linkUrl.value = '';
 }
 </script>
 
@@ -57,30 +62,51 @@ function handleCancel() {
     leave-from-class="opacity-100 translate-y-0"
     leave-to-class="opacity-0 -translate-y-1"
   >
-    <div
-      v-if="isVisible"
-      ref="toolbarRef"
-      class="Editor-UI-popover flex items-center gap-1.5 px-2.5 py-1.5"
-      :style="toolbarStyle"
-    >
-      <div class="flex items-center gap-1.5 text-xs text-ui-text-secondary pr-2 border-r border-ui-border">
-        <span class="w-2 h-2 rounded-full bg-ui-interactive animate-pulse" />
-        <span>{{ t('directEdit.editing') }}</span>
-      </div>
-
-      <div v-if="state.activeEdit" class="text-xs font-medium text-ui-text px-1.5">
-        {{ state.activeEdit.propertyId }}
-      </div>
-
-      <div class="flex items-center gap-1.5 pl-2 border-l border-ui-border">
-        <UiButton variant="plain" size="sm" square :tooltip="t('common.cancel')" @click="handleCancel">
-          <icon-x-mark />
+    <div v-if="isToolbarVisible" class="Editor-UI-popover flex items-center gap-1 px-2 py-1" :style="toolbarStyle">
+      <template v-if="!linkInputOpen">
+        <UiButton variant="plain" size="sm" square tooltip="Bold" @mousedown.prevent="execCommand('bold')">
+          <span class="font-bold text-xs">B</span>
         </UiButton>
 
-        <span class="text-[11px] text-ui-text-secondary">
-          {{ t('directEdit.clickOutside') }}
-        </span>
-      </div>
+        <UiButton variant="plain" size="sm" square tooltip="Italic" @mousedown.prevent="execCommand('italic')">
+          <span class="italic text-xs font-serif">I</span>
+        </UiButton>
+
+        <UiButton variant="plain" size="sm" square tooltip="Underline" @mousedown.prevent="execCommand('underline')">
+          <span class="underline text-xs">U</span>
+        </UiButton>
+
+        <span class="w-px h-4 bg-ui-border mx-0.5" />
+
+        <UiButton variant="plain" size="sm" square tooltip="Add link" @mousedown.prevent="openLinkInput">
+          <span class="text-xs">🔗</span>
+        </UiButton>
+
+        <UiButton variant="plain" size="sm" square tooltip="Clear formatting" @mousedown.prevent="execCommand('clear')">
+          <span class="text-xs line-through">T</span>
+        </UiButton>
+
+        <span class="w-px h-4 bg-ui-border mx-0.5" />
+
+        <UiButton variant="plain" size="sm" square :tooltip="t('common.cancel')" @mousedown.prevent="cancelEdit">
+          <icon-x-mark class="w-3.5 h-3.5" />
+        </UiButton>
+      </template>
+
+      <form v-else class="flex items-center gap-1" @submit.prevent="applyLink">
+        <input
+          ref="linkInputRef"
+          v-model="linkUrl"
+          type="url"
+          placeholder="https://..."
+          class="text-xs px-2 py-1 rounded border border-ui-border bg-ui-surface text-ui-text outline-none w-44"
+          @keydown.escape.prevent="linkInputOpen = false"
+        />
+        <UiButton type="submit" variant="primary" size="sm">Apply</UiButton>
+        <UiButton type="button" variant="plain" size="sm" square @click="linkInputOpen = false">
+          <icon-x-mark class="w-3.5 h-3.5" />
+        </UiButton>
+      </form>
     </div>
   </Transition>
 </template>

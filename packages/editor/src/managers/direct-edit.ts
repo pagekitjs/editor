@@ -1,17 +1,18 @@
 import type { EventBus } from '@pagekitjs/event-bus';
 import type { Engine } from '@pagekitjs/core';
-import type { DirectEditableProperty, DirectEditConfig } from '@pagekitjs/types';
+import type { DirectEditCommand, DirectEditFieldMap, DirectEditFormat, SerializableRect } from '@pagekitjs/types';
 import type { PreviewManager } from './preview';
 
+export interface ActiveDirectEdit {
+  blockId: string;
+  propertyId: string;
+  initialValue: string;
+  format: DirectEditFormat;
+  rect: SerializableRect;
+}
+
 export interface DirectEditState {
-  activeEdit: {
-    blockId: string;
-    propertyId: string;
-    initialValue: string;
-    rect: DOMRect;
-  } | null;
-  registeredEditables: Map<string, DirectEditableProperty[]>;
-  immediateMode: boolean;
+  activeEdit: ActiveDirectEdit | null;
 }
 
 export class DirectEditManager {
@@ -19,6 +20,7 @@ export class DirectEditManager {
   private events: EventBus;
   private preview: PreviewManager;
   private engine: Engine;
+  private listenersAttached = false;
 
   constructor(events: EventBus, preview: PreviewManager, engine: Engine) {
     this.events = events;
@@ -27,210 +29,172 @@ export class DirectEditManager {
 
     this.state = reactive({
       activeEdit: null,
-      registeredEditables: new Map(),
-      immediateMode: false,
     });
 
     this.preview.onReady(() => {
-      // Listen for direct edit messages from preview
-      this.preview.onMessage('pagekit.direct-edit.start', (data) => {
-        this.handleEditStart(data);
-      });
+      if (!this.listenersAttached) {
+        this.preview.onMessage('pagekit.direct-edit.start', (data) => {
+          this.handleEditStart(data);
+        });
 
-      this.preview.onMessage('pagekit.direct-edit.change', (data) => {
-        this.handleEditChange(data);
-      });
+        this.preview.onMessage('pagekit.direct-edit.change', (data) => {
+          this.handleEditChange(data);
+        });
 
-      this.preview.onMessage('pagekit.direct-edit.end', (data) => {
-        this.handleEditEnd(data);
-      });
+        this.preview.onMessage('pagekit.direct-edit.end', (data) => {
+          this.handleEditEnd(data);
+        });
 
-      // Sync editables to preview when ready
-      this.syncEditablesToPreview();
-    });
-  }
-
-  /**
-   * Register an editable property for a block type.
-   * When a user double-clicks on the specified element in the preview,
-   * they can edit the property value directly.
-   */
-  registerEditable(config: DirectEditableProperty): void {
-    const existing = this.state.registeredEditables.get(config.blockType) || [];
-
-    // Check if already registered
-    const existingIndex = existing.findIndex((e) => e.propertyId === config.propertyId);
-    if (existingIndex >= 0) {
-      existing[existingIndex] = config;
-    } else {
-      existing.push(config);
-    }
-
-    this.state.registeredEditables.set(config.blockType, existing);
-    this.syncEditablesToPreview();
-
-    this.events.emit('direct-edit:register', { config });
-  }
-
-  /**
-   * Unregister an editable property
-   */
-  unregisterEditable(blockType: string, propertyId: string): void {
-    const existing = this.state.registeredEditables.get(blockType);
-    if (!existing) {
-      return;
-    }
-
-    const index = existing.findIndex((e) => e.propertyId === propertyId);
-    if (index >= 0) {
-      existing.splice(index, 1);
-
-      if (existing.length === 0) {
-        this.state.registeredEditables.delete(blockType);
+        this.listenersAttached = true;
       }
 
-      this.syncEditablesToPreview();
-      this.events.emit('direct-edit:unregister', { blockType, propertyId });
-    }
-  }
-
-  /**
-   * Register multiple editables at once
-   */
-  registerEditables(configs: DirectEditableProperty[]): void {
-    for (const config of configs) {
-      this.registerEditable(config);
-    }
-  }
-
-  /**
-   * Convenience method to register a text property as directly editable
-   */
-  registerTextProperty(blockType: string, propertyId: string, config: DirectEditConfig = {}): void {
-    this.registerEditable({
-      blockType,
-      propertyId,
-      config: {
-        multiline: false,
-        ...config,
-      },
+      this.syncSchemaMetadataToPreview();
     });
   }
 
-  /**
-   * Check if a property is registered as editable
-   */
-  isEditable(blockType: string, propertyId: string): boolean {
-    const editables = this.state.registeredEditables.get(blockType);
-    return editables?.some((e) => e.propertyId === propertyId) ?? false;
-  }
-
-  /**
-   * Get all registered editables for a block type
-   */
-  getEditablesForBlockType(blockType: string): DirectEditableProperty[] {
-    return this.state.registeredEditables.get(blockType) || [];
-  }
-
-  /**
-   * Cancel the current edit session
-   */
-  cancelEdit(): void {
-    if (this.state.activeEdit) {
-      this.preview.sendMessage('pagekit.editor.cancel-direct-edit');
-      this.state.activeEdit = null;
-      this.state.immediateMode = false;
-      this.events.emit('direct-edit:cancel', {});
-    }
-  }
-
-  /**
-   * Check if currently editing
-   */
   isEditing(): boolean {
     return this.state.activeEdit !== null;
   }
 
-  /**
-   * Get the current immediate mode state
-   */
-  isImmediateMode(): boolean {
-    return this.state.immediateMode;
-  }
-
-  /**
-   * Handle edit start message from preview
-   */
-  private handleEditStart(data: { blockId: string; propertyId: string; initialValue: string; rect: DOMRect }): void {
-    this.state.activeEdit = {
-      blockId: data.blockId,
-      propertyId: data.propertyId,
-      initialValue: data.initialValue,
-      rect: data.rect,
-    };
-
-    // Enable immediate mode for real-time updates
-    this.state.immediateMode = true;
-
-    this.events.emit('direct-edit:start', {
-      blockId: data.blockId,
-      propertyId: data.propertyId,
-      initialValue: data.initialValue,
-    });
-  }
-
-  /**
-   * Handle edit change message from preview
-   */
-  private handleEditChange(data: { blockId: string; propertyId: string; value: string }): void {
+  cancelEdit(): void {
     if (!this.state.activeEdit) {
       return;
     }
 
-    // Update the property in the engine immediately
+    this.preview.sendMessage('pagekit.editor.cancel-direct-edit');
+    this.events.emit('direct-edit:cancel', {});
+  }
+
+  execCommand(command: DirectEditCommand, url?: string): void {
+    if (!this.state.activeEdit || this.state.activeEdit.format !== 'html') {
+      return;
+    }
+
+    this.preview.sendMessage('pagekit.editor.direct-edit-command', { command, url });
+  }
+
+  /**
+   * Derives inline editable field metadata from block schemas.
+   * No separate registration API is needed: schema properties with type 'richtext'
+   * edit as sanitized HTML, and other [data-edit] elements edit as plaintext.
+   */
+  private buildFieldMetaMap(): DirectEditFieldMap {
+    const schemas = this.engine.getBlockSchemas();
+    const fields: DirectEditFieldMap = {};
+
+    for (const [blockType, schema] of Object.entries(schemas)) {
+      if (!schema?.properties?.length) {
+        continue;
+      }
+
+      const typeMap: DirectEditFieldMap[string] = {};
+      for (const prop of schema.properties) {
+        const format: DirectEditFormat = prop.type === 'richtext' ? 'html' : 'text';
+        typeMap[prop.id] = {
+          format,
+          multiline: Boolean(prop.multiline) || prop.type === 'textarea' || prop.type === 'richtext',
+          ...(prop.placeholder ? { placeholder: String(prop.placeholder) } : {}),
+        };
+      }
+
+      fields[blockType] = typeMap;
+    }
+
+    return fields;
+  }
+
+  private syncSchemaMetadataToPreview(): void {
+    const fields = this.buildFieldMetaMap();
+    this.preview.sendMessage('pagekit.editor.set-editable-fields', { fields });
+  }
+
+  private handleEditStart(data: {
+    blockId: string;
+    propertyId: string;
+    value: string;
+    format: DirectEditFormat;
+    rect: SerializableRect;
+  }): void {
+    this.state.activeEdit = {
+      blockId: data.blockId,
+      propertyId: data.propertyId,
+      initialValue: data.value,
+      format: data.format,
+      rect: {
+        top: data.rect.top,
+        left: data.rect.left,
+        right: data.rect.right,
+        bottom: data.rect.bottom,
+        width: data.rect.width,
+        height: data.rect.height,
+      },
+    };
+
+    this.events.emit('direct-edit:start', {
+      blockId: data.blockId,
+      propertyId: data.propertyId,
+      initialValue: data.value,
+      format: data.format,
+    });
+  }
+
+  private handleEditChange(data: {
+    blockId: string;
+    propertyId: string;
+    value: string;
+    format: DirectEditFormat;
+  }): void {
+    if (!this.state.activeEdit) {
+      return;
+    }
+
+    const block = this.engine.getBlockById(data.blockId);
+    if (block?.locked) {
+      return;
+    }
+
     this.engine.setBlockProperty(data.blockId, data.propertyId, data.value);
 
     this.events.emit('direct-edit:change', {
       blockId: data.blockId,
       propertyId: data.propertyId,
       value: data.value,
+      format: data.format,
     });
   }
 
-  /**
-   * Handle edit end message from preview
-   */
-  private handleEditEnd(data: { blockId: string; propertyId: string; value: string; cancelled: boolean }): void {
+  private handleEditEnd(data: {
+    blockId: string;
+    propertyId: string;
+    value: string;
+    format: DirectEditFormat;
+    cancelled: boolean;
+  }): void {
     if (!this.state.activeEdit) {
       return;
     }
 
-    // If cancelled, restore the original value
-    if (data.cancelled) {
-      this.engine.setBlockProperty(data.blockId, data.propertyId, this.state.activeEdit.initialValue);
+    const { initialValue } = this.state.activeEdit;
+    const block = this.engine.getBlockById(data.blockId);
+
+    if (!block?.locked) {
+      this.engine.batch(() => {
+        if (data.cancelled) {
+          this.engine.setBlockProperty(data.blockId, data.propertyId, initialValue);
+        } else if (block?.properties?.[data.propertyId] !== data.value) {
+          this.engine.setBlockProperty(data.blockId, data.propertyId, data.value);
+        }
+      });
     }
 
     this.state.activeEdit = null;
-    this.state.immediateMode = false;
 
     this.events.emit('direct-edit:end', {
       blockId: data.blockId,
       propertyId: data.propertyId,
       value: data.value,
+      format: data.format,
       cancelled: data.cancelled,
     });
-  }
-
-  /**
-   * Sync registered editables to the preview iframe
-   */
-  private syncEditablesToPreview(): void {
-    const editables: DirectEditableProperty[] = [];
-
-    this.state.registeredEditables.forEach((props) => {
-      editables.push(...props);
-    });
-
-    this.preview.sendMessage('pagekit.editor.enable-direct-edit', { editables });
   }
 }

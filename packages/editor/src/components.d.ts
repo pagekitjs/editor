@@ -11,6 +11,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    AccessibilityPanel: typeof import('./components/AccessibilityPanel.vue')['default']
     AddBlockBtn: typeof import('./components/AddBlockBtn.vue')['default']
     BlockContextMenu: typeof import('./components/BlockContextMenu.vue')['default']
     BlockItem: typeof import('./components/BlockItem.vue')['default']
@@ -64,6 +65,7 @@ declare module 'vue' {
     IconEyeSlash: typeof import('~icons/heroicons/eye-slash')['default']
     IconEyeSlash16Solid: typeof import('~icons/heroicons/eye-slash16-solid')['default']
     IconLockClosed: typeof import('~icons/heroicons/lock-closed')['default']
+    IconLockOpen: typeof import('~icons/heroicons/lock-open')['default']
     IconMagnifyingGlass: typeof import('~icons/heroicons/magnifying-glass')['default']
     IconPlus: typeof import('~icons/heroicons/plus')['default']
     IconPlusCircle: typeof import('~icons/heroicons/plus-circle')['default']

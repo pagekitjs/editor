@@ -5,6 +5,11 @@ import { Inspector } from './inspector';
 import { KeyboardForwarder } from './keyboard-forwarder';
 import { ContextMenuHandler } from './context-menu-handler';
 import { DirectEditHandler } from './direct-edit-handler';
+import { scanAccessibility } from './a11y-scanner';
+
+export interface PreviewClientOptions {
+  thinScrollbars?: boolean;
+}
 
 export interface PreviewClientEvents extends WindowMessages {
   [event: string]: any;
@@ -32,7 +37,7 @@ export class PreviewClient extends EventBus<PreviewClientEvents> {
   public contextMenu: ContextMenuHandler;
   public directEdit: DirectEditHandler;
 
-  constructor() {
+  constructor(options: PreviewClientOptions = {}) {
     super();
 
     this.messenger = createParentMessenger(window.origin);
@@ -43,6 +48,15 @@ export class PreviewClient extends EventBus<PreviewClientEvents> {
 
     this.contextMenu.enable();
     this.directEdit.enable();
+
+    if (options.thinScrollbars !== false) {
+      this.injectThinScrollbarStyles();
+    }
+
+    this.messenger.listen('pagekit.preview.a11y-scan', () => {
+      const issues = scanAccessibility(document);
+      this.messenger.send('pagekit.preview.a11y-report', { issues });
+    });
 
     this.messenger.listen('pagekit.inspector.enable', () => {
       this.contextMenu.enable();
@@ -88,6 +102,41 @@ export class PreviewClient extends EventBus<PreviewClientEvents> {
     for (const blockId of updates.changes.removed) {
       this.blocks.delete(blockId);
     }
+  }
+
+  private injectThinScrollbarStyles(): void {
+    if (document.getElementById('pagekit-thin-scrollbar')) {
+      return;
+    }
+
+    const style = document.createElement('style');
+    style.id = 'pagekit-thin-scrollbar';
+    style.textContent = `
+      html, body, * {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(0, 0, 0, 0.25) transparent;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.25);
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(0, 0, 0, 0.4);
+      }
+      [data-edit][contenteditable]:empty::before {
+        content: attr(data-placeholder);
+        opacity: 0.45;
+        pointer-events: none;
+      }
+    `;
+    (document.head || document.documentElement).appendChild(style);
   }
 
   private sendPageData() {
