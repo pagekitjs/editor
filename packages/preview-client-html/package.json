@@ -34,7 +34,8 @@
   ],
   "scripts": {
     "build": "tsc && vite build && vite build --mode cdn",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@pagekitjs/preview-client": "workspace:*",
