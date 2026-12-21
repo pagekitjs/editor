@@ -1,8 +1,8 @@
 <div align="center">
 
-# Compose Editor
+# Pagekit Editor
 
-**A modern, extensible block-based page editor for the web**
+**A modern, extensible, framework-agnostic block-based page editor for the web**
 
 [![NPM Version](https://img.shields.io/npm/v/@pagekitjs/editor)](https://www.npmjs.com/package/@pagekitjs/editor)
 [![License](https://img.shields.io/github/license/pagekit/editor)](https://github.com/pagekit/editor/blob/main/LICENSE)
@@ -11,193 +11,124 @@
 
 ## ✨ Features
 
-- 🧱 **Block-based editing** - Compose pages from reusable, configurable blocks
-- ⚡ **Real-time preview** - See changes instantly with live preview iframe
-- 🔌 **Plugin system** - Extend with custom blocks and UI components
-- 📦 **Framework agnostic** - JSON output works with any frontend framework
+- **Block-based visual editing** — Compose pages from nested, schema-driven blocks with drag-and-drop layers, presets, and regions.
+- **Sleek, themeable UI** — Clean light default theme with an opt-in dark mode (`data-editor-ui-theme="dark"`) and full CSS variable overrides (`--editor-ui-*` / `Editor-UI-*`).
+- **Real-time live preview** — Isolated iframe preview with hover/selection overlays, inline direct text editing, and right-click context menus.
+- **Keyboard shortcuts & Save API** — Built-in `Save`, `Undo`, `Redo`, `Toggle Inspector`, `Toggle Sidebar`, and `Escape` shortcuts that work seamlessly even when focus is inside the preview iframe.
+- **Responsive & conditional properties** — Breakpoint-aware values (`desktop`, `tablet`, `mobile`, custom widths) and declarative `visibleIf` rules.
+- **Plugin & framework agnostic** — Extend with custom property fields, header actions, panels, modals, context menu providers, and any frontend or SSR backend (React/Next.js, Vue/Nuxt, Laravel/Blade, Astro, Node).
+
+---
 
 ## 🚀 Quick Start
 
 ### Installation
 
 ```bash
-npm install @pagekitjs/editor
+bun add @pagekitjs/editor @pagekitjs/plugin-common-properties @pagekitjs/plugin-static-blocks-renderer
+# or
+npm install @pagekitjs/editor @pagekitjs/plugin-common-properties @pagekitjs/plugin-static-blocks-renderer
 ```
 
 ### Basic Usage
 
 ```typescript
-import { createComposeEditor } from '@pagekitjs/editor';
-
-const editor = createComposeEditor({
-  el: '#app',
-  blockSchemas: [
-    {
-      type: 'text',
-      properties: [
-        { id: 'content', type: 'text', label: 'Content', default: 'Enter text...' },
-        {
-          id: 'fontSize',
-          type: 'radio',
-          label: 'Font Size',
-          default: 'md',
-          options: [
-            { value: 'sm', label: 'Small' },
-            { value: 'md', label: 'Medium' },
-            { value: 'lg', label: 'Large' },
-            { value: 'xl', label: 'Extra Large' },
-          ],
-        },
-        { id: 'color', type: 'color', label: 'Color', default: '#000000' },
-      ],
-      accepts: [],
-      meta: {
-        name: 'Text',
-        icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4v3h5.5v12h3V7H19V4z"/></svg>',
-        category: 'Content',
-        description: 'Display text content with customizable styling',
-      },
-    },
-    {
-      type: 'button',
-      properties: [
-        { id: 'text', type: 'text', label: 'Button Text', default: 'Click me' },
-        { id: 'url', type: 'text', label: 'URL', default: '#' },
-        {
-          id: 'style',
-          type: 'select',
-          label: 'Style',
-          default: 'primary',
-          variant: 'segment',
-          options: [
-            { value: 'primary', label: 'Primary' },
-            { value: 'secondary', label: 'Secondary' },
-            { value: 'outline', label: 'Outline' },
-          ],
-        },
-        {
-          id: 'size',
-          type: 'select',
-          label: 'Size',
-          default: 'medium',
-          options: [
-            { value: 'small', label: 'Small' },
-            { value: 'medium', label: 'Medium' },
-            { value: 'large', label: 'Large' },
-          ],
-        },
-      ],
-      accepts: [],
-      meta: {
-        name: 'Button',
-        icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5a3 3 0 00-3 3v8a3 3 0 003 3h8a3 3 0 003-3V8a3 3 0 00-3-3H8zM6 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H8a2 2 0 01-2-2V8z"/><path d="M8 11a1 1 0 011-1h6a1 1 0 110 2H9a1 1 0 01-1-1z"/></svg>',
-        category: 'Interactive',
-        description: 'Clickable button with customizable text and styling',
-      },
-    },
-  ],
-});
-```
-
-### With Plugins
-
-```typescript
-import { createComposeEditor } from '@pagekitjs/editor';
+import { createPagekitEditor } from '@pagekitjs/editor';
 import CommonPropertiesPlugin from '@pagekitjs/plugin-common-properties';
 import StaticBlocksRenderer from '@pagekitjs/plugin-static-blocks-renderer';
 
-const editor = createComposeEditor({
+const editor = createPagekitEditor({
   el: '#app',
+  onSave: async ({ page }) => {
+    await fetch('/api/pages/home', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(page),
+    });
+  },
   blockSchemas: [
-    /** your block schemas */
+    {
+      type: 'heading',
+      properties: [
+        { id: 'text', type: 'text', label: 'Heading', default: 'Welcome to Pagekit' },
+        {
+          id: 'level',
+          type: 'select',
+          variant: 'segment',
+          label: 'Level',
+          default: 'h1',
+          options: [
+            { value: 'h1', label: 'H1' },
+            { value: 'h2', label: 'H2' },
+            { value: 'h3', label: 'H3' },
+          ],
+        },
+        { id: 'color', type: 'color', label: 'Color', default: '#111827' },
+      ],
+      accepts: [],
+      meta: { name: 'Heading', category: 'Content' },
+    },
   ],
+  initialPage: {
+    blocks: {
+      'hero-title': {
+        id: 'hero-title',
+        type: 'heading',
+        properties: { text: 'Welcome to Pagekit', level: 'h1', color: '#111827' },
+        children: [],
+      },
+    },
+    regions: [{ id: 'main', name: 'Template', blocks: ['hero-title'] }],
+  },
   plugins: [
     CommonPropertiesPlugin,
     StaticBlocksRenderer({
       blockRenderers: {
-        text: ({ props, editorAttributes }) => {
-          return `<div class="block" ${editorAttributes} style="color: ${props.color}">
-            ${props.content || ''}
-          </div>`;
-        },
-        button: ({ props, editorAttributes }) => {
-          return `<button class="block ${props.style}" ${editorAttributes}>
-            ${props.text || 'Button'}
-          </button>`;
-        },
+        heading: ({ props, editorAttributes }) =>
+          `<${props.level || 'h1'} ${editorAttributes} style="color:${props.color}">${props.text}</${props.level || 'h1'}>`,
       },
-      scripts: ['https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4'],
     }),
   ],
-  initialPage: {
-    blocks: {
-      'welcome-text': {
-        id: 'welcome-text',
-        type: 'text',
-        properties: {
-          content: 'Welcome to Pagekit!',
-          fontSize: 'lg',
-          color: '#1f2937',
-        },
-        children: [],
-      },
-    },
-    regions: [
-      {
-        name: 'main',
-        blocks: ['welcome-text'],
-      },
-    ],
-  },
 });
 ```
 
+---
+
 ## 📚 Documentation
 
-- [Advanced Usage Guide](docs/ADVANCED_USAGE.md) — Schema rules (`accepts`/`rejects`/`private`), atomic/bulk operations (`batch`, `replacePage`, `replaceRegion`, `patchBlocks`), plugin extension points, and preview rendering.
-- [Laravel & SSR Integration Guide](docs/LARAVEL_INTEGRATION.md) — End-to-end integration with Laravel, Blade, Livewire, Alpine.js, debounced HTML effects, and live property updates.
-- [Real-Time Preview Editing](docs/REAL_TIME_EDITING.md) — Direct inline editing and context menus.
-
-## 🔌 Official Plugins
-
-- **@pagekitjs/plugin-common-properties** - Visual inspector property fields (`text`, mini rich-text `textarea`, `number`, `range`, `boolean`, `select`, `radio`, `color`, `spacing`, `flex`, `align`, `layout`)
-- **@pagekitjs/plugin-static-blocks-renderer** - static html blocks renderer
-
-## 📁 Directory Structure
-
-```
-pagekit-editor/
-├── packages/                      # Core packages
-│   ├── core/                     # Framework-agnostic editor engine
-│   ├── editor/                   # Vue.js-based editor UI
-│   ├── types/                    # Shared TypeScript definitions
-│   ├── event-bus/                # Generic event bus utility
-│   ├── messenger/                # Window.postMessage wrapper
-│   ├── preview-client/           # Browser client for preview iframe
-│   └── preview-client-html/      # HTML preview client for static rendering
-├── plugins/                      # Official plugins
-│   ├── common-properties/        # Common property field types
-│   └── static-blocks-renderer/   # Static HTML block rendering
-```
-
-## 🤝 Contributing
-
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/amazing-feature`
-3. Commit changes: `git commit -m 'Add amazing feature'`
-4. Push to branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
-
-## 📄 License
-
-MIT © [Craftile Team](https://github.com/pagekit)
+| Guide | Description |
+| ----- | ----------- |
+| [Getting Started](docs/GETTING_STARTED.md) | Installation, first editor setup, keyboard shortcuts, and running the playground |
+| [Properties & Fields](docs/PROPERTIES.md) | Built-in property field types, grouping, `visibleIf` rules, responsive fields, and custom fields |
+| [Core API & Theming](docs/CORE_API.md) | `PagekitEditor`, `Engine`, `UIManager`, `@pagekitjs/editor/ui` primitives, and `--editor-ui-*` theming |
+| [Framework & Backend Integration](docs/INTEGRATION.md) | Integrating Pagekit with React/Next.js, Vue/Nuxt, Node/Express, or custom SSR backends |
+| [Laravel & SSR Integration](docs/LARAVEL_INTEGRATION.md) | End-to-end Laravel + Blade + Livewire/Alpine SSR integration guide |
+| [Real-Time Preview Editing](docs/REAL_TIME_EDITING.md) | Inline direct text editing and preview right-click context menus |
+| [Advanced Usage](docs/ADVANCED_USAGE.md) | Schema rules (`accepts`/`rejects`/`private`), atomic `batch`/`patchBlocks`, and HTML morphing |
+| [Debugging & Troubleshooting](docs/DEBUGGING.md) | Common issues with iframes, shortcuts, context menus, styling scope, and monorepo builds |
 
 ---
 
-<div align="center">
+## 📦 Packages
 
-Made with ❤️ by the Craftile community
+| Package | Description |
+| ------- | ----------- |
+| [`@pagekitjs/editor`](packages/editor) | Vue 3 editor UI, managers, composables, and shared UI primitives (`@pagekitjs/editor/ui`) |
+| [`@pagekitjs/core`](packages/core) | Framework-agnostic block editor state engine and undo/redo history |
+| [`@pagekitjs/types`](packages/types) | Shared TypeScript interfaces and iframe message protocol |
+| [`@pagekitjs/preview-client`](packages/preview-client) | Iframe preview client (inspector, context menu, direct edit, shortcut forwarding) |
+| [`@pagekitjs/preview-client-html`](packages/preview-client-html) | HTML morphing preview renderer (`RawHtmlRenderer` and CDN build) |
+| [`@pagekitjs/messenger`](packages/messenger) | Typed `window.postMessage` wrapper |
+| [`@pagekitjs/event-bus`](packages/event-bus) | Typed event bus |
+| [`@pagekitjs/plugin-common-properties`](plugins/common-properties) | 12 built-in property field components |
+| [`@pagekitjs/plugin-static-blocks-renderer`](plugins/static-blocks-renderer) | Client-side static HTML renderer plugin |
 
-</div>
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for Bun workspace setup, build commands, commit conventions, and UI guidelines.
+
+## 📄 License
+
+MIT

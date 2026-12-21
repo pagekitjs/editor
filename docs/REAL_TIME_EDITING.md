@@ -586,3 +586,11 @@ interface ContextMenuProvider {
 1. Confirm direct editing is active: `editor.directEdit.isEditing()`
 2. Check that `isImmediateMode()` returns true during editing
 3. Verify the engine watcher is configured with `isImmediateMode` callback
+
+---
+
+## See Also
+
+- [Getting Started](./GETTING_STARTED.md)
+- [Core API & Theming](./CORE_API.md)
+- [Debugging & Troubleshooting](./DEBUGGING.md)
