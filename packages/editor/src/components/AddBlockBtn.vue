@@ -18,10 +18,11 @@ function onClick() {
 <template>
   <div ref="el" class="relative flex items-center w-full h-1.5 transition-colors group rounded">
     <div
-      class="h-[2px] w-0 bg-accent/70 group-hover:w-full transition-[width] duration-100 absolute left-1/2 transform -translate-x-1/2"
-    ></div>
+      class="h-0.5 w-0 bg-ui-interactive/80 group-hover:w-full transition-[width] duration-100 absolute left-1/2 -translate-x-1/2"
+    />
     <button
-      class="bg-accent text-accent-foreground h-4 w-4 hidden group-hover:flex items-center justify-center absolute left-1/2 transform -translate-x-1/2 rounded-full cursor-pointer hover:ring-2 hover:ring-accent/40"
+      type="button"
+      class="bg-ui-interactive text-ui-selected-text h-4 w-4 hidden group-hover:flex items-center justify-center absolute left-1/2 -translate-x-1/2 rounded-full cursor-pointer shadow-sm"
       @click="onClick"
     >
       <icon-plus class="w-3 h-3" />

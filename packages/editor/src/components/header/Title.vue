@@ -1,3 +1,3 @@
 <template>
-  <h1 class="text-xl">Pagekit</h1>
+  <h1 class="Editor-UI-header__title">Pagekit</h1>
 </template>

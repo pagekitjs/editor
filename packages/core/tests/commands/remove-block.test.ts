@@ -43,7 +43,7 @@ describe('RemoveBlockCommand', () => {
     it('should remove top-level block from region', () => {
       page.regions[0] = {
         id: 'main',
-        name: 'Main Content',
+        name: 'Template',
         blocks: ['block-1', 'block-2'],
       };
 

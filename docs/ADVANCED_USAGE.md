@@ -430,5 +430,10 @@ const heroSchema: BlockSchema = {
 
 ## See Also
 
+- [Getting Started](./GETTING_STARTED.md) — Installation, basic setup, and default keyboard shortcuts.
+- [Properties & Fields](./PROPERTIES.md) — Built-in field types, grouping, `visibleIf`, and custom fields.
+- [Core API & Theming](./CORE_API.md) — `PagekitEditor`, `UIManager`, shared UI primitives, and `--editor-ui-*` CSS variables.
+- [Framework & Backend Integration](./INTEGRATION.md) — Integrating Pagekit with React, Vue, Node, or custom SSR backends.
 - [Laravel & SSR Integration Guide](./LARAVEL_INTEGRATION.md) — End-to-end guide for integrating Pagekit with Laravel, Blade, Livewire, and Alpine.js.
 - [Real-Time Preview Editing](./REAL_TIME_EDITING.md) — Direct inline editing and context menus.
+- [Debugging & Troubleshooting](./DEBUGGING.md) — Common issues and DevTools inspection snippets.

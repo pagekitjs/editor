@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { Popover } from '@ark-ui/vue/popover';
-import { usePopover } from '@ark-ui/vue/popover';
+import { Popover, usePopover } from '@ark-ui/vue/popover';
 import { Field } from '@ark-ui/vue/field';
 import { Tabs } from '@ark-ui/vue/tabs';
 
-import type { InsertBlockContext } from '../composables/blocks-popover';
+import type { InsertBlockContext, BlockSchemaOption } from '../composables/blocks-popover';
 import type { BlockSchema } from '@pagekitjs/types';
 
 const { t } = useI18n();
@@ -18,13 +17,12 @@ const anchorEl = ref<HTMLElement | null>(null);
 const insertionContext = ref<InsertBlockContext | null>(null);
 const searchQuery = ref('');
 
-// TODO: Implement saved blocks functionality
 const savedBlocks = ref<BlockSchema[]>([]);
 const hasSavedBlocks = computed(() => savedBlocks.value.length > 0);
 
 const popover = usePopover({
   id: 'blocks-popover',
-  portalled: true,
+  portalled: false,
   closeOnInteractOutside: true,
   positioning: {
     placement: 'left-start',
@@ -107,7 +105,6 @@ const handleBlockSelect = (option: BlockSchemaOption) => {
     });
   }
 
-  // Auto-expand blocks that can have children
   const schema = engine.getBlocksManager().get(option.blockType);
 
   if (schema?.accepts && schema.accepts.length > 0) {
@@ -117,9 +114,7 @@ const handleBlockSelect = (option: BlockSchemaOption) => {
   close();
 };
 
-// Event handlers
 const handleOpen = ({ anchor, context }: { anchor: HTMLElement; context?: InsertBlockContext }) => {
-  // If using panel mode, switch to blocks panel instead of opening popover
   if (blocksDisplayMode.value === 'panel') {
     setActiveSidebarPanel('blocks');
     setSidebarCollapsed(false);
@@ -151,30 +146,27 @@ onUnmounted(() => {
 
 <template>
   <Popover.RootProvider :value="popover">
-    <Popover.Positioner class="!z-[1500]">
-      <Popover.Content class="bg-panel shadow rounded-md w-[640px] h-[520px] border border-neutral-700 flex flex-col">
-        <Field.Root class="flex-none p-2">
+    <Popover.Positioner>
+      <Popover.Content class="Editor-UI-popover w-160 h-130 flex flex-col overflow-hidden">
+        <Field.Root class="flex-none p-2.5 border-b border-ui-border">
           <Field.Input
             v-model="searchQuery"
-            class="rounded-lg border border-neutral-700 text-gray-100 w-full text-sm h-8 px-3 focus-visible:ring-2 focus-visible:border-transparent focus-visible:ring-accent focus-visible:outline-none"
+            class="Editor-UI-input"
             :placeholder="t('blocksPopover.searchPlaceholder')"
           />
         </Field.Root>
 
         <Tabs.Root v-if="hasSavedBlocks" class="flex-1 flex flex-col overflow-hidden" :defaultValue="'blocks'">
-          <Tabs.List class="flex flex-none bg-neutral-800 p-[2px] rounded mx-2">
-            <Tabs.Trigger
-              value="blocks"
-              class="flex-1 py-1.5 rounded data-selected:bg-neutral-800 data-selected:shadow"
-            >
+          <Tabs.List class="Editor-UI-tabs__list">
+            <Tabs.Trigger value="blocks" class="Editor-UI-tabs__trigger">
               {{ t('blocksPopover.tabBlocks') }}
             </Tabs.Trigger>
-            <Tabs.Trigger value="saved" class="flex-1 py-1.5 rounded data-selected:bg-neutral-800 data-selected:shadow">
+            <Tabs.Trigger value="saved" class="Editor-UI-tabs__trigger">
               {{ t('blocksPopover.tabSaved') }}
             </Tabs.Trigger>
           </Tabs.List>
 
-          <Tabs.Content value="blocks" class="flex-1 overflow-hidden mt-2">
+          <Tabs.Content value="blocks" class="flex-1 overflow-hidden">
             <BlocksList
               :blocks-by-category="filteredBlocksByCategory"
               :search-query="searchQuery"
@@ -183,7 +175,6 @@ onUnmounted(() => {
           </Tabs.Content>
         </Tabs.Root>
 
-        <!-- Show blocks directly when no saved blocks -->
         <div v-else class="flex-1 overflow-hidden">
           <BlocksList
             :blocks-by-category="filteredBlocksByCategory"

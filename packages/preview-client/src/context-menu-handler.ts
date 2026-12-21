@@ -3,10 +3,12 @@ import type { WindowMessages } from '@pagekitjs/types';
 
 export class ContextMenuHandler {
   private messenger: WindowMessenger<WindowMessages>;
+  private getBlockType?: (blockId: string) => string | undefined;
   private enabled = false;
 
-  constructor(messenger: WindowMessenger<WindowMessages>) {
+  constructor(messenger: WindowMessenger<WindowMessages>, getBlockType?: (blockId: string) => string | undefined) {
     this.messenger = messenger;
+    this.getBlockType = getBlockType;
 
     // Listen for editor messages
     this.messenger.listen('pagekit.context-menu.close', () => {
@@ -54,7 +56,7 @@ export class ContextMenuHandler {
     }
 
     const blockId = blockElement.dataset.block;
-    const blockType = blockElement.dataset.blockType;
+    const blockType = blockElement.dataset.blockType || (blockId ? this.getBlockType?.(blockId) : undefined);
 
     if (!blockId) {
       return;

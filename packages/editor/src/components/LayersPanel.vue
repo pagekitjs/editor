@@ -13,19 +13,17 @@ const { isExtraExtraLarge } = useBreakpoints();
 const { hasSelection } = useSelectedBlock();
 const { sidebarCollapsed, alignPropertiesPanel } = useUI();
 
-// Expand ancestors and scroll to block when selected
 eventBus.on('ui:block:select', (data: { blockId: string }) => {
   expandAncestors(data.blockId);
 
   nextTick(() => {
     const blockElement = document.querySelector(`[data-block-id="${data.blockId}"]`);
     if (blockElement) {
-      blockElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      blockElement.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
     }
   });
 });
 
-// TODO: check the issue where region item is incorrectly inferred as true | Region
 const regionList = computed(() => (Array.isArray(regions.value) ? regions.value : []));
 
 function onRegionBlockDragEnd(event: SortableEvent, regionId: string) {
@@ -41,7 +39,6 @@ function onRegionBlockDragEnd(event: SortableEvent, regionId: string) {
   }
 
   const movedBlockId = region.blocks[oldIndex as number];
-
   if (!movedBlockId) {
     return;
   }
@@ -71,28 +68,28 @@ function addBlockToRegion(event: Event, regionId: string) {
 </script>
 
 <template>
-  <div class="h-full flex flex-col overflow-y-hidden relative">
-    <div class="flex-none h-9 flex items-center text-gray-200 border-b border-neutral-800 px-4">
-      <h2>{{ t('layers.header') }}</h2>
+  <div class="h-full flex flex-col overflow-hidden relative">
+    <div class="Editor-UI-panel__header">
+      <h2 class="Editor-UI-panel__title">{{ t('layers.header') }}</h2>
     </div>
-    <div class="flex-1 overflow-y-auto">
-      <div
-        v-for="region in regionList"
-        :key="getRegionId(region)"
-        class="not-last:border-b border-neutral-800 px-4 mt-1"
-      >
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm capitalize">{{ region.name }}</h3>
-          <button
+
+    <div class="Editor-UI-panel__body">
+      <div v-for="region in regionList" :key="getRegionId(region)" class="Editor-UI-tree-section">
+        <div class="flex items-center justify-between mb-1">
+          <h3 class="Editor-UI-tree-section__title capitalize">{{ region.name }}</h3>
+          <UiButton
             v-if="region.blocks.length > 0"
-            class="p-1 rounded text-gray-100 hover:text-gray-600 transition-colors"
-            :title="t('layers.collapseAll')"
+            variant="plain"
+            size="sm"
+            square
+            :tooltip="t('layers.collapseAll')"
             @click="collapseRegion(getRegionId(region))"
           >
-            <CollapseAllIcon class="w-4 h-4" />
-          </button>
+            <CollapseAllIcon class="w-3.5 h-3.5" />
+          </UiButton>
         </div>
-        <div class="my-2">
+
+        <div class="space-y-0.5">
           <VueDraggable
             :model-value="region.blocks"
             :animation="200"
@@ -106,16 +103,15 @@ function addBlockToRegion(event: Event, regionId: string) {
             <BlockItem v-for="blockId in region.blocks" :key="blockId" :block-id="blockId" :level="0" />
           </VueDraggable>
 
-          <!-- Show add block button when region is empty -->
-          <div v-if="region.blocks.length === 0" class="flex items-center justify-center py-2">
-            <button
-              @click="addBlockToRegion($event, getRegionId(region))"
-              class="flex w-full items-center gap-2 px-2 py-1 text-sm text-accent/90 hover:text-accent hover:bg-accent-foreground rounded-lg transition-colors cursor-pointer"
-            >
-              <icon-plus class="w-4 h-4" />
-              {{ t('layers.addBlockToRegion') }}
-            </button>
-          </div>
+          <button
+            v-if="region.blocks.length === 0"
+            type="button"
+            class="Editor-UI-add-link"
+            @click="addBlockToRegion($event, getRegionId(region))"
+          >
+            <icon-plus-circle class="w-4 h-4" />
+            <span>{{ t('layers.addBlockToRegion') }}</span>
+          </button>
         </div>
       </div>
     </div>

@@ -50,17 +50,17 @@ function setVertical(vertical: NonNullable<BoxAlignValue['vertical']>) {
 <template>
   <!-- Box / Layout 6-icon alignment bar (Left, Center H, Right, Top, Center V, Bottom) -->
   <div v-if="variant === 'box'" class="flex flex-col gap-1.5">
-    <label v-if="field.label" class="block text-[12px] font-medium text-neutral-300 tracking-[0.01em]">
+    <label v-if="field.label" class="block text-[12px] font-medium text-ui-text-secondary tracking-[0.01em]">
       {{ field.label }}
     </label>
 
-    <div class="grid grid-cols-6 p-0.5 rounded-md bg-[#262626] border border-white/8 gap-0.5">
+    <div class="grid grid-cols-6 p-0.5 rounded-md bg-ui-surface border border-ui-border gap-0.5">
       <!-- Align Left -->
       <button
         type="button"
         title="Align Left"
         :data-state="boxAlign.horizontal === 'left' ? 'checked' : 'unchecked'"
-        class="h-7 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/6 transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
+        class="h-7 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
         @click="setHorizontal('left')"
       >
         <svg class="size-4" viewBox="0 0 18 18" fill="currentColor">
@@ -75,7 +75,7 @@ function setVertical(vertical: NonNullable<BoxAlignValue['vertical']>) {
         type="button"
         title="Align Center Horizontally"
         :data-state="boxAlign.horizontal === 'center' ? 'checked' : 'unchecked'"
-        class="h-7 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/6 transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
+        class="h-7 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
         @click="setHorizontal('center')"
       >
         <svg class="size-4" viewBox="0 0 18 18" fill="currentColor">
@@ -90,7 +90,7 @@ function setVertical(vertical: NonNullable<BoxAlignValue['vertical']>) {
         type="button"
         title="Align Right"
         :data-state="boxAlign.horizontal === 'right' ? 'checked' : 'unchecked'"
-        class="h-7 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/6 transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
+        class="h-7 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
         @click="setHorizontal('right')"
       >
         <svg class="size-4" viewBox="0 0 18 18" fill="currentColor">
@@ -105,7 +105,7 @@ function setVertical(vertical: NonNullable<BoxAlignValue['vertical']>) {
         type="button"
         title="Align Bottom"
         :data-state="boxAlign.vertical === 'bottom' ? 'checked' : 'unchecked'"
-        class="h-7 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/6 transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
+        class="h-7 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
         @click="setVertical('bottom')"
       >
         <svg class="size-4" viewBox="0 0 18 18" fill="currentColor">
@@ -120,7 +120,7 @@ function setVertical(vertical: NonNullable<BoxAlignValue['vertical']>) {
         type="button"
         title="Align Center Vertically"
         :data-state="boxAlign.vertical === 'center' ? 'checked' : 'unchecked'"
-        class="h-7 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/6 transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
+        class="h-7 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
         @click="setVertical('center')"
       >
         <svg class="size-4" viewBox="0 0 18 18" fill="currentColor">
@@ -135,7 +135,7 @@ function setVertical(vertical: NonNullable<BoxAlignValue['vertical']>) {
         type="button"
         title="Align Top"
         :data-state="boxAlign.vertical === 'top' ? 'checked' : 'unchecked'"
-        class="h-7 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/6 transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
+        class="h-7 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
         @click="setVertical('top')"
       >
         <svg class="size-4" viewBox="0 0 18 18" fill="currentColor">
@@ -149,16 +149,16 @@ function setVertical(vertical: NonNullable<BoxAlignValue['vertical']>) {
 
   <!-- Text Alignment 4-icon bar (Left, Center, Right, Justify) -->
   <div v-else class="flex flex-col gap-1.5">
-    <label v-if="field.label" class="block text-[12px] font-medium text-neutral-300 tracking-[0.01em]">
+    <label v-if="field.label" class="block text-[12px] font-medium text-ui-text-secondary tracking-[0.01em]">
       {{ field.label }}
     </label>
 
-    <div class="grid grid-cols-4 p-0.5 rounded-md bg-[#262626] border border-white/8 gap-0.5">
+    <div class="grid grid-cols-4 p-0.5 rounded-md bg-ui-surface border border-ui-border gap-0.5">
       <button
         type="button"
         title="Align Left"
         :data-state="textAlign === 'left' ? 'checked' : 'unchecked'"
-        class="h-7 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/6 transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
+        class="h-7 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
         @click="model = 'left'"
       >
         <svg
@@ -177,7 +177,7 @@ function setVertical(vertical: NonNullable<BoxAlignValue['vertical']>) {
         type="button"
         title="Align Center"
         :data-state="textAlign === 'center' ? 'checked' : 'unchecked'"
-        class="h-7 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/6 transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
+        class="h-7 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
         @click="model = 'center'"
       >
         <svg
@@ -196,7 +196,7 @@ function setVertical(vertical: NonNullable<BoxAlignValue['vertical']>) {
         type="button"
         title="Align Right"
         :data-state="textAlign === 'right' ? 'checked' : 'unchecked'"
-        class="h-7 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/6 transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
+        class="h-7 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
         @click="model = 'right'"
       >
         <svg
@@ -215,7 +215,7 @@ function setVertical(vertical: NonNullable<BoxAlignValue['vertical']>) {
         type="button"
         title="Justify"
         :data-state="textAlign === 'justify' ? 'checked' : 'unchecked'"
-        class="h-7 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/6 transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
+        class="h-7 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.4)]"
         @click="model = 'justify'"
       >
         <svg

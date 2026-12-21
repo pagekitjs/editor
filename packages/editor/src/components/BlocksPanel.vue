@@ -16,7 +16,6 @@ const searchQuery = ref('');
 const insertionContext = ref<InsertBlockContext>({ regionId: 'main' });
 const hoveredOption = ref<BlockSchemaOption | null>(null);
 
-// Get all block schemas (not filtered by context since this is a general panel)
 const allBlockSchemas = computed(() => {
   const schemas = getAllowedBlockSchemas(insertionContext.value);
   return expandPresetsToBlockOptions(schemas);
@@ -95,7 +94,6 @@ const handleBlockSelect = (option: BlockSchemaOption) => {
     });
   }
 
-  // Auto-expand blocks that can have children
   const schema = engine.getBlocksManager().get(option.blockType);
 
   if (schema?.accepts && schema.accepts.length > 0) {
@@ -103,7 +101,6 @@ const handleBlockSelect = (option: BlockSchemaOption) => {
   }
 };
 
-// Listen for blocks-popover events when in panel mode
 const handlePopoverOpen = ({ context }: { anchor: HTMLElement; context?: InsertBlockContext }) => {
   if (blocksDisplayMode.value === 'panel' && context) {
     insertionContext.value = context;
@@ -120,21 +117,20 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="h-full flex flex-col overflow-y-hidden relative">
-    <div class="flex-none h-9 flex items-center text-gray-200 border-b border-neutral-800 px-4">
-      <h2>{{ t('blocksPanel.header') }}</h2>
+  <div class="h-full flex flex-col overflow-hidden relative">
+    <div class="Editor-UI-panel__header">
+      <h2 class="Editor-UI-panel__title">{{ t('blocksPanel.header') }}</h2>
     </div>
 
-    <Field.Root class="flex-none p-2 border-b border-neutral-800">
-      <Field.Input
-        v-model="searchQuery"
-        class="rounded-lg border border-neutral-700 text-gray-100 w-full text-sm h-8 px-3 focus-visible:ring-2 focus-visible:border-transparent focus-visible:ring-accent focus-visible:outline-none"
-        :placeholder="t('blocksPanel.searchPlaceholder')"
-      />
+    <Field.Root class="flex-none p-2.5 border-b border-ui-border">
+      <Field.Input v-model="searchQuery" class="Editor-UI-input" :placeholder="t('blocksPanel.searchPlaceholder')" />
     </Field.Root>
 
-    <div class="flex-1 overflow-y-auto">
-      <div v-if="Object.keys(filteredBlocksByCategory).length === 0" class="text-center text-gray-200 py-8 px-4">
+    <div class="Editor-UI-panel__body">
+      <div
+        v-if="Object.keys(filteredBlocksByCategory).length === 0"
+        class="text-center text-ui-text-secondary py-8 px-4 text-xs"
+      >
         <p v-if="searchQuery.trim()">{{ t('blocksPanel.noBlocksFound') }} "{{ searchQuery }}"</p>
         <p v-else>{{ t('blocksPanel.noBlocksAvailable') }}</p>
       </div>
@@ -144,32 +140,33 @@ onUnmounted(() => {
           v-for="category in sortedCategories"
           :key="category"
           :value="category"
-          class="border-b border-neutral-800 last:border-b-0"
+          class="Editor-UI-accordion__item last:border-b-0"
         >
-          <Accordion.ItemTrigger
-            class="flex w-full items-center justify-between px-4 py-2 text-left hover:bg-neutral-800 transition-colors"
-          >
-            <span class="text-xs font-medium text-gray-200">{{ category }}</span>
-            <Accordion.ItemIndicator class="transition-transform duration-200">
-              <icon-chevron-down class="w-3 h-3 text-gray-200" />
+          <Accordion.ItemTrigger class="Editor-UI-accordion__trigger py-2.5! px-3.5! text-xs!">
+            <span>{{ category }}</span>
+            <Accordion.ItemIndicator
+              class="transition-transform duration-200 data-[state=open]:rotate-180 text-ui-icon"
+            >
+              <icon-chevron-down class="w-3.5 h-3.5" />
             </Accordion.ItemIndicator>
           </Accordion.ItemTrigger>
           <Accordion.ItemContent class="overflow-hidden">
-            <div class="grid grid-cols-3 gap-2 px-2 pb-2">
+            <div class="grid grid-cols-3 gap-1.5 px-2.5 pb-2.5">
               <button
                 v-for="option in filteredBlocksByCategory[category]"
                 :key="option.blockType + '-' + (option.presetIndex ?? 'default')"
+                type="button"
                 @click="handleBlockSelect(option)"
                 @mouseenter="handleHover(option)"
                 @mouseleave="clearHover"
-                class="flex flex-col items-center rounded-md gap-1 px-2 py-2 w-full hover:bg-neutral-700 transition-colors text-left border border-transparent"
-                :class="{ 'bg-neutral-700 border-neutral-600': hoveredOption === option }"
+                class="flex flex-col items-center rounded-lg gap-1 px-2 py-2.5 w-full hover:bg-ui-surface-hover transition-colors cursor-pointer border border-transparent"
+                :class="{ 'bg-ui-surface-active border-ui-border': hoveredOption === option }"
               >
                 <div
-                  class="flex-none w-8 h-8 flex items-center justify-center text-gray-200 text-sm"
+                  class="flex-none w-7 h-7 flex items-center justify-center text-ui-icon text-sm"
                   v-html="option.icon || ''"
-                ></div>
-                <div class="text-center text-xs text-gray-200 truncate w-full">
+                />
+                <div class="text-center text-xs text-ui-text truncate w-full">
                   {{ option.name }}
                 </div>
               </button>
@@ -180,20 +177,20 @@ onUnmounted(() => {
     </div>
 
     <!-- Info section at bottom -->
-    <div class="flex-none border-t border-neutral-800 p-2">
+    <div class="flex-none border-t border-ui-border p-2.5 bg-ui-surface-muted/60">
       <div v-if="hoveredOption" class="flex items-start gap-2">
         <div
-          class="flex-none w-8 h-8 flex items-center justify-center text-gray-200 text-sm rounded border border-neutral-700"
+          class="flex-none w-8 h-8 flex items-center justify-center text-ui-icon bg-ui-surface text-sm rounded-md border border-ui-border"
           v-html="hoveredOption.icon || ''"
-        ></div>
+        />
         <div class="flex-1 min-w-0">
-          <h3 class="text-xs font-medium text-gray-200 truncate">{{ hoveredOption.name }}</h3>
-          <p v-if="hoveredOption.description" class="text-xs text-gray-600 line-clamp-2">
+          <h3 class="text-xs font-semibold text-ui-text truncate">{{ hoveredOption.name }}</h3>
+          <p v-if="hoveredOption.description" class="text-[11px] text-ui-text-secondary line-clamp-2 mt-0.5">
             {{ hoveredOption.description }}
           </p>
         </div>
       </div>
-      <div v-else class="text-center text-xs text-gray-600 py-1">
+      <div v-else class="text-center text-xs text-ui-text-secondary py-1">
         {{ t('blocksPanel.clickToInsert') }}
       </div>
     </div>

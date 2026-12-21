@@ -37,12 +37,12 @@ function update<K extends keyof LayoutValue>(key: K, next: LayoutValue[K]) {
 
 <template>
   <div class="flex flex-col gap-2">
-    <label v-if="field.label" class="block text-[14px] font-medium text-neutral-300 tracking-[0.01em]">
+    <label v-if="field.label" class="block text-[14px] font-medium text-ui-text-secondary tracking-[0.01em]">
       {{ field.label }}
     </label>
 
     <!-- Display mode bar -->
-    <div class="grid grid-cols-4 p-0.5 rounded-md bg-[#1f1f1f] border border-white/[0.07] gap-0.5">
+    <div class="grid grid-cols-4 p-0.5 rounded-md bg-ui-surface-muted border border-ui-border gap-0.5">
       <button
         v-for="mode in [
           { id: 'block', label: 'Block' },
@@ -53,7 +53,7 @@ function update<K extends keyof LayoutValue>(key: K, next: LayoutValue[K]) {
         :key="mode.id"
         type="button"
         :data-state="val.display === mode.id ? 'checked' : 'unchecked'"
-        class="h-7 px-1.5 rounded-[5px] text-[11.5px] font-medium text-neutral-400 hover:text-neutral-200 transition-all cursor-pointer data-[state=checked]:bg-[#383838] data-[state=checked]:text-white data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.35)]"
+        class="h-7 px-1.5 rounded-[5px] text-[11.5px] font-medium text-ui-text-secondary hover:text-ui-text transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text data-[state=checked]:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.35)]"
         @click="update('display', mode.id as LayoutValue['display'])"
       >
         {{ mode.label }}
@@ -63,13 +63,13 @@ function update<K extends keyof LayoutValue>(key: K, next: LayoutValue[K]) {
     <!-- 6-icon alignment bar (matches visual inspector Layout strip) -->
     <div
       v-if="val.display === 'flex' || val.display === 'grid'"
-      class="grid grid-cols-6 p-0.5 rounded-md bg-[#262626] border border-white/8 gap-0.5"
+      class="grid grid-cols-6 p-0.5 rounded-md bg-ui-surface border border-ui-border gap-0.5"
     >
       <button
         type="button"
         title="Align Left"
         :data-state="val.horizontal === 'left' ? 'checked' : 'unchecked'"
-        class="h-8 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/6 transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+        class="h-8 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
         @click="update('horizontal', 'left')"
       >
         <svg class="w-4 h-4" viewBox="0 0 18 18" fill="currentColor">
@@ -83,7 +83,7 @@ function update<K extends keyof LayoutValue>(key: K, next: LayoutValue[K]) {
         type="button"
         title="Center Horizontally"
         :data-state="val.horizontal === 'center' ? 'checked' : 'unchecked'"
-        class="h-8 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/6 transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+        class="h-8 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
         @click="update('horizontal', 'center')"
       >
         <svg class="w-4 h-4" viewBox="0 0 18 18" fill="currentColor">
@@ -97,7 +97,7 @@ function update<K extends keyof LayoutValue>(key: K, next: LayoutValue[K]) {
         type="button"
         title="Align Right"
         :data-state="val.horizontal === 'right' ? 'checked' : 'unchecked'"
-        class="h-8 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/6 transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+        class="h-8 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
         @click="update('horizontal', 'right')"
       >
         <svg class="w-4 h-4" viewBox="0 0 18 18" fill="currentColor">
@@ -111,7 +111,7 @@ function update<K extends keyof LayoutValue>(key: K, next: LayoutValue[K]) {
         type="button"
         title="Align Bottom"
         :data-state="val.vertical === 'bottom' ? 'checked' : 'unchecked'"
-        class="h-8 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/6 transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+        class="h-8 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
         @click="update('vertical', 'bottom')"
       >
         <svg class="w-4 h-4" viewBox="0 0 18 18" fill="currentColor">
@@ -125,7 +125,7 @@ function update<K extends keyof LayoutValue>(key: K, next: LayoutValue[K]) {
         type="button"
         title="Center Vertically"
         :data-state="val.vertical === 'center' ? 'checked' : 'unchecked'"
-        class="h-8 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/6 transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+        class="h-8 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
         @click="update('vertical', 'center')"
       >
         <svg class="w-4 h-4" viewBox="0 0 18 18" fill="currentColor">
@@ -139,7 +139,7 @@ function update<K extends keyof LayoutValue>(key: K, next: LayoutValue[K]) {
         type="button"
         title="Align Top"
         :data-state="val.vertical === 'top' ? 'checked' : 'unchecked'"
-        class="h-8 flex items-center justify-center rounded-[5px] text-neutral-300 hover:text-white hover:bg-white/6 transition-all cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+        class="h-8 flex items-center justify-center rounded-[5px] text-ui-text-secondary hover:text-ui-text hover:bg-ui-surface-hover transition-all cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
         @click="update('vertical', 'top')"
       >
         <svg class="w-4 h-4" viewBox="0 0 18 18" fill="currentColor">
@@ -152,12 +152,12 @@ function update<K extends keyof LayoutValue>(key: K, next: LayoutValue[K]) {
 
     <!-- Contextual Flex / Grid row -->
     <div v-if="val.display === 'flex'" class="grid grid-cols-2 gap-1.5">
-      <div class="grid grid-cols-2 p-0.5 rounded-md bg-[#262626] border border-white/8 gap-0.5">
+      <div class="grid grid-cols-2 p-0.5 rounded-md bg-ui-surface border border-ui-border gap-0.5">
         <button
           type="button"
           title="Horizontal Row"
           :data-state="val.direction === 'row' ? 'checked' : 'unchecked'"
-          class="h-7 flex items-center justify-center gap-1 rounded-sm text-[11.5px] text-neutral-400 hover:text-white cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+          class="h-7 flex items-center justify-center gap-1 rounded-sm text-[11.5px] text-ui-text-secondary hover:text-ui-text cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
           @click="update('direction', 'row')"
         >
           Row
@@ -166,7 +166,7 @@ function update<K extends keyof LayoutValue>(key: K, next: LayoutValue[K]) {
           type="button"
           title="Vertical Column"
           :data-state="val.direction === 'column' ? 'checked' : 'unchecked'"
-          class="h-7 flex items-center justify-center gap-1 rounded-sm text-[11.5px] text-neutral-400 hover:text-white cursor-pointer data-[state=checked]:bg-[#3d3d3d] data-[state=checked]:text-white"
+          class="h-7 flex items-center justify-center gap-1 rounded-sm text-[11.5px] text-ui-text-secondary hover:text-ui-text cursor-pointer data-[state=checked]:bg-ui-surface-active data-[state=checked]:text-ui-text"
           @click="update('direction', 'column')"
         >
           Col
@@ -174,47 +174,47 @@ function update<K extends keyof LayoutValue>(key: K, next: LayoutValue[K]) {
       </div>
 
       <label
-        class="flex items-center h-8 px-2.5 gap-1.5 rounded-md bg-[#262626] border border-white/8 focus-within:border-accent/80"
+        class="flex items-center h-8 px-2.5 gap-1.5 rounded-md bg-ui-surface border border-ui-border focus-within:border-ui-focus"
       >
-        <span class="text-[11px] text-neutral-400 select-none">Gap</span>
+        <span class="text-[11px] text-ui-text-secondary select-none">Gap</span>
         <input
           type="number"
           min="0"
           :value="val.gap"
-          class="w-full bg-transparent text-[12px] tabular-nums text-right text-neutral-100 focus:outline-none"
+          class="w-full bg-transparent text-[12px] tabular-nums text-right text-ui-text focus:outline-none"
           @input="update('gap', Math.max(0, Number(($event.target as HTMLInputElement).value) || 0))"
         />
-        <span class="text-[10.5px] text-neutral-500 select-none">px</span>
+        <span class="text-[10.5px] text-ui-text-disabled select-none">px</span>
       </label>
     </div>
 
     <div v-else-if="val.display === 'grid'" class="grid grid-cols-2 gap-1.5">
       <label
-        class="flex items-center h-8 px-2.5 gap-1.5 rounded-md bg-[#262626] border border-white/8 focus-within:border-accent/80"
+        class="flex items-center h-8 px-2.5 gap-1.5 rounded-md bg-ui-surface border border-ui-border focus-within:border-ui-focus"
       >
-        <span class="text-[11px] text-neutral-400 select-none">Cols</span>
+        <span class="text-[11px] text-ui-text-secondary select-none">Cols</span>
         <input
           type="number"
           min="1"
           max="12"
           :value="val.columns"
-          class="w-full bg-transparent text-[12px] tabular-nums text-right text-neutral-100 focus:outline-none"
+          class="w-full bg-transparent text-[12px] tabular-nums text-right text-ui-text focus:outline-none"
           @input="update('columns', Math.min(12, Math.max(1, Number(($event.target as HTMLInputElement).value) || 1)))"
         />
       </label>
 
       <label
-        class="flex items-center h-8 px-2.5 gap-1.5 rounded-md bg-[#262626] border border-white/8 focus-within:border-accent/80"
+        class="flex items-center h-8 px-2.5 gap-1.5 rounded-md bg-ui-surface border border-ui-border focus-within:border-ui-focus"
       >
-        <span class="text-[11px] text-neutral-400 select-none">Gap</span>
+        <span class="text-[11px] text-ui-text-secondary select-none">Gap</span>
         <input
           type="number"
           min="0"
           :value="val.gap"
-          class="w-full bg-transparent text-[12px] tabular-nums text-right text-neutral-100 focus:outline-none"
+          class="w-full bg-transparent text-[12px] tabular-nums text-right text-ui-text focus:outline-none"
           @input="update('gap', Math.max(0, Number(($event.target as HTMLInputElement).value) || 0))"
         />
-        <span class="text-[10.5px] text-neutral-500 select-none">px</span>
+        <span class="text-[10.5px] text-ui-text-disabled select-none">px</span>
       </label>
     </div>
   </div>

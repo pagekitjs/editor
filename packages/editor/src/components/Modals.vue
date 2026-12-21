@@ -19,15 +19,15 @@ const modals = computed(() => {
 
 const getSizeClasses = (size?: string) => {
   const sizeMap = {
-    xs: 'max-w-xs',
-    sm: 'max-w-sm',
-    md: 'max-w-md',
-    lg: 'max-w-lg',
-    xl: 'max-w-xl',
-    '2xl': 'max-w-2xl',
+    xs: 'max-w-xs w-full',
+    sm: 'max-w-sm w-full',
+    md: 'max-w-md w-full',
+    lg: 'max-w-lg w-full',
+    xl: 'max-w-xl w-full',
+    '2xl': 'max-w-2xl w-full',
     full: 'max-w-[calc(100vw-2rem)] w-full max-h-[calc(100vh-2rem)] h-full',
   };
-  return sizeMap[size as keyof typeof sizeMap] || 'max-w-md';
+  return sizeMap[size as keyof typeof sizeMap] || 'max-w-md w-full';
 };
 
 const handleOpenChange = (details: { open: boolean }, modalId: string) => {
@@ -38,37 +38,34 @@ const handleOpenChange = (details: { open: boolean }, modalId: string) => {
 </script>
 
 <template>
-  <!-- Render each open modal as separate Dialog instances -->
   <template v-for="modalId in openModals" :key="modalId">
     <Dialog.Root v-if="modals[modalId]" :open="true" @open-change="handleOpenChange($event, modalId)" :modal="true">
-      <Dialog.Backdrop class="fixed inset-0 bg-black/50 z-50" />
-      <Dialog.Positioner class="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <Dialog.Backdrop class="Editor-UI-modal__backdrop" />
+      <Dialog.Positioner class="fixed inset-0 flex items-center justify-center p-4">
         <Dialog.Content
-          :class="`relative bg-panel rounded-lg shadow-xl ${getSizeClasses(modals[modalId]?.size)} ${modals[modalId]?.size !== 'full' ? 'max-h-[90vh]' : ''} overflow-auto`"
+          :class="[
+            'Editor-UI-modal__content relative overflow-auto',
+            getSizeClasses(modals[modalId]?.size),
+            modals[modalId]?.size !== 'full' && 'max-h-[90vh]',
+          ]"
         >
-          <!-- Close button for modals without title -->
-          <Dialog.CloseTrigger
-            v-if="!modals[modalId].title"
-            class="absolute top-4 right-4 text-gray-100 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded p-1 z-10"
-            @click="closeModal(modalId)"
-          >
-            <icon-x-mark class="w-5 h-5" />
+          <Dialog.CloseTrigger v-if="!modals[modalId].title" as-child>
+            <UiButton variant="plain" size="sm" square class="absolute top-3 right-3 z-10" @click="closeModal(modalId)">
+              <icon-x-mark />
+            </UiButton>
           </Dialog.CloseTrigger>
 
-          <!-- Optional modal title -->
-          <div v-if="modals[modalId].title" class="border-b px-6 py-4 flex items-center justify-between">
-            <Dialog.Title class="text-lg font-semibold text-gray-100">
+          <div v-if="modals[modalId].title" class="Editor-UI-panel__header px-5 py-3.5">
+            <Dialog.Title class="Editor-UI-panel__title">
               {{ modals[modalId].title }}
             </Dialog.Title>
-            <Dialog.CloseTrigger
-              class="text-gray-100 hover:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded p-1"
-              @click="closeModal(modalId)"
-            >
-              <icon-x-mark class="w-5 h-5" />
+            <Dialog.CloseTrigger as-child>
+              <UiButton variant="plain" size="sm" square @click="closeModal(modalId)">
+                <icon-x-mark />
+              </UiButton>
             </Dialog.CloseTrigger>
           </div>
 
-          <!-- Smart modal content rendering (no KeepAlive for fresh state) -->
           <component
             v-if="isVueComponent(modals[modalId].render) || isComponentString(modals[modalId].render)"
             :is="modals[modalId].render"

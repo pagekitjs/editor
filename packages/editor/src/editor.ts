@@ -15,6 +15,7 @@ import { DevicesManager, type DevicesManagerOptions } from './managers/devices';
 import { registerDefaultConfigurationPanels } from './defaults/configuration-panels';
 import { PluginsManager } from './managers/plugins';
 import type { ComposeEditorPlugin } from './types/plugin';
+import type { EditorTheme } from './types/ui';
 import { PreviewManager } from './managers/preview';
 import { watchEngineUpdates } from './watch-engine-updates';
 import { InspectorManager } from './managers/inspector';
@@ -23,6 +24,7 @@ import { ContextMenuManager } from './managers/context-menu';
 
 export type BlockLabelFunction = (block: Block, schema: BlockSchema | undefined) => string;
 export type BlockFilterFunction = (blockSchema: BlockSchema, context: InsertBlockContext) => boolean;
+export type SaveHandler = (context: { page: Page; editor: ComposeEditor }) => void | Promise<void>;
 
 export interface ComposeEditorOptions {
   blockSchemas?: BlockSchema[];
@@ -33,6 +35,8 @@ export interface ComposeEditorOptions {
   blockLabelFunction?: BlockLabelFunction;
   blockFilterFunction?: BlockFilterFunction;
   previewUpdateDelay?: number;
+  onSave?: SaveHandler;
+  theme?: EditorTheme;
 }
 
 export class ComposeEditor {
@@ -49,8 +53,10 @@ export class ComposeEditor {
   public readonly blockLabelFunction?: BlockLabelFunction;
   public readonly blockFilterFunction?: BlockFilterFunction;
   public readonly previewUpdateDelay?: number;
+  private readonly onSaveHandler?: SaveHandler;
 
   private vueApp: App | null = null;
+  private previewKeydownInitialized = false;
 
   constructor(options: ComposeEditorOptions = {}) {
     this.engine = new Engine({ blockSchemas: options.blockSchemas, page: options.initialPage });
@@ -60,6 +66,9 @@ export class ComposeEditor {
     this.devices = new DevicesManager(options.devices);
     this.preview = new PreviewManager();
     this.ui = new UIManager(this.events);
+    if (options.theme) {
+      this.ui.setTheme(options.theme);
+    }
     this.plugins = new PluginsManager(this);
     this.inspector = new InspectorManager(this.events, this.preview, this.ui, this.engine);
     this.directEdit = new DirectEditManager(this.events, this.preview, this.engine);
@@ -68,10 +77,36 @@ export class ComposeEditor {
     this.blockLabelFunction = options.blockLabelFunction;
     this.blockFilterFunction = options.blockFilterFunction;
     this.previewUpdateDelay = options.previewUpdateDelay;
+    this.onSaveHandler = options.onSave;
 
     options.plugins?.forEach((plugin) => this.plugins.register(plugin));
 
     this.setup();
+  }
+
+  get hasSaveHandler(): boolean {
+    return Boolean(this.onSaveHandler);
+  }
+
+  async save(): Promise<void> {
+    if (this.ui.state.isSaving || !this.onSaveHandler) {
+      return;
+    }
+
+    this.ui.state.isSaving = true;
+    this.events.emit('save:start', {});
+
+    try {
+      await this.onSaveHandler({ page: this.engine.getPage(), editor: this });
+      this.ui.state.isDirty = false;
+      this.events.emit('save:success', {});
+      this.ui.toast({ title: this.i18n.header.saved, type: 'success' });
+    } catch (error) {
+      this.events.emit('save:error', { error });
+      this.ui.toast({ title: this.i18n.header.saveFailed, type: 'error' });
+    } finally {
+      this.ui.state.isSaving = false;
+    }
   }
 
   /**
@@ -96,7 +131,8 @@ export class ComposeEditor {
   }
 
   replacePage(newPage: Page): void {
-    return this.engine.replacePage(newPage);
+    this.engine.replacePage(newPage);
+    this.ui.setDirty(false);
   }
 
   replaceRegion(regionId: string, structures: BlockStructure[]): void {
@@ -108,9 +144,35 @@ export class ComposeEditor {
   }
 
   private setup() {
-    registerDefaultHeaderActions(this.ui);
+    registerDefaultHeaderActions(this.ui, { hasSaveHandler: this.hasSaveHandler });
     registerDefaultKeyboardShortcuts(this.ui);
     registerDefaultConfigurationPanels(this.ui);
+
+    // Sync shortcuts to preview iframe whenever ready or shortcuts change
+    const syncShortcutsToPreview = () => {
+      this.preview.sendMessage('pagekit.editor.shortcuts', {
+        shortcuts: this.ui.getShortcutDescriptors(),
+      });
+    };
+
+    this.preview.onReady(() => {
+      if (!this.previewKeydownInitialized) {
+        this.preview.onMessage('pagekit.preview.keydown', (payload) => {
+          this.ui.handleKeyboardEvent(payload, this, { inInput: payload.inInput });
+        });
+        this.previewKeydownInitialized = true;
+      }
+    });
+
+    this.preview.onDocumentReady(() => {
+      syncShortcutsToPreview();
+    });
+
+    this.events.on('ui:shortcuts:change', () => {
+      if (this.preview.state.isIframeReady) {
+        syncShortcutsToPreview();
+      }
+    });
 
     this.vueApp = createApp({
       setup: () => {
@@ -147,6 +209,9 @@ export class ComposeEditor {
     return watchEngineUpdates(this.engine, {
       debounceMs,
       onUpdates: (updates) => {
+        // Mark page as dirty on engine updates
+        this.ui.setDirty(true);
+
         // Send updates to preview iframe
         this.preview.sendMessage('pagekit.editor.updates', updates);
 

@@ -7,16 +7,16 @@ const rightActions = computed(() => headerActions.value.filter((action) => actio
 </script>
 
 <template>
-  <header class="header__main">
-    <div class="flex items-center gap-1">
+  <header class="Editor-UI-header">
+    <div class="Editor-UI-header__section Editor-UI-header__section--left">
       <HeaderActionRenderer v-for="action in leftActions" :key="action.id" :action="action" />
     </div>
 
-    <div class="flex items-center gap-1">
+    <div class="Editor-UI-header__section Editor-UI-header__section--center">
       <HeaderActionRenderer v-for="action in centerActions" :key="action.id" :action="action" />
     </div>
 
-    <div class="flex items-center gap-1">
+    <div class="Editor-UI-header__section Editor-UI-header__section--right">
       <HeaderActionRenderer v-for="action in rightActions" :key="action.id" :action="action" />
     </div>
   </header>

@@ -1,77 +1,119 @@
 <script setup lang="ts">
-const variantClasses = {
-  default: 'bg-white text-gray-900 hover:bg-gray-50',
-  primary: 'bg-primary text-primary-foreground hover:bg-primary/90',
-  secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/90',
-  accent: 'bg-accent text-accent-foreground hover:bg-accent/90',
-  subtle: 'bg-accent-foreground text-accent',
-  destructive: 'bg-red-600 text-white hover:bg-red-700',
-  none: 'bg-transparent text-gray-100 hover:bg-neutral-800',
-} as const;
+import Tooltip from '../Tooltip.vue';
 
-const sizeClasses = {
-  full: 'h-10 px-4',
-  sm: 'h-6 px-3 text-xs',
-  md: 'h-8 px-3',
-  lg: 'h-10 px-6 text-base',
-} as const;
+defineOptions({ inheritAttrs: false });
 
-const roundedClasses = {
-  none: 'rounded-none',
-  full: 'rounded-full',
-  lg: 'rounded-lg',
-  md: 'rounded-md',
-  sm: 'rounded-sm',
-} as const;
-
-const squareSizeClasses = {
-  full: 'h-10 w-10',
-  sm: 'w-6 h-6 text-xs p-0',
-  md: 'w-8 h-8 p-0',
-  lg: 'w-10 h-10 text-base p-0',
-} as const;
-
-type Variant = keyof typeof variantClasses;
-type Size = keyof typeof sizeClasses;
-type Rounded = keyof typeof roundedClasses;
+type Variant =
+  | 'default'
+  | 'primary'
+  | 'secondary'
+  | 'plain'
+  | 'tertiary'
+  | 'critical'
+  | 'destructive'
+  | 'accent'
+  | 'none'
+  | 'subtle';
+type Size = 'sm' | 'md' | 'lg' | 'full';
+type Rounded = 'none' | 'sm' | 'md' | 'lg' | 'full';
 
 const props = withDefaults(
   defineProps<{
     variant?: Variant;
     size?: Size;
     rounded?: Rounded;
-    type?: 'button' | 'submit' | 'reset' | undefined;
+    type?: 'button' | 'submit' | 'reset';
     disabled?: boolean;
     fullWidth?: boolean;
     square?: boolean;
     loading?: boolean;
+    active?: boolean;
+    tooltip?: string;
+    shortcut?: string;
+    tooltipPlacement?: 'top' | 'bottom' | 'left' | 'right';
   }>(),
   {
-    variant: 'default',
+    variant: 'secondary',
     size: 'md',
-    rounded: 'none',
+    rounded: 'md',
     type: 'button',
     disabled: false,
     fullWidth: false,
     square: false,
     loading: false,
+    active: false,
+    tooltipPlacement: 'bottom',
   }
 );
 
+const resolvedVariant = computed(() => {
+  switch (props.variant) {
+    case 'default':
+      return 'secondary';
+    case 'none':
+      return 'plain';
+    case 'subtle':
+      return 'plain';
+    case 'accent':
+      return 'primary';
+    case 'destructive':
+      return 'critical';
+    default:
+      return props.variant;
+  }
+});
+
+const isActive = computed(() => props.active || props.variant === 'subtle');
 const isDisabled = computed(() => props.disabled || props.loading);
+
+const buttonClasses = computed(() => [
+  'Editor-UI-button',
+  `Editor-UI-button--${resolvedVariant.value}`,
+  `Editor-UI-button--${props.size}`,
+  props.square && 'Editor-UI-button--icon',
+  isActive.value && 'Editor-UI-button--active',
+  props.fullWidth && 'Editor-UI-button--full-width',
+  props.rounded === 'full' && 'Editor-UI-button--rounded-full',
+  props.rounded === 'none' && 'Editor-UI-button--rounded-none',
+]);
 </script>
 
 <template>
+  <Tooltip v-if="tooltip" :title="tooltip" :shortcut="shortcut" :placement="tooltipPlacement">
+    <button
+      v-bind="$attrs"
+      :class="buttonClasses"
+      :type="type"
+      :disabled="isDisabled"
+      :aria-pressed="isActive || undefined"
+    >
+      <svg
+        v-if="loading"
+        class="animate-spin h-4 w-4 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+        <path
+          class="opacity-75"
+          fill="currentColor"
+          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+        />
+      </svg>
+      <span class="inline-flex items-center justify-center gap-1.5" :class="{ invisible: loading }">
+        <slot />
+      </span>
+    </button>
+  </Tooltip>
+
   <button
-    class="inline-flex items-center justify-center gap-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer relative"
-    :class="[
-      variantClasses[variant],
-      props.square ? squareSizeClasses[size] : sizeClasses[size],
-      fullWidth && 'w-full',
-      roundedClasses[rounded],
-    ]"
+    v-else
+    v-bind="$attrs"
+    :class="buttonClasses"
     :type="type"
     :disabled="isDisabled"
+    :aria-pressed="isActive || undefined"
   >
     <svg
       v-if="loading"
@@ -80,15 +122,15 @@ const isDisabled = computed(() => props.disabled || props.loading);
       fill="none"
       viewBox="0 0 24 24"
     >
-      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
       <path
         class="opacity-75"
         fill="currentColor"
         d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-      ></path>
+      />
     </svg>
-    <span class="inline-flex items-center gap-2" :class="{ invisible: loading }">
-      <slot></slot>
+    <span class="inline-flex items-center justify-center gap-1.5" :class="{ invisible: loading }">
+      <slot />
     </span>
   </button>
 </template>

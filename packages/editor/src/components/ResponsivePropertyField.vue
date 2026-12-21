@@ -27,7 +27,6 @@ const emit = defineEmits<{
   changeDevice: [deviceId: string];
 }>();
 
-// Icon map for devices
 const iconComponents: Record<string, any> = {
   desktop: ComputerDesktopIcon,
   tablet: DeviceTabletIcon,
@@ -89,19 +88,20 @@ const fieldRenderer = computed(() => {
 
 <template>
   <div class="relative">
-    <div class="flex items-center justify-end gap-3 absolute right-0 top-0">
-      <Tooltip title="Reset to default value">
-        <button
-          v-if="hasOverride"
-          @click="handleClearOverride"
-          class="hover:text-gray-400 text-gray-100 transition-colors cursor-pointer"
-        >
-          <icon-arrow-uturn-right class="w-3 h-3 rotate-180" />
-        </button>
-      </Tooltip>
+    <div class="flex items-center justify-end gap-1.5 mb-1">
+      <UiButton
+        v-if="hasOverride"
+        variant="plain"
+        size="sm"
+        square
+        tooltip="Reset to default value"
+        @click="handleClearOverride"
+      >
+        <icon-arrow-uturn-left class="w-3.5 h-3.5" />
+      </UiButton>
 
       <Tooltip v-if="hasOverride" title="Customized for this breakpoint">
-        <div class="size-1.5 bg-green-800 rotate-45" />
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-ui-interactive" />
       </Tooltip>
 
       <!-- Device Selector -->
@@ -109,28 +109,30 @@ const fieldRenderer = computed(() => {
         :model-value="[currentDevice]"
         :collection="deviceCollection"
         @value-change="handleDeviceSelect"
-        :positioning="{ strategy: 'fixed', placement: 'bottom-end' }"
+        :positioning="{ strategy: 'fixed', placement: 'bottom-end', gutter: 4 }"
       >
-        <Select.Trigger class="flex items-center gap-1 relative">
-          <component :is="getIconComponent(currentDeviceData.icon)" class="w-4 h-4 text-gray-100" />
+        <Select.Trigger
+          class="Editor-UI-button Editor-UI-button--plain Editor-UI-button--icon Editor-UI-button--sm"
+          :title="currentDeviceData.label"
+        >
+          <component :is="getIconComponent(currentDeviceData.icon)" class="w-3.5 h-3.5" />
         </Select.Trigger>
 
-        <Select.Positioner class="">
-          <Select.Content class="bg-panel border border-neutral-700 rounded-lg shadow-lg p-1 min-w-[160px] z-50">
+        <Select.Positioner>
+          <Select.Content class="Editor-UI-select__content min-w-40">
             <Select.Item
               v-for="item in deviceCollection.items"
               :key="item.value"
               :item="item"
-              class="flex items-center gap-2 px-3 py-2 text-sm text-gray-100 hover:bg-neutral-700 rounded cursor-pointer data-[state=checked]:bg-accent/10 data-[state=checked]:text-accent"
+              class="Editor-UI-select__item"
             >
               <Select.ItemText class="flex items-center gap-2">
-                <component :is="getIconComponent(item.icon)" class="w-4 h-4" />
+                <component :is="getIconComponent(item.icon)" class="w-4 h-4 text-ui-icon" />
                 {{ item.label }}
               </Select.ItemText>
 
-              <!-- Check indicator for selected -->
-              <Select.ItemIndicator class="ml-auto">
-                <icon-check class="w-4 h-4 text-accent" />
+              <Select.ItemIndicator class="ml-auto text-ui-interactive">
+                <icon-check class="w-4 h-4" />
               </Select.ItemIndicator>
             </Select.Item>
           </Select.Content>
@@ -147,7 +149,6 @@ const fieldRenderer = computed(() => {
         @update:model-value="handleValueUpdate"
       />
 
-      <!-- Framework-Agnostic Render Function -->
       <PropertyFieldRenderWrapper
         v-else-if="isHtmlRenderFunction(fieldRenderer)"
         :render-fn="fieldRenderer"
@@ -156,10 +157,8 @@ const fieldRenderer = computed(() => {
         :on-change="handleValueUpdate"
       />
 
-      <div v-else class="mb-4 p-3 bg-red-50 border border-red-200 rounded-md">
-        <p class="text-sm text-red-600">
-          Unknown field type: <code class="font-mono">{{ field.type }}</code>
-        </p>
+      <div v-else class="p-2.5 rounded-lg border border-ui-critical/30 bg-ui-critical/10 text-ui-critical text-xs">
+        Unknown field type: <code class="font-mono">{{ field.type }}</code>
       </div>
     </div>
   </div>
