@@ -1,6 +1,6 @@
 {
   "name": "@pagekitjs/types",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Shared TypeScript type definitions for Compose Editor",
   "keywords": [
     "compose",

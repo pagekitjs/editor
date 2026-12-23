@@ -1,6 +1,6 @@
 {
   "name": "@pagekitjs/preview-client-html",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "HTML preview client for static block rendering in Compose",
   "keywords": [
     "compose",
