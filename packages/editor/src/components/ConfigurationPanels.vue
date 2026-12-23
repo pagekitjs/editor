@@ -74,7 +74,7 @@ const activePanel = computed(() => {
         </div>
       </Tabs.Root>
 
-      <div v-else-if="activePanel" class="Editor-UI-panel__body">
+      <div v-else-if="activePanel" class="Editor-UI-panel__body Editor-UI-scrollbar-thin">
         <component
           v-if="isVueComponent(activePanel.render) || isComponentString(activePanel.render)"
           :is="activePanel.render"

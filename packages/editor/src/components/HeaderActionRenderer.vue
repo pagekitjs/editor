@@ -17,8 +17,19 @@ const toggleLoading = () => {
 };
 
 const handleButtonClick = (event: MouseEvent) => {
+  if (props.action.onClick) {
+    props.action.onClick(event, { toggleLoading, editor });
+    return;
+  }
+
   if (props.action.button) {
     props.action.button.onClick(event, { toggleLoading, editor });
+  }
+};
+
+const handleActionClick = (event: MouseEvent) => {
+  if (props.action.onClick) {
+    props.action.onClick(event, { toggleLoading, editor });
   }
 };
 </script>
@@ -39,6 +50,7 @@ const handleButtonClick = (event: MouseEvent) => {
       v-else-if="isVueComponent(action.render) || isComponentString(action.render)"
       :is="action.render"
       :editor="editor"
+      :on-click="action.onClick ? handleActionClick : undefined"
     />
     <RenderFunctionWrapper v-else-if="isHtmlRenderFunction(action.render)" :render-fn="action.render" />
   </KeepAlive>

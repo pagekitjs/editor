@@ -1,3 +1,4 @@
+import type { Component } from 'vue';
 import type { BlockSchema } from '@pagekitjs/types';
 import { getRegionId } from '@pagekitjs/core';
 import { COMPOSE_EDITOR_SYMBOL } from '../constants';
@@ -17,6 +18,20 @@ export interface BlockSchemaOption {
   category?: string;
   description?: string;
   previewImageUrl?: string;
+}
+
+export interface BlockPopoverPromoSlide {
+  id: string;
+  title?: string;
+  subtitle?: string;
+  subtitleColor?: string;
+  description?: string;
+  imageUrl?: string;
+  imageAlt?: string;
+  component?: Component;
+  onClick?: (slide: BlockPopoverPromoSlide) => void;
+  actionLabel?: string;
+  onAction?: () => void;
 }
 
 /**
@@ -168,5 +183,6 @@ export function useBlocksPopover() {
     getAllowedBlockSchemas,
     expandPresetsToBlockOptions,
     getInsertionContext,
+    promoSlides: editor.blocksPopoverPromoSlides ?? [],
   };
 }

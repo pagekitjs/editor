@@ -1,7 +1,8 @@
 import { ComposeEditor, type ComposeEditorOptions } from './editor';
+import type { BlockPopoverPromoSlide } from './composables/blocks-popover';
 
 export { ComposeEditor, ComposeEditor as PagekitEditor };
-export type { ComposeEditorOptions, ComposeEditorOptions as PagekitEditorOptions };
+export type { ComposeEditorOptions, ComposeEditorOptions as PagekitEditorOptions, BlockPopoverPromoSlide };
 
 export interface CreatePagekitEditorOptions extends ComposeEditorOptions {
   el?: string | HTMLElement;

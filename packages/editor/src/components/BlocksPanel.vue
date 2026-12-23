@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Accordion } from '@ark-ui/vue/accordion';
 import { Field } from '@ark-ui/vue/field';
+import ListBulletIcon from '~icons/heroicons/list-bullet';
+import Squares2X2Icon from '~icons/heroicons/squares-2x2';
 import type { InsertBlockContext, BlockSchemaOption } from '../composables/blocks-popover';
 
 const { t } = useI18n();
@@ -12,9 +14,43 @@ const { sidebarCollapsed, alignPropertiesPanel, blocksDisplayMode } = useUI();
 const { isExtraExtraLarge } = useBreakpoints();
 const { hasSelection } = useSelectedBlock();
 
+const VIEW_MODE_STORAGE_KEY = 'pagekit:blocks-panel:view-mode';
+type BlocksViewMode = 'grid' | 'list';
+
+function loadViewMode(): BlocksViewMode {
+  if (typeof window === 'undefined' || !window.localStorage) {
+    return 'grid';
+  }
+
+  try {
+    const saved = window.localStorage.getItem(VIEW_MODE_STORAGE_KEY);
+    return saved === 'list' || saved === 'grid' ? saved : 'grid';
+  } catch {
+    return 'grid';
+  }
+}
+
+function saveViewMode(mode: BlocksViewMode) {
+  if (typeof window === 'undefined' || !window.localStorage) {
+    return;
+  }
+
+  try {
+    window.localStorage.setItem(VIEW_MODE_STORAGE_KEY, mode);
+  } catch {
+    // Ignore storage quota or privacy-mode errors
+  }
+}
+
 const searchQuery = ref('');
+const viewMode = ref<BlocksViewMode>(loadViewMode());
 const insertionContext = ref<InsertBlockContext>({ regionId: 'main' });
 const hoveredOption = ref<BlockSchemaOption | null>(null);
+
+const setViewMode = (mode: BlocksViewMode) => {
+  viewMode.value = mode;
+  saveViewMode(mode);
+};
 
 const allBlockSchemas = computed(() => {
   const schemas = getAllowedBlockSchemas(insertionContext.value);
@@ -120,6 +156,40 @@ onUnmounted(() => {
   <div class="h-full flex flex-col overflow-hidden relative">
     <div class="Editor-UI-panel__header">
       <h2 class="Editor-UI-panel__title">{{ t('blocksPanel.header') }}</h2>
+      <div class="Editor-UI-panel__actions">
+        <div
+          class="inline-flex items-center p-0.5 rounded-lg bg-ui-surface-muted border border-ui-border/60"
+          role="group"
+          aria-label="Blocks view mode"
+        >
+          <button
+            type="button"
+            class="w-6 h-6 inline-flex items-center justify-center rounded-md transition-all cursor-pointer"
+            :class="
+              viewMode === 'list' ? 'bg-ui-surface text-ui-text shadow-xs' : 'text-ui-text-secondary hover:text-ui-text'
+            "
+            title="List view"
+            aria-label="List view"
+            :aria-pressed="viewMode === 'list'"
+            @click="setViewMode('list')"
+          >
+            <ListBulletIcon class="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            class="w-6 h-6 inline-flex items-center justify-center rounded-md transition-all cursor-pointer"
+            :class="
+              viewMode === 'grid' ? 'bg-ui-surface text-ui-text shadow-xs' : 'text-ui-text-secondary hover:text-ui-text'
+            "
+            title="Grid view"
+            aria-label="Grid view"
+            :aria-pressed="viewMode === 'grid'"
+            @click="setViewMode('grid')"
+          >
+            <Squares2X2Icon class="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
     </div>
 
     <Field.Root class="flex-none p-2.5 border-b border-ui-border">
@@ -151,7 +221,7 @@ onUnmounted(() => {
             </Accordion.ItemIndicator>
           </Accordion.ItemTrigger>
           <Accordion.ItemContent class="overflow-hidden">
-            <div class="grid grid-cols-3 gap-1.5 px-2.5 pb-2.5">
+            <div v-if="viewMode === 'grid'" class="grid grid-cols-2 gap-1.5 px-2.5 pb-2.5">
               <button
                 v-for="option in filteredBlocksByCategory[category]"
                 :key="option.blockType + '-' + (option.presetIndex ?? 'default')"
@@ -163,12 +233,32 @@ onUnmounted(() => {
                 :class="{ 'bg-ui-surface-active border-ui-border': hoveredOption === option }"
               >
                 <div
-                  class="flex-none w-7 h-7 flex items-center justify-center text-ui-icon text-sm"
+                  class="flex-none size-7 flex items-center justify-center text-ui-icon text-sm"
                   v-html="option.icon || ''"
                 />
                 <div class="text-center text-xs text-ui-text truncate w-full">
                   {{ option.name }}
                 </div>
+              </button>
+            </div>
+            <div v-else class="flex flex-col gap-0.5 px-2 pb-2">
+              <button
+                v-for="option in filteredBlocksByCategory[category]"
+                :key="option.blockType + '-' + (option.presetIndex ?? 'default')"
+                type="button"
+                @click="handleBlockSelect(option)"
+                @mouseenter="handleHover(option)"
+                @mouseleave="clearHover"
+                class="flex items-center gap-2.5 w-full px-2.5 py-1.5 rounded-lg text-left hover:bg-ui-surface-hover transition-colors cursor-pointer border border-transparent"
+                :class="{ 'bg-ui-surface-active border-ui-border': hoveredOption === option }"
+              >
+                <span
+                  class="flex-none w-4 h-4 flex items-center justify-center text-ui-icon [&_svg]:w-4 [&_svg]:h-4"
+                  v-html="option.icon || ''"
+                />
+                <span class="text-[13px] leading-snug text-ui-text truncate flex-1">
+                  {{ option.name }}
+                </span>
               </button>
             </div>
           </Accordion.ItemContent>

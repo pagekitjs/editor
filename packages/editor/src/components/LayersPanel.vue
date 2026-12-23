@@ -120,14 +120,6 @@ function addBlockToRegion(event: Event, regionId: string) {
   <div class="h-full flex flex-col overflow-hidden relative">
     <div class="Editor-UI-panel__header space-y-2">
       <h2 class="Editor-UI-panel__title">{{ t('layers.header') }}</h2>
-      <div class="relative">
-        <input
-          v-model="searchQuery"
-          type="search"
-          placeholder="Search layers..."
-          class="w-full text-xs px-2.5 py-1.5 rounded-md border border-ui-border bg-ui-surface text-ui-text placeholder:text-ui-text-secondary outline-none focus:border-ui-interactive"
-        />
-      </div>
     </div>
 
     <div class="Editor-UI-panel__body">
@@ -142,7 +134,7 @@ function addBlockToRegion(event: Event, regionId: string) {
             :tooltip="t('layers.collapseAll')"
             @click="collapseRegion(getRegionId(region))"
           >
-            <CollapseAllIcon class="w-3.5 h-3.5" />
+            <CollapseAllIcon class="size-3.5" />
           </UiButton>
         </div>
 

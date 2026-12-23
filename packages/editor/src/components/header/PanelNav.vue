@@ -2,6 +2,7 @@
 import { isComponentString, isHtmlRenderFunction, isVueComponent } from '../../utils';
 import type { ComposeEditor } from '../../editor';
 import { COMPOSE_EDITOR_SYMBOL } from '../../constants';
+import LayersPanelIcon from '../LayersPanelIcon.vue';
 
 const { t } = useI18n();
 const { activeSidebarPanel, setActiveSidebarPanel, sidebarPanels, sidebarCollapsed, setSidebarCollapsed } = useUI();
@@ -32,7 +33,7 @@ const isPanelActive = (panelId: string) => !sidebarCollapsed.value && activeSide
       :tooltip="t('layers.title')"
       @click="selectPanel('layers')"
     >
-      <icon-square-3-stack-3d />
+      <LayersPanelIcon class="size-4.5" />
     </UiButton>
 
     <UiButton

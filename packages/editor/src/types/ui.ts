@@ -54,6 +54,7 @@ export interface HeaderAction {
   slot: 'left' | 'center' | 'right';
   render?: UiRenderFunction;
   button?: HeaderActionButton;
+  onClick?: (event: MouseEvent, context: HeaderActionButtonClickContext) => void;
   order?: number;
 }
 
@@ -69,7 +70,7 @@ export interface ModalConfig {
   id?: string;
   title?: string;
   render: UiRenderFunction;
-  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '4xl' | '6xl' | 'full';
 }
 
 export interface KeyboardShortcut {
