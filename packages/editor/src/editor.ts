@@ -8,7 +8,7 @@ import { COMPOSE_EDITOR_SYMBOL } from './constants';
 import { UIManager } from './managers/ui';
 import type { I18n, I18nConfig } from './types';
 import { createI18n } from './composables/i18n';
-import type { InsertBlockContext } from './composables/blocks-popover';
+import type { BlockPopoverPromoSlide, InsertBlockContext } from './composables/blocks-popover';
 import { registerDefaultHeaderActions } from './defaults/header-actions';
 import { registerDefaultKeyboardShortcuts } from './defaults/keyboard-shortcuts';
 import { DevicesManager, type DevicesManagerOptions } from './managers/devices';
@@ -35,6 +35,7 @@ export interface ComposeEditorOptions {
   plugins?: ComposeEditorPlugin[];
   blockLabelFunction?: BlockLabelFunction;
   blockFilterFunction?: BlockFilterFunction;
+  blocksPopoverPromoSlides?: BlockPopoverPromoSlide[];
   previewUpdateDelay?: number;
   onSave?: SaveHandler;
   theme?: EditorTheme;
@@ -55,6 +56,7 @@ export class ComposeEditor {
   public readonly contextMenu: ContextMenuManager;
   public readonly blockLabelFunction?: BlockLabelFunction;
   public readonly blockFilterFunction?: BlockFilterFunction;
+  public readonly blocksPopoverPromoSlides?: BlockPopoverPromoSlide[];
   public readonly previewUpdateDelay?: number;
   private readonly onSaveHandler?: SaveHandler;
 
@@ -85,6 +87,7 @@ export class ComposeEditor {
 
     this.blockLabelFunction = options.blockLabelFunction;
     this.blockFilterFunction = options.blockFilterFunction;
+    this.blocksPopoverPromoSlides = options.blocksPopoverPromoSlides;
     this.previewUpdateDelay = options.previewUpdateDelay;
     this.onSaveHandler = options.onSave;
 

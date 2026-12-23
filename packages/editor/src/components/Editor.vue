@@ -3,7 +3,7 @@ import { useSelectedBlock } from '../composables/selected-block';
 import '../index.css';
 
 const { isExtraExtraLarge } = useBreakpoints();
-const { handleKeyboardEvent, sidebarCollapsed, alignPropertiesPanel, theme } = useUI();
+const { handleKeyboardEvent, alignPropertiesPanel, theme } = useUI();
 const { hasSelection } = useSelectedBlock();
 
 const showRightPropertiesPanel = computed(

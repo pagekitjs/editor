@@ -25,6 +25,8 @@ const getSizeClasses = (size?: string) => {
     lg: 'max-w-lg w-full',
     xl: 'max-w-xl w-full',
     '2xl': 'max-w-2xl w-full',
+    '4xl': 'max-w-4xl w-full',
+    '6xl': 'max-w-6xl w-full',
     full: 'max-w-[calc(100vw-2rem)] w-full max-h-[calc(100vh-2rem)] h-full',
   };
   return sizeMap[size as keyof typeof sizeMap] || 'max-w-md w-full';

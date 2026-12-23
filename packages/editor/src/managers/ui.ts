@@ -153,6 +153,28 @@ export class UIManager {
     this.state.headerActions.set(finalConfig.id, finalConfig);
   }
 
+  updateHeaderAction(actionId: string, patch: Partial<Omit<HeaderAction, 'id'>>): void {
+    const existing = this.state.headerActions.get(actionId);
+    if (!existing) {
+      return;
+    }
+
+    const updated: HeaderAction = {
+      ...existing,
+      ...patch,
+      id: existing.id,
+      render:
+        patch.render !== undefined
+          ? typeof patch.render === 'object'
+            ? markRaw(patch.render)
+            : patch.render
+          : existing.render,
+      button: patch.button ? { ...existing.button, ...patch.button } : existing.button,
+    };
+
+    this.state.headerActions.set(actionId, updated);
+  }
+
   removeHeaderAction(actionId: string): void {
     this.state.headerActions.delete(actionId);
   }

@@ -113,6 +113,14 @@ editor.ui.registerSaveMenuItem({
     await saveDraft(editor.engine.getPage());
   },
 });
+
+// Update an existing header action (e.g. attach onClick to the built-in back-button) without replacing its component
+editor.ui.updateHeaderAction('back-button', {
+  onClick: (_event, { editor }) => {
+    if (editor.ui.state.isDirty && !confirm('Discard unsaved changes?')) return;
+    window.history.back();
+  },
+});
 ```
 
 ### Sidebar & Configuration Panels

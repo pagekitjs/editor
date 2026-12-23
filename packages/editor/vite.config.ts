@@ -43,7 +43,7 @@ export default defineConfig({
 
   css: {
     postcss: {
-      plugins: [PrefixWrap('.__pagekit')],
+      plugins: [PrefixWrap('.__pagekit', { ignoredSelectors: [/^\.__pagekit/] })],
     },
   },
 
